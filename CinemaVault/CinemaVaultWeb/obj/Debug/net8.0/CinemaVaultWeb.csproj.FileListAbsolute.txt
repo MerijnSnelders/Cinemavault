@@ -28,3 +28,9 @@ C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\CinemaVaultWeb\obj\Debug
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\CinemaVaultWeb\obj\Debug\net8.0\CinemaVaultWeb.pdb
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\CinemaVaultWeb\obj\Debug\net8.0\CinemaVaultWeb.genruntimeconfig.cache
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\CinemaVaultWeb\obj\Debug\net8.0\ref\CinemaVaultWeb.dll
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\CinemaVaultWeb\bin\Debug\net8.0\DataLayer.dll
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\CinemaVaultWeb\bin\Debug\net8.0\LogicLayer.dll
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\CinemaVaultWeb\bin\Debug\net8.0\DataLayer.pdb
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\CinemaVaultWeb\bin\Debug\net8.0\LogicLayer.pdb
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\CinemaVaultWeb\obj\Debug\net8.0\CinemaVaultWeb.csproj.AssemblyReference.cache
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\CinemaVaultWeb\obj\Debug\net8.0\CinemaVa.80F30316.Up2Date
