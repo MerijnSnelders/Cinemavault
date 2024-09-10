@@ -17,19 +17,19 @@ namespace LogicLayer
         }
         public void AddReview(Review review)
         {
-            //reviewDbHelper.AddReview(review)
+            reviewDbHelper.AddReview(review);
         }
         public void RemoveReview(Review review)
         {
-            //reviewDbHelper.RemoveReview(review);
+            reviewDbHelper.RemoveReview(review);
         }
         public void UpdateReview(int reviewId, string comment)
         {
-            //reviewDbHelper.UpdateReview(reviewId, comment);
+            reviewDbHelper.UpdateReview(reviewId, comment);
         }
         public Review[] GetReviewaByContentId(int contentId)
         {
-            return null;//reviewDbHelper.GetReviewaByContentId(contentId);
+            return reviewDbHelper.GetReviewaByContentId(contentId);
         }
     }
 }

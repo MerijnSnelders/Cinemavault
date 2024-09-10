@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DataLayer.Entitys;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,5 +9,9 @@ namespace DataLayer
 {
     public interface IUserDbHelper
     {
+        public void AddUser(User user);
+        public void UpdateUser(int id, string email);
+        public User GetUser(int id);
+        public User[] GetAllUsers();
     }
 }

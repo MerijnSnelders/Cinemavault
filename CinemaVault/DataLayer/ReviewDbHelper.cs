@@ -9,6 +9,22 @@ namespace DataLayer
 {
     public class ReviewDbHelper : IReviewDbHelper
     {
+        public ReviewDbHelper() { }
+        public void AddReview(Review review)
+        {
 
+        }
+        public void RemoveReview(Review review)
+        {
+
+        }
+        public void UpdateReview(int reviewId, string comment)
+        {
+
+        }
+        public Review[] GetReviewaByContentId(int contentId)
+        {
+            return null;
+        }
     }
 }

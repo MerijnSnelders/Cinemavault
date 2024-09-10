@@ -13,15 +13,15 @@ namespace LogicLayer
         }
         public void AddUser(User user)
         {
-            //userDbHelper.AddUser(user);
+            userDbHelper.AddUser(user);
         }
         public void UpdateUser(int id, string email)
         {
-            //userDbHelper.UpdateUser(id, email);
+            userDbHelper.UpdateUser(id, email);
         }
         public User GetUser(int id)
         {
-            return new User(0, null, null, null);//userDbHelper.GetUser(id);
+            return userDbHelper.GetUser(id);
         }
         public User GetSessionUser()
         {
@@ -52,7 +52,7 @@ namespace LogicLayer
         }
         public User[] GetAllUsers() 
         {
-            return null; // userDbHelper.GetAllUsers()
+            return userDbHelper.GetAllUsers();
         }
     }
 }
