@@ -21,5 +21,11 @@ namespace DataLayer.Entitys
             this.genre = genre;
             this.releaseDate = releaseDate;
         }
+
+        public int ContentId { get {  return contentId; } }
+        public string Title { get { return title; } }
+        public string Description { get { return description; } }
+        public string Genre { get {  return genre; } }
+        public DateTime ReleaseDate { get {  return releaseDate; } }
     }
 }

@@ -16,5 +16,7 @@ namespace DataLayer.Entitys
             this.seasons = seasons;
             this.episodes = episodes;
         }
+        public int Seasons { get { return seasons; } }
+        public int Episodes { get { return episodes; } }
     }
 }

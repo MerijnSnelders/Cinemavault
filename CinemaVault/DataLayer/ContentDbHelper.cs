@@ -1,26 +1,133 @@
 ﻿using DataLayer.Entitys;
+using System.Data.SqlClient;
 
 namespace DataLayer
 {
     public class ContentDbHelper : IContentDbHelper
     {
-        public ContentDbHelper() { }
+        private static readonly string connectionString = "Server=mssqlstud.fhict.local;Database=dbi512755_cinema;User Id=dbi512755_cinema;Password=Merijn2005;";
+        private MovieDbHelper movieDbHelper;
+        private SerieDbHelper serieDbHelper;
+        public ContentDbHelper() 
+        {
+            movieDbHelper = new MovieDbHelper();
+            serieDbHelper = new SerieDbHelper();
+        }
+
+        public SqlConnection GetConnection()
+        {
+            return new SqlConnection(connectionString);
+        }
         public void AddContent(Content content)
         {
+            var conn = GetConnection();
+            string sql = @"INSERT INTO [Content] (Title, Description, Genre, ReleaseDate)
+                           VALUES (@title, @description, @genre, @releaseDate)";
 
+            SqlCommand cmd = new SqlCommand(sql, conn);
+
+            cmd.Parameters.AddWithValue("@title", content.Title);
+            cmd.Parameters.AddWithValue("@description", content.Description);
+            cmd.Parameters.AddWithValue("@genre", content.Genre);
+            cmd.Parameters.AddWithValue("@releaseDate", content.ReleaseDate);
+
+            conn.Open();
+            cmd.ExecuteNonQuery();
+            conn.Close();
+
+            try
+            {
+                Movie movie = (Movie)content;
+                movieDbHelper.AddMovie(movie);
+            }
+            catch (InvalidCastException)
+            {
+                Serie serie = (Serie)content;
+                serieDbHelper.AddSerie(serie);
+            }
         }
         public void RemoveContent(Content content)
         {
+            var conn = GetConnection();
+            string sql = @"DELETE FROM [Content]
+                           WHERE Id = @id";
+            SqlCommand cmd = new SqlCommand(sql, conn);
 
+            cmd.Parameters.AddWithValue("@id", content.ContentId);
+
+            try
+            {
+                Movie movie = (Movie)content;
+                movieDbHelper.DeleteMovie(movie);
+            }
+            catch(InvalidCastException)
+            {
+                Serie serie = (Serie)content;
+                serieDbHelper.DeleteSerie(serie);
+            }
+            conn.Open();
+            cmd.ExecuteNonQuery();
+            conn.Close();
         }
         public void UpdateContent(int id, string title, string description, string genre, DateTime releaseDate)
         {
+            var conn = GetConnection();
+            string sql = @"UPDATE [Content] SET Title = @title, Description = @description, Genre = @genre, ReleaseDate = @releaseDate
+                           WHERE Id = @id";
+            SqlCommand cmd = new SqlCommand(sql, conn);
 
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.Parameters.AddWithValue("@title", title);
+            cmd.Parameters.AddWithValue("@description", description);
+            cmd.Parameters.AddWithValue("@genre", genre);
+            cmd.Parameters.AddWithValue("@releaseDate", releaseDate);
+
+            conn.Open();
+            cmd.ExecuteNonQuery();
+            conn.Close();
         }
         public Content GetContent(int id)
         {
+            List<string> movieList = new List<string>();
+            Content content = null;
 
-            return null;
+            movieList = movieDbHelper.GetMovie(id);
+
+            var conn = GetConnection();
+            string sql = @"SELECT Title, Description, Genre, ReleaseDate
+                           FROM [Content] WHERE Id = @id";
+
+            SqlCommand cmd = new SqlCommand(sql, conn);
+
+            cmd.Parameters.AddWithValue("@id", id);
+            if (movieList.Count != 0)
+            {
+                conn.Open();
+                var dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    Movie movie = new Movie(id, dr[0].ToString(), dr[1].ToString(), dr[2].ToString(), (DateTime)dr[3], movieList[0], float.Parse(movieList[1]));
+                    content = movie;
+                }
+                conn.Close();
+            }
+            else
+            {
+                movieList = serieDbHelper.GetSerie(id);
+                conn.Open();
+                var dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    Serie serie = new Serie(id, dr[0].ToString(), dr[1].ToString(), dr[2].ToString(), (DateTime)dr[3], int.Parse(movieList[0]), int.Parse(movieList[1]));
+                    content = serie;
+                }
+                conn.Close();
+            }
+
+
+            return content;
         }
         public Content[] SearchContent(string query)
         {

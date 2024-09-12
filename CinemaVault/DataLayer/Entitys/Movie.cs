@@ -16,5 +16,7 @@ namespace DataLayer.Entitys
             this.director = director;
             this.duration = duration;
         }
+        public string Director { get { return director; } } 
+        public float Duration { get { return duration; } }
     }
 }
