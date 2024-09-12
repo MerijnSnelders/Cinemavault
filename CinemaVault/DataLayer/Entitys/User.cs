@@ -22,6 +22,8 @@ namespace DataLayer.Entitys
         }
         public int Id { get { return id; } }
         public string Username { get { return username; } }
+        public string Password { get { return password; } }
+        public string Email { get { return email; } }
         public string HashPassword(string password)
         {
             using SHA256 sha256 = SHA256.Create();
