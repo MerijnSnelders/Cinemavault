@@ -9,3 +9,4 @@ C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\DataLayer\obj\Debug\net8
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\DataLayer\obj\Debug\net8.0\refint\DataLayer.dll
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\DataLayer\obj\Debug\net8.0\DataLayer.pdb
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\DataLayer\obj\Debug\net8.0\ref\DataLayer.dll
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\DataLayer\obj\Debug\net8.0\DataLayer.csproj.AssemblyReference.cache

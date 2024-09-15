@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace DataLayer.Entitys
 {
@@ -14,7 +15,7 @@ namespace DataLayer.Entitys
         private int contentId;
         private int userId;
         
-        public Review(int reviewID, string comment, DateTime reviewDate, int contentId, int userId) 
+        public Review(int reviewID, int contentId, int userId, string comment, DateTime reviewDate) 
         {
             this.reviewId = reviewID;
             this.comment = comment;
@@ -23,5 +24,10 @@ namespace DataLayer.Entitys
             this.userId = userId;
         }
         public int ReviewId { get {  return reviewId; } }
+        public int ContentId {  get { return contentId; } }
+        public int UserId { get { return userId; } }
+        public string Comment { get { return comment; } }
+        public DateTime ReviewDate { get {  return reviewDate; }
+    }
     }
 }

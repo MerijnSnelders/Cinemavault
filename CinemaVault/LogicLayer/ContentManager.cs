@@ -18,23 +18,23 @@ namespace LogicLayer
 
         public void AddContent(Content content)
         {
-            //contentDbHelper.AddContent(content);
+            contentDbHelper.AddContent(content);
         }
         public void RemoveContent(Content content)
         {
-            //contentDbHelper.RemoveContent(content)
+            contentDbHelper.RemoveContent(content);
         }
         public void UpdateContent(int id, string title, string description, string genre, DateTime releaseDate)
         {
-            //contentDbHelper.UpdateContent(id, title, description, genre, releaseDate);
+            contentDbHelper.UpdateContent(id, title, description, genre, releaseDate);
         }
         public Content GetContent(int id)
         {
-            return null;//contentDbHelper.GetContent(id);
+            return contentDbHelper.GetContent(id);
         }
         public Content[] SearchContent(string query)
         {
-            return null;//contentDbHelper.SearchContent(query);
+            return contentDbHelper.SearchContent(query);
         }
     }
 }

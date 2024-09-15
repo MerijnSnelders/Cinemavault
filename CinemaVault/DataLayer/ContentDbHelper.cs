@@ -107,7 +107,7 @@ namespace DataLayer
 
                 while (dr.Read())
                 {
-                    Movie movie = new Movie(id, dr[0].ToString(), dr[1].ToString(), dr[2].ToString(), (DateTime)dr[3], movieList[0], float.Parse(movieList[1]));
+                    Movie movie = new Movie(id, dr[0].ToString(), dr[1].ToString(), dr[2].ToString(), DateTime.Parse(dr[3].ToString()), movieList[0], float.Parse(movieList[1]));
                     content = movie;
                 }
                 conn.Close();
@@ -120,7 +120,7 @@ namespace DataLayer
 
                 while (dr.Read())
                 {
-                    Serie serie = new Serie(id, dr[0].ToString(), dr[1].ToString(), dr[2].ToString(), (DateTime)dr[3], int.Parse(movieList[0]), int.Parse(movieList[1]));
+                    Serie serie = new Serie(id, dr[0].ToString(), dr[1].ToString(), dr[2].ToString(), DateTime.Parse(dr[3].ToString()), int.Parse(movieList[0]), int.Parse(movieList[1]));
                     content = serie;
                 }
                 conn.Close();

@@ -1,6 +1,7 @@
 ﻿using DataLayer.Entitys;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,22 +10,79 @@ namespace DataLayer
 {
     public class ReviewDbHelper : IReviewDbHelper
     {
-        public ReviewDbHelper() { }
-        public void AddReview(Review review)
+		private static readonly string connectionString = "Server=mssqlstud.fhict.local;Database=dbi512755_cinema;User Id=dbi512755_cinema;Password=Merijn2005;";
+		public ReviewDbHelper() { }
+		public SqlConnection GetConnection()
+		{
+			return new SqlConnection(connectionString);
+		}
+		public void AddReview(Review review)
         {
+			var conn = GetConnection();
+			string sql = @"INSERT INTO [Review] (ContentId, UserId, Comment, ReviewDate) 
+                           VALUES (@contentId, @userId, @comment, @reviewData)";
+			SqlCommand cmd = new SqlCommand(sql, conn);
 
-        }
+			cmd.Parameters.AddWithValue("@contentId", review.ContentId);
+			cmd.Parameters.AddWithValue("@userId", review.UserId);
+			cmd.Parameters.AddWithValue("@comment", review.Comment);
+			cmd.Parameters.AddWithValue("@reviewData", review.ReviewDate);
+
+			conn.Open();
+			cmd.ExecuteNonQuery();
+			conn.Close();
+		}
         public void RemoveReview(Review review)
         {
+			var conn = GetConnection();
+			string sql = @"DELETE FROM [Review]
+                           WHERE Id = @id";
 
-        }
+			SqlCommand cmd = new SqlCommand(sql, conn);
+
+			cmd.Parameters.AddWithValue("@id", review.ReviewId);
+
+			conn.Open();
+			cmd.ExecuteNonQuery();
+			conn.Close();
+		}
         public void UpdateReview(int reviewId, string comment)
         {
+			var conn = GetConnection();
+			string sql = @"UPDATE [Review] SET Comment = @comment
+                           WHERE Id = @id";
+			SqlCommand cmd = new SqlCommand(sql, conn);
 
-        }
-        public Review[] GetReviewaByContentId(int contentId)
+			cmd.Parameters.AddWithValue("@id", reviewId);
+			cmd.Parameters.AddWithValue("@comment", comment);
+
+			conn.Open();
+			cmd.ExecuteNonQuery();
+			conn.Close();
+		}
+        public Review[] GetReviewsByContentId(int contentId)
         {
-            return null;
+			List<Review> reviews = new List<Review>();
+			var conn = GetConnection();
+			string sql = @"SELECT Id, ContentId, UserId, Comment, ReviewDate 
+                           FROM [Review] WHERE ContentId = @contentId";
+			SqlCommand cmd = new SqlCommand(sql, conn);
+
+			cmd.Parameters.AddWithValue("@contentId", contentId);
+
+			conn.Open();
+			var dr = cmd.ExecuteReader();
+			while (dr.Read())
+			{
+				reviews.Add(new Review(
+					(int)dr[0],
+					(int)dr[1],
+					(int)dr[2],
+					dr[3].ToString(),
+					DateTime.Parse(dr[4].ToString())));
+			}
+			conn.Close();
+			return reviews.ToArray();
         }
     }
 }

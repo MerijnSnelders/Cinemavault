@@ -27,9 +27,9 @@ namespace LogicLayer
         {
             reviewDbHelper.UpdateReview(reviewId, comment);
         }
-        public Review[] GetReviewaByContentId(int contentId)
+        public Review[] GetReviewsByContentId(int contentId)
         {
-            return reviewDbHelper.GetReviewaByContentId(contentId);
+            return reviewDbHelper.GetReviewsByContentId(contentId);
         }
     }
 }

@@ -40,7 +40,7 @@ namespace DataLayer
             SqlCommand cmd = new SqlCommand(sql, conn);
 
             cmd.Parameters.AddWithValue("@id", id);
-            cmd.Parameters.AddWithValue("email", email);
+            cmd.Parameters.AddWithValue("@email", email);
             conn.Open();
             cmd.ExecuteNonQuery();
             conn.Close();
@@ -55,7 +55,7 @@ namespace DataLayer
 
             SqlCommand cmd = new SqlCommand(sql, conn);
 
-            cmd.Parameters.AddWithValue("id", id);
+            cmd.Parameters.AddWithValue("@id", id);
 
             conn.Open();
             var dr = cmd.ExecuteReader();
