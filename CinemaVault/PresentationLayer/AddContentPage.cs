@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LogicLayer;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +13,11 @@ namespace PresentationLayer
 {
     public partial class AddContentPage : Form
     {
-        public AddContentPage()
+        private ContentManager contentManager;
+        public AddContentPage(ContentManager contentManager)
         {
             InitializeComponent();
+            this.contentManager = contentManager;
         }
         private void MovieRb_CheckedChanged(object sender, EventArgs e)
         {
@@ -49,6 +52,17 @@ namespace PresentationLayer
             SeasonsNUD.Visible = true;
             EpisodesLb.Visible = true;
             EpisodesNUD.Visible = true;
+        }
+
+        private void AddContentBtn_Click(object sender, EventArgs e)
+        {
+            validationCheck();
+            //contentManager.AddContent();
+        }
+
+        private void validationCheck()
+        {
+
         }
     }
 }

@@ -293,6 +293,7 @@
             AddContentBtn.TextAlign = ContentAlignment.MiddleLeft;
             AddContentBtn.TextImageRelation = TextImageRelation.TextBeforeImage;
             AddContentBtn.UseVisualStyleBackColor = false;
+            AddContentBtn.Click += AddContentBtn_Click;
             // 
             // AddContentPage
             // 

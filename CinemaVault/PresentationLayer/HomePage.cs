@@ -1,5 +1,6 @@
 using DataLayer;
 using FontAwesome.Sharp;
+using LogicLayer;
 using System.Runtime.InteropServices;
 
 namespace PresentationLayer
@@ -10,6 +11,7 @@ namespace PresentationLayer
 		private Panel MidTopPanel;
 		private Color color = Color.FromArgb(119, 45, 139);
 		private Form currentChildForm;
+		private IContentManager contentManager;
 		public HomePage()
 		{
 			InitializeComponent();
@@ -17,6 +19,7 @@ namespace PresentationLayer
 			MidTopPanel.Size = new Size(7, 60);
 			PanelMenu.Controls.Add(MidTopPanel);
 			this.MaximizedBounds = Screen.FromHandle(this.Handle).WorkingArea;
+			contentManager = new ContentManager(new ContentDbHelper());
 		}
 
 		private void ActiveButton(object sender, Color color)
