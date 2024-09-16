@@ -198,9 +198,11 @@
             EpisodesNUD.BackColor = Color.FromArgb(244, 255, 82);
             EpisodesNUD.Enabled = false;
             EpisodesNUD.Location = new Point(494, 349);
+            EpisodesNUD.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             EpisodesNUD.Name = "EpisodesNUD";
             EpisodesNUD.Size = new Size(150, 27);
             EpisodesNUD.TabIndex = 10;
+            EpisodesNUD.Value = new decimal(new int[] { 1, 0, 0, 0 });
             EpisodesNUD.Visible = false;
             // 
             // SeasonsNUD
@@ -208,9 +210,11 @@
             SeasonsNUD.BackColor = Color.FromArgb(244, 255, 82);
             SeasonsNUD.Enabled = false;
             SeasonsNUD.Location = new Point(494, 306);
+            SeasonsNUD.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             SeasonsNUD.Name = "SeasonsNUD";
             SeasonsNUD.Size = new Size(150, 27);
             SeasonsNUD.TabIndex = 11;
+            SeasonsNUD.Value = new decimal(new int[] { 1, 0, 0, 0 });
             SeasonsNUD.Visible = false;
             // 
             // DurationTb

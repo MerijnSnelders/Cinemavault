@@ -16,7 +16,7 @@ namespace DataLayer
         {
             return new SqlConnection(connectionString);
         }
-        public void AddSerie(Serie serie)
+        public void AddSerie(Serie serie, int contentId)
         {
             var conn = GetConnection();
 
@@ -24,7 +24,7 @@ namespace DataLayer
                            VALUES (@contentId, @seasons, @episodes)";
             SqlCommand cmd = new SqlCommand(sql, conn);
 
-            cmd.Parameters.AddWithValue("@contentId", serie.ContentId);
+            cmd.Parameters.AddWithValue("@contentId", contentId);
             cmd.Parameters.AddWithValue("@director", serie.Episodes);
             cmd.Parameters.AddWithValue("@duration", serie.Seasons);
 

@@ -1,4 +1,5 @@
-﻿using LogicLayer;
+﻿using DataLayer.Entitys;
+using LogicLayer;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,8 +14,8 @@ namespace PresentationLayer
 {
     public partial class AddContentPage : Form
     {
-        private ContentManager contentManager;
-        public AddContentPage(ContentManager contentManager)
+        private IContentManager contentManager;
+        public AddContentPage(IContentManager contentManager)
         {
             InitializeComponent();
             this.contentManager = contentManager;
@@ -25,7 +26,10 @@ namespace PresentationLayer
             {
                 loadMovie();
             }
-            else
+        }
+        private void SerieRb_CheckedChanged(object sender, EventArgs e)
+        {
+            if(!MovieRb.Checked)
             {
                 loadSerie();
             }
@@ -56,13 +60,65 @@ namespace PresentationLayer
 
         private void AddContentBtn_Click(object sender, EventArgs e)
         {
-            validationCheck();
-            //contentManager.AddContent();
+            if (!validationCheck())
+            {
+                return;
+            }
+
+            Content content;
+            if (MovieRb.Checked)
+            {
+                content = new Movie(0, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), DirectorTb.Text, TimeSpan.Parse(DurationTb.Text));
+            }
+            else
+            {
+                content = new Serie(0, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), (int)SeasonsNUD.Value, (int)EpisodesNUD.Value);
+            }
+            contentManager.AddContent(content);
         }
 
-        private void validationCheck()
+        private bool validationCheck()
         {
-
+            string empty = "";
+            if (MovieRb.Checked != true && SerieRb.Checked != true)
+            {
+                MessageBox.Show("Please select what type of content this is");
+                return false;
+            }
+            if (TitleTb.Text == empty || DescriptionTb.Text == empty || GenreTb.Text == empty || DateTimeTb.Text == empty)
+            {
+                MessageBox.Show("Please enter data into the boxes");
+                return false;
+            }
+            if (MovieRb.Checked)
+            {
+                if (DirectorTb.Text == empty || DurationTb.Text == empty)
+                {
+                    MessageBox.Show("Please enter data into the boxes");
+                    return false;
+                }
+                try
+                {
+                    TimeSpan test = TimeSpan.Parse(DurationTb.Text);
+                }
+                catch (FormatException)
+                {
+                    MessageBox.Show("Please make sure the duration is hours:minutes:seconds");
+                    return false;
+                }
+            }
+            try
+            {
+                DateTime test = DateTime.Parse(DateTimeTb.Text);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Please enter the release date as the following day/month/year");
+                return false;
+            }
+            return true;
         }
+
+
     }
 }

@@ -84,18 +84,22 @@
             // 
             EpisodesNUD.BackColor = Color.FromArgb(244, 255, 82);
             EpisodesNUD.Location = new Point(523, 166);
+            EpisodesNUD.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             EpisodesNUD.Name = "EpisodesNUD";
             EpisodesNUD.Size = new Size(150, 27);
             EpisodesNUD.TabIndex = 25;
+            EpisodesNUD.Value = new decimal(new int[] { 1, 0, 0, 0 });
             EpisodesNUD.Visible = false;
             // 
             // SeasonsNUD
             // 
             SeasonsNUD.BackColor = Color.FromArgb(244, 255, 82);
             SeasonsNUD.Location = new Point(523, 124);
+            SeasonsNUD.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             SeasonsNUD.Name = "SeasonsNUD";
             SeasonsNUD.Size = new Size(150, 27);
             SeasonsNUD.TabIndex = 24;
+            SeasonsNUD.Value = new decimal(new int[] { 1, 0, 0, 0 });
             SeasonsNUD.Visible = false;
             // 
             // EpisodesLb
@@ -192,6 +196,7 @@
             SerieRb.TabStop = true;
             SerieRb.Text = "Serie";
             SerieRb.UseVisualStyleBackColor = true;
+            SerieRb.CheckedChanged += SerieRb_CheckedChanged;
             // 
             // DescriptionLb
             // 
@@ -209,7 +214,7 @@
             genreLb.AutoSize = true;
             genreLb.Font = new Font("Segoe UI", 12F);
             genreLb.ForeColor = Color.FromArgb(244, 255, 82);
-            genreLb.Location = new Point(153, 231);
+            genreLb.Location = new Point(153, 247);
             genreLb.Name = "genreLb";
             genreLb.Size = new Size(68, 28);
             genreLb.TabIndex = 12;
@@ -241,7 +246,7 @@
             // 
             DateTimeTb.Anchor = AnchorStyles.None;
             DateTimeTb.BackColor = Color.FromArgb(244, 255, 82);
-            DateTimeTb.Location = new Point(234, 311);
+            DateTimeTb.Location = new Point(234, 298);
             DateTimeTb.Name = "DateTimeTb";
             DateTimeTb.Size = new Size(125, 27);
             DateTimeTb.TabIndex = 9;

@@ -18,7 +18,7 @@ namespace DataLayer
         {
             return new SqlConnection(connectionString);
         }
-        public void AddMovie(Movie movie) 
+        public void AddMovie(Movie movie, int contentId) 
         {
             var conn = GetConnection();
 
@@ -26,7 +26,7 @@ namespace DataLayer
                            VALUES (@contentId, @director, @duration)";
             SqlCommand cmd = new SqlCommand(sql, conn);
 
-            cmd.Parameters.AddWithValue("@contentId", movie.ContentId);
+            cmd.Parameters.AddWithValue("@contentId", contentId);
             cmd.Parameters.AddWithValue("@director", movie.Director);
             cmd.Parameters.AddWithValue("@duration", movie.Duration);
 

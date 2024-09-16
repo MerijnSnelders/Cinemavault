@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LogicLayer;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -13,15 +14,17 @@ namespace PresentationLayer
     public partial class ContentPage : Form
     {
         HomePage homePage;
-        public ContentPage(HomePage home)
+        IContentManager contentManager;
+        public ContentPage(HomePage home, IContentManager contentManager)
         {
             InitializeComponent();
             homePage = home;
+            this.contentManager = contentManager;
         }
 
         private void AddContentBtn_Click(object sender, EventArgs e)
         {
-            homePage.OpenChildForm(new AddContentPage());
+            homePage.OpenChildForm(new AddContentPage(contentManager));
         }
 
     }

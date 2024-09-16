@@ -35,15 +35,22 @@ namespace DataLayer
             cmd.ExecuteNonQuery();
             conn.Close();
 
+            sql = @"SELECT Id FROM Content order by Id desc";
+            cmd = new SqlCommand(sql, conn);
+
+            conn.Open();
+            int newContentId = (int)cmd.ExecuteScalar();
+            conn.Close();
+
             try
             {
                 Movie movie = (Movie)content;
-                movieDbHelper.AddMovie(movie);
+                movieDbHelper.AddMovie(movie, newContentId);
             }
             catch (InvalidCastException)
             {
                 Serie serie = (Serie)content;
-                serieDbHelper.AddSerie(serie);
+                serieDbHelper.AddSerie(serie, newContentId);
             }
         }
         public void RemoveContent(Content content)
@@ -107,7 +114,7 @@ namespace DataLayer
 
                 while (dr.Read())
                 {
-                    Movie movie = new Movie(id, dr[0].ToString(), dr[1].ToString(), dr[2].ToString(), DateTime.Parse(dr[3].ToString()), movieList[0], float.Parse(movieList[1]));
+                    Movie movie = new Movie(id, dr[0].ToString(), dr[1].ToString(), dr[2].ToString(), DateTime.Parse(dr[3].ToString()), movieList[0], TimeSpan.Parse(movieList[1]));
                     content = movie;
                 }
                 conn.Close();
