@@ -3,14 +3,17 @@
 @{
 	ViewData["Title"] = "Login";
 }
-<form>
+<form method="post">
+    <span class="text-danger">@Model.Message</span>
     <div class="mb-3">
         <label for="InputUsername" class="form-label">Username</label>
-        <input type="text" class="form-control" id="InputUsername" aria-describedby="emailHelp">
+        <input type="text" class="form-control" id="InputUsername" aria-describedby="username" asp-for="LoginDTO.Username">
+        <span class="text-danger" asp-validation-for="LoginDTO.Username"></span>
     </div>
     <div class="mb-3">
         <label for="InputPassword" class="form-label">Password</label>
-        <input type="password" class="form-control" id="InputPassword">
+        <input type="password" class="form-control" id="InputPassword" asp-for="LoginDTO.Password">
+        <span class="text-danger" asp-validation-for="LoginDTO.Password"></span>
     </div>
     <div class="mb-3 form-check">
         <input type="checkbox" class="form-check-input" id="Check1">

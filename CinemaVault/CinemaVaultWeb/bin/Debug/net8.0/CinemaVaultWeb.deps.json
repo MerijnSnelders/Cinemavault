@@ -8,6 +8,7 @@
     ".NETCoreApp,Version=v8.0": {
       "CinemaVaultWeb/1.0.0": {
         "dependencies": {
+          "DTOs": "1.0.0",
           "DataLayer": "1.0.0",
           "LogicLayer": "1.0.0"
         },
@@ -98,6 +99,11 @@
           "DataLayer.dll": {}
         }
       },
+      "DTOs/1.0.0": {
+        "runtime": {
+          "DTOs.dll": {}
+        }
+      },
       "LogicLayer/1.0.0": {
         "dependencies": {
           "DataLayer": "1.0.0"
@@ -178,6 +184,11 @@
       "hashPath": "system.security.principal.windows.4.7.0.nupkg.sha512"
     },
     "DataLayer/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DTOs/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

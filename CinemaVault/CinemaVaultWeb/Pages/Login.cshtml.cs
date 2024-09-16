@@ -1,10 +1,50 @@
+using DataLayer;
+using LogicLayer;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Security.Claims;
+using DTOs;
 
 namespace CinemaVaultWeb.Pages
 {
     public class LoginModel : PageModel
     {
+        private UserManager userManager;
+
+        public LoginModel()
+        {
+            userManager = new UserManager(new UserDbHelper());
+            LoginDTO = new LoginDTO();
+        }
+        [BindProperty]
+        public LoginDTO LoginDTO { get; set; } = null!;
+        public string Message { get; set; }
+        public async Task<IActionResult> OnPost()
+        {
+            if (!ModelState.IsValid) return Page();
+
+            var loggedInUser = this.userManager.Login(this.LoginDTO.Username, this.LoginDTO.Password);
+
+            if (loggedInUser != null)
+            {
+                var claims = new List<Claim>()
+                {
+                    new Claim(ClaimTypes.Email, loggedInUser.Email),
+                    new Claim(ClaimTypes.Sid, loggedInUser.Id.ToString()),
+                };
+
+                var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
+
+                return Redirect("/Index");
+
+            }
+
+            Message = "Login failed! Username or password is incorrect!";
+            return Page();
+        }
         public void OnGet()
         {
         }

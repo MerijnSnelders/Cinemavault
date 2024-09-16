@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Security.Claims;
 
 namespace CinemaVaultWeb.Pages
 {
@@ -11,10 +12,19 @@ namespace CinemaVaultWeb.Pages
         {
             _logger = logger;
         }
-
-        public void OnGet()
+        public async Task<IActionResult> OnPost()
         {
+            return null;
+        }
 
+        public async Task<IActionResult> OnGet()
+        {
+            var identity = User.FindFirst(ClaimTypes.Sid);
+            if (identity != null)
+            {
+                return Page();
+            }
+            return Redirect("/Login");
         }
     }
 }
