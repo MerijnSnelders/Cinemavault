@@ -37,20 +37,20 @@
 			panel1 = new Panel();
 			pictureBox1 = new PictureBox();
 			TitleBar = new Panel();
+			panel3 = new Panel();
+			MaximizeBtn = new FontAwesome.Sharp.IconPictureBox();
 			CloseBtn = new FontAwesome.Sharp.IconPictureBox();
 			MinimizeBtn = new FontAwesome.Sharp.IconPictureBox();
-			MaximizeBtn = new FontAwesome.Sharp.IconPictureBox();
 			MainPanel = new Panel();
 			panel2 = new Panel();
-			panel3 = new Panel();
 			PanelMenu.SuspendLayout();
 			panel1.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
 			TitleBar.SuspendLayout();
+			panel3.SuspendLayout();
+			((System.ComponentModel.ISupportInitialize)MaximizeBtn).BeginInit();
 			((System.ComponentModel.ISupportInitialize)CloseBtn).BeginInit();
 			((System.ComponentModel.ISupportInitialize)MinimizeBtn).BeginInit();
-			((System.ComponentModel.ISupportInitialize)MaximizeBtn).BeginInit();
-			panel3.SuspendLayout();
 			SuspendLayout();
 			// 
 			// PanelMenu
@@ -108,6 +108,7 @@
 			StatisticBtn.TextAlign = ContentAlignment.MiddleLeft;
 			StatisticBtn.TextImageRelation = TextImageRelation.ImageBeforeText;
 			StatisticBtn.UseVisualStyleBackColor = false;
+			StatisticBtn.Click += StatisticBtn_Click;
 			// 
 			// AddContentBtn
 			// 
@@ -183,6 +184,34 @@
 			TitleBar.TabIndex = 1;
 			TitleBar.MouseDown += topBar_MouseDown;
 			// 
+			// panel3
+			// 
+			panel3.Controls.Add(MaximizeBtn);
+			panel3.Controls.Add(CloseBtn);
+			panel3.Controls.Add(MinimizeBtn);
+			panel3.Dock = DockStyle.Right;
+			panel3.Location = new Point(698, 0);
+			panel3.Name = "panel3";
+			panel3.Size = new Size(195, 75);
+			panel3.TabIndex = 3;
+			// 
+			// MaximizeBtn
+			// 
+			MaximizeBtn.BackColor = Color.FromArgb(244, 255, 82);
+			MaximizeBtn.ForeColor = Color.FromArgb(119, 45, 139);
+			MaximizeBtn.IconChar = FontAwesome.Sharp.IconChar.Expand;
+			MaximizeBtn.IconColor = Color.FromArgb(119, 45, 139);
+			MaximizeBtn.IconFont = FontAwesome.Sharp.IconFont.Auto;
+			MaximizeBtn.IconSize = 36;
+			MaximizeBtn.Location = new Point(108, 3);
+			MaximizeBtn.Name = "MaximizeBtn";
+			MaximizeBtn.Size = new Size(36, 36);
+			MaximizeBtn.TabIndex = 0;
+			MaximizeBtn.TabStop = false;
+			MaximizeBtn.Click += MaximizeBtn_Click;
+			MaximizeBtn.MouseEnter += MaximizeBtn_MouseEnter;
+			MaximizeBtn.MouseLeave += MaximizeBtn_MouseLeave;
+			// 
 			// CloseBtn
 			// 
 			CloseBtn.BackColor = Color.FromArgb(244, 255, 82);
@@ -217,23 +246,6 @@
 			MinimizeBtn.MouseEnter += MinimizeBtn_MouseEnter;
 			MinimizeBtn.MouseLeave += MinimizeBtn_MouseLeave;
 			// 
-			// MaximizeBtn
-			// 
-			MaximizeBtn.BackColor = Color.FromArgb(244, 255, 82);
-			MaximizeBtn.ForeColor = Color.FromArgb(119, 45, 139);
-			MaximizeBtn.IconChar = FontAwesome.Sharp.IconChar.Expand;
-			MaximizeBtn.IconColor = Color.FromArgb(119, 45, 139);
-			MaximizeBtn.IconFont = FontAwesome.Sharp.IconFont.Auto;
-			MaximizeBtn.IconSize = 36;
-			MaximizeBtn.Location = new Point(108, 3);
-			MaximizeBtn.Name = "MaximizeBtn";
-			MaximizeBtn.Size = new Size(36, 36);
-			MaximizeBtn.TabIndex = 0;
-			MaximizeBtn.TabStop = false;
-			MaximizeBtn.Click += MaximizeBtn_Click;
-			MaximizeBtn.MouseEnter += MaximizeBtn_MouseEnter;
-			MaximizeBtn.MouseLeave += MaximizeBtn_MouseLeave;
-			// 
 			// MainPanel
 			// 
 			MainPanel.BackColor = Color.FromArgb(119, 45, 139);
@@ -252,17 +264,6 @@
 			panel2.Size = new Size(893, 30);
 			panel2.TabIndex = 3;
 			// 
-			// panel3
-			// 
-			panel3.Controls.Add(MaximizeBtn);
-			panel3.Controls.Add(CloseBtn);
-			panel3.Controls.Add(MinimizeBtn);
-			panel3.Dock = DockStyle.Right;
-			panel3.Location = new Point(698, 0);
-			panel3.Name = "panel3";
-			panel3.Size = new Size(195, 75);
-			panel3.TabIndex = 3;
-			// 
 			// HomePage
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
@@ -280,10 +281,10 @@
 			panel1.ResumeLayout(false);
 			((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
 			TitleBar.ResumeLayout(false);
+			panel3.ResumeLayout(false);
+			((System.ComponentModel.ISupportInitialize)MaximizeBtn).EndInit();
 			((System.ComponentModel.ISupportInitialize)CloseBtn).EndInit();
 			((System.ComponentModel.ISupportInitialize)MinimizeBtn).EndInit();
-			((System.ComponentModel.ISupportInitialize)MaximizeBtn).EndInit();
-			panel3.ResumeLayout(false);
 			ResumeLayout(false);
 		}
 

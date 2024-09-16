@@ -146,5 +146,10 @@ namespace PresentationLayer
 		{
 			MinimizeBtn.BackColor = Color.FromArgb(244, 255, 82);
 		}
+
+		private void StatisticBtn_Click(object sender, EventArgs e)
+		{
+			ActiveButton(sender, color);
+		}
 	}
 }
