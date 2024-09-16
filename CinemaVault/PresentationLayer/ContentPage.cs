@@ -10,18 +10,19 @@ using System.Windows.Forms;
 
 namespace PresentationLayer
 {
-	public partial class ContentPage : Form
-	{
-		HomePage homePage;
-		public ContentPage(HomePage home)
-		{
-			InitializeComponent();
-			homePage = home;
-		}
+    public partial class ContentPage : Form
+    {
+        HomePage homePage;
+        public ContentPage(HomePage home)
+        {
+            InitializeComponent();
+            homePage = home;
+        }
 
-		private void AddContentBtn_Click(object sender, EventArgs e)
-		{
-			homePage.OpenChildForm(new AddContentPage());
-		}
-	}
+        private void AddContentBtn_Click(object sender, EventArgs e)
+        {
+            homePage.OpenChildForm(new AddContentPage());
+        }
+
+    }
 }
