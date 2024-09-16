@@ -29,3 +29,4 @@ C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\PresentationLayer\bin\De
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\PresentationLayer\obj\Debug\net8.0-windows\PresentationLayer.HomePage.resources
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\PresentationLayer\obj\Debug\net8.0-windows\PresentationLayer.Properties.Resources.resources
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\PresentationLayer\obj\Debug\net8.0-windows\PresentationLayer.ContentPage.resources
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\PresentationLayer\obj\Debug\net8.0-windows\PresentationLayer.AddContentPage.resources

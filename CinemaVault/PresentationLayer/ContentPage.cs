@@ -12,9 +12,16 @@ namespace PresentationLayer
 {
 	public partial class ContentPage : Form
 	{
-		public ContentPage()
+		HomePage homePage;
+		public ContentPage(HomePage home)
 		{
 			InitializeComponent();
+			homePage = home;
+		}
+
+		private void AddContentBtn_Click(object sender, EventArgs e)
+		{
+			homePage.OpenChildForm(new AddContentPage());
 		}
 	}
 }

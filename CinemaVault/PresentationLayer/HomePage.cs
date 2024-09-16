@@ -87,12 +87,13 @@ namespace PresentationLayer
 		private void ContentBtn_Click(object sender, EventArgs e)
 		{
 			ActiveButton(sender, color);
-			OpenChildForm(new ContentPage());
+			OpenChildForm(new ContentPage(this));
 		}
 
 		private void AddContentBtn_Click(object sender, EventArgs e)
 		{
 			ActiveButton(sender, color);
+			OpenChildForm(new AddContentPage());
 		}
 
 		private void MinimizeBtn_Click(object sender, EventArgs e)
