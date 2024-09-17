@@ -1,4 +1,5 @@
-﻿using LogicLayer;
+﻿using DataLayer.Entitys;
+using LogicLayer;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,13 +14,20 @@ namespace PresentationLayer
 {
     public partial class ContentPage : Form
     {
-        HomePage homePage;
-        IContentManager contentManager;
+        private HomePage homePage;
+        private IContentManager contentManager;
+        private List<Content> contents;
         public ContentPage(HomePage home, IContentManager contentManager)
         {
             InitializeComponent();
             homePage = home;
             this.contentManager = contentManager;
+            contents = new List<Content>();
+            foreach (Content content in contentManager.GetAllContent())
+            {
+                contents.Add(content);
+                ContentLb.Items.Add(content.Title);
+            }
         }
 
         private void AddContentBtn_Click(object sender, EventArgs e)
@@ -27,5 +35,136 @@ namespace PresentationLayer
             homePage.OpenChildForm(new AddContentPage(contentManager));
         }
 
+        private void UpdateContentBtn_Click(object sender, EventArgs e)
+        {
+            if (ContentLb.SelectedItem != null)
+            {
+                enebleContent();
+            }
+
+        }
+
+        private void ContentLb_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            disableContent();
+            if (ContentLb.SelectedItem != null)
+            {
+                showContent(contents[ContentLb.SelectedIndex]);
+            }
+
+        }
+        private void showContent(Content content)
+        {
+            TitleTb.Text = content.Title;
+            TitleTb.Visible = true;
+            DescriptionTb.Text = content.Description;
+            DescriptionTb.Visible = true;
+            GenreTb.Text = content.Genre;
+            GenreTb.Visible = true;
+            DateTimeTb.Text = content.ReleaseDate.ToString();
+            DateTimeTb.Visible = true;
+            try
+            {
+                Movie movie = (Movie)content;
+                DirectorTb.Text = movie.Director;
+                DirectorTb.Visible = true;
+                DurationTb.Text = movie.Duration.ToString();
+                DurationTb.Visible = true;
+                EpisodesNUD.Visible = false;
+                SeasonsNUD.Visible = false;
+            }
+            catch (InvalidCastException)
+            {
+                Serie serie = (Serie)content;
+                SeasonsNUD.Value = serie.Seasons;
+                SeasonsNUD.Visible = true;
+                EpisodesNUD.Value = serie.Episodes;
+                EpisodesNUD.Visible = true;
+                DurationTb.Visible = false;
+                DirectorTb.Visible = false;
+            }
+        }
+        private void enebleContent()
+        {
+            TitleTb.Enabled = true;
+            DescriptionTb.Enabled = true;
+            GenreTb.Enabled = true;
+            DateTimeTb.Enabled = true;
+            DurationTb.Enabled = true;
+            EpisodesNUD.Enabled = true;
+            SeasonsNUD.Enabled = true;
+            DirectorTb.Enabled = true;
+            ConfirmUpdateBtn.Visible = true;
+        }
+        private void disableContent()
+        {
+            TitleTb.Enabled = false;
+            DescriptionTb.Enabled = false;
+            GenreTb.Enabled = false;
+            DateTimeTb.Enabled = false;
+            DurationTb.Enabled = false;
+            EpisodesNUD.Enabled = false;
+            SeasonsNUD.Enabled = false;
+            DirectorTb.Enabled = false;
+            ConfirmUpdateBtn.Visible = false;
+        }
+        private void ConfirmUpdateBtn_Click(object sender, EventArgs e)
+        {
+            // add movie/serie update
+            validationCheck();
+            contentManager.UpdateContent(contents[ContentLb.SelectedIndex].ContentId, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text));
+            homePage.OpenChildForm(new ContentPage(homePage, contentManager));
+        }
+
+        private bool validationCheck()
+        {
+            string empty = "";
+            if (TitleTb.Text == empty || DescriptionTb.Text == empty || GenreTb.Text == empty || DateTimeTb.Text == empty)
+            {
+                MessageBox.Show("Please enter data into the boxes");
+                return false;
+            }
+            if (DirectorTb.Visible)
+            {
+                if (DirectorTb.Text == empty || DurationTb.Text == empty)
+                {
+                    MessageBox.Show("Please enter data into the boxes");
+                    return false;
+                }
+                try
+                {
+                    TimeSpan test = TimeSpan.Parse(DurationTb.Text);
+                }
+                catch (FormatException)
+                {
+                    MessageBox.Show("Please make sure the duration is hours:minutes:seconds");
+                    return false;
+                }
+                catch(OverflowException)
+                {
+                    MessageBox.Show("To big duration");
+                    return false;
+                }
+            }
+            try
+            {
+                DateTime test = DateTime.Parse(DateTimeTb.Text);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Please enter the release date as the following day/month/year");
+                return false;
+            }
+            return true;
+        }
+
+        private void DeleteContentBtn_Click(object sender, EventArgs e)
+        {
+            if (ContentLb.SelectedItem != null)
+            {
+                contentManager.RemoveContent(contents[ContentLb.SelectedIndex]);
+                homePage.OpenChildForm(new ContentPage(homePage, contentManager));
+            }
+        }
     }
 }

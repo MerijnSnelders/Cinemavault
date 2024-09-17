@@ -54,6 +54,7 @@
             ContentLb.Name = "ContentLb";
             ContentLb.Size = new Size(452, 364);
             ContentLb.TabIndex = 0;
+            ContentLb.SelectedIndexChanged += ContentLb_SelectedIndexChanged;
             // 
             // AddContentBtn
             // 
@@ -95,6 +96,7 @@
             DeleteContentBtn.TextAlign = ContentAlignment.MiddleLeft;
             DeleteContentBtn.TextImageRelation = TextImageRelation.TextBeforeImage;
             DeleteContentBtn.UseVisualStyleBackColor = false;
+            DeleteContentBtn.Click += DeleteContentBtn_Click;
             // 
             // UpdateContentBtn
             // 
@@ -115,6 +117,7 @@
             UpdateContentBtn.TextAlign = ContentAlignment.MiddleLeft;
             UpdateContentBtn.TextImageRelation = TextImageRelation.TextBeforeImage;
             UpdateContentBtn.UseVisualStyleBackColor = false;
+            UpdateContentBtn.Click += UpdateContentBtn_Click;
             // 
             // DescriptionTb
             // 
@@ -181,6 +184,7 @@
             ConfirmUpdateBtn.TextImageRelation = TextImageRelation.TextBeforeImage;
             ConfirmUpdateBtn.UseVisualStyleBackColor = false;
             ConfirmUpdateBtn.Visible = false;
+            ConfirmUpdateBtn.Click += ConfirmUpdateBtn_Click;
             // 
             // DirectorTb
             // 
@@ -195,6 +199,7 @@
             // 
             // EpisodesNUD
             // 
+            EpisodesNUD.Anchor = AnchorStyles.None;
             EpisodesNUD.BackColor = Color.FromArgb(244, 255, 82);
             EpisodesNUD.Enabled = false;
             EpisodesNUD.Location = new Point(494, 349);
@@ -207,6 +212,7 @@
             // 
             // SeasonsNUD
             // 
+            SeasonsNUD.Anchor = AnchorStyles.None;
             SeasonsNUD.BackColor = Color.FromArgb(244, 255, 82);
             SeasonsNUD.Enabled = false;
             SeasonsNUD.Location = new Point(494, 306);

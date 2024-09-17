@@ -101,7 +101,7 @@ namespace PresentationLayer
                 }
                 try
                 {
-                    TimeSpan test = TimeSpan.Parse(DurationTb.Text);
+                    TimeSpan test = TimeSpan.Parse(DurationTb.Text); // outof range error
                 }
                 catch (FormatException)
                 {
