@@ -11,7 +11,7 @@ namespace CinemaVaultWeb.Pages
 {
     public class LoginModel : PageModel
     {
-        private UserManager userManager;
+        private IUserManager userManager;
 
         public LoginModel()
         {

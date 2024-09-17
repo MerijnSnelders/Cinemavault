@@ -3,44 +3,40 @@
   "WorkspaceRootPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{DAD2B8E7-9074-48B3-9735-02A06C9BEBC4}|DataLayer\\DataLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\datalayer\\contentdbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DAD2B8E7-9074-48B3-9735-02A06C9BEBC4}|DataLayer\\DataLayer.csproj|solutionrelative:datalayer\\contentdbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{7384D064-5C37-44C5-9B1D-1CF46EC42053}|DTOs\\DTOs.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\dtos\\signupdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7384D064-5C37-44C5-9B1D-1CF46EC42053}|DTOs\\DTOs.csproj|solutionrelative:dtos\\signupdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6C11E8FC-0AB8-4D1D-A143-382F93B83489}|PresentationLayer\\PresentationLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\presentationlayer\\homepage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6C11E8FC-0AB8-4D1D-A143-382F93B83489}|PresentationLayer\\PresentationLayer.csproj|solutionrelative:presentationlayer\\homepage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\cinemavaultweb\\pages\\signup.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|solutionrelative:cinemavaultweb\\pages\\signup.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6C11E8FC-0AB8-4D1D-A143-382F93B83489}|PresentationLayer\\PresentationLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\presentationlayer\\addcontentpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6C11E8FC-0AB8-4D1D-A143-382F93B83489}|PresentationLayer\\PresentationLayer.csproj|solutionrelative:presentationlayer\\addcontentpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\cinemavaultweb\\pages\\signup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|solutionrelative:cinemavaultweb\\pages\\signup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DAD2B8E7-9074-48B3-9735-02A06C9BEBC4}|DataLayer\\DataLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\datalayer\\moviedbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DAD2B8E7-9074-48B3-9735-02A06C9BEBC4}|DataLayer\\DataLayer.csproj|solutionrelative:datalayer\\moviedbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5230FCA0-FB05-4F7B-B26F-C79652583B28}|LogicLayer\\LogicLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\logiclayer\\usermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5230FCA0-FB05-4F7B-B26F-C79652583B28}|LogicLayer\\LogicLayer.csproj|solutionrelative:logiclayer\\usermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DAD2B8E7-9074-48B3-9735-02A06C9BEBC4}|DataLayer\\DataLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\datalayer\\seriedbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DAD2B8E7-9074-48B3-9735-02A06C9BEBC4}|DataLayer\\DataLayer.csproj|solutionrelative:datalayer\\seriedbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DAD2B8E7-9074-48B3-9735-02A06C9BEBC4}|DataLayer\\DataLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\datalayer\\entitys\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DAD2B8E7-9074-48B3-9735-02A06C9BEBC4}|DataLayer\\DataLayer.csproj|solutionrelative:datalayer\\entitys\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6C11E8FC-0AB8-4D1D-A143-382F93B83489}|PresentationLayer\\PresentationLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\presentationlayer\\contentpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6C11E8FC-0AB8-4D1D-A143-382F93B83489}|PresentationLayer\\PresentationLayer.csproj|solutionrelative:presentationlayer\\contentpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\cinemavaultweb\\pages\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|solutionrelative:cinemavaultweb\\pages\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DAD2B8E7-9074-48B3-9735-02A06C9BEBC4}|DataLayer\\DataLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\datalayer\\entitys\\movie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DAD2B8E7-9074-48B3-9735-02A06C9BEBC4}|DataLayer\\DataLayer.csproj|solutionrelative:datalayer\\entitys\\movie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\cinemavaultweb\\pages\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|solutionrelative:cinemavaultweb\\pages\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6C11E8FC-0AB8-4D1D-A143-382F93B83489}|PresentationLayer\\PresentationLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\presentationlayer\\addcontentpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{6C11E8FC-0AB8-4D1D-A143-382F93B83489}|PresentationLayer\\PresentationLayer.csproj|solutionrelative:presentationlayer\\addcontentpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{DAD2B8E7-9074-48B3-9735-02A06C9BEBC4}|DataLayer\\DataLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\datalayer\\userdbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DAD2B8E7-9074-48B3-9735-02A06C9BEBC4}|DataLayer\\DataLayer.csproj|solutionrelative:datalayer\\userdbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6C11E8FC-0AB8-4D1D-A143-382F93B83489}|PresentationLayer\\PresentationLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\presentationlayer\\contentpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{6C11E8FC-0AB8-4D1D-A143-382F93B83489}|PresentationLayer\\PresentationLayer.csproj|solutionrelative:presentationlayer\\contentpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{6C11E8FC-0AB8-4D1D-A143-382F93B83489}|PresentationLayer\\PresentationLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\presentationlayer\\homepage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{6C11E8FC-0AB8-4D1D-A143-382F93B83489}|PresentationLayer\\PresentationLayer.csproj|solutionrelative:presentationlayer\\homepage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{7384D064-5C37-44C5-9B1D-1CF46EC42053}|DTOs\\DTOs.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\dtos\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7384D064-5C37-44C5-9B1D-1CF46EC42053}|DTOs\\DTOs.csproj|solutionrelative:dtos\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -50,134 +46,129 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "SerieDbHelper.cs",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\SerieDbHelper.cs",
-              "RelativeDocumentMoniker": "DataLayer\\SerieDbHelper.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\SerieDbHelper.cs",
-              "RelativeToolTip": "DataLayer\\SerieDbHelper.cs",
-              "ViewState": "AQIAAAMAAAAAAAAAAAAmwB0AAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-16T20:04:21.093Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "MovieDbHelper.cs",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\MovieDbHelper.cs",
-              "RelativeDocumentMoniker": "DataLayer\\MovieDbHelper.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\MovieDbHelper.cs",
-              "RelativeToolTip": "DataLayer\\MovieDbHelper.cs",
-              "ViewState": "AQIAAAkAAAAAAAAAAAAmwCMAAAAIAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-16T20:00:41.103Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "ContentDbHelper.cs",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\ContentDbHelper.cs",
-              "RelativeDocumentMoniker": "DataLayer\\ContentDbHelper.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\ContentDbHelper.cs",
-              "RelativeToolTip": "DataLayer\\ContentDbHelper.cs",
-              "ViewState": "AQIAABUAAAAAAAAAAAAjwCUAAAA7AAAA",
+              "Title": "SignupDTO.cs",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DTOs\\SignupDTO.cs",
+              "RelativeDocumentMoniker": "DTOs\\SignupDTO.cs",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DTOs\\SignupDTO.cs",
+              "RelativeToolTip": "DTOs\\SignupDTO.cs",
+              "ViewState": "AQIAAAYAAAAAAAAAAAAAABgAAAAeAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-16T19:58:38.402Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Movie.cs",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\Entitys\\Movie.cs",
-              "RelativeDocumentMoniker": "DataLayer\\Entitys\\Movie.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\Entitys\\Movie.cs",
-              "RelativeToolTip": "DataLayer\\Entitys\\Movie.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAACDAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-16T19:58:05.291Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "ContentPage.cs",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\PresentationLayer\\ContentPage.cs",
-              "RelativeDocumentMoniker": "PresentationLayer\\ContentPage.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\PresentationLayer\\ContentPage.cs",
-              "RelativeToolTip": "PresentationLayer\\ContentPage.cs",
-              "ViewState": "AQIAAAcAAAAAAAAAAAAWwB8AAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-16T19:04:26.97Z",
+              "WhenOpened": "2024-09-17T07:09:08.588Z",
+              "IsPinned": true,
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "HomePage.cs",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\PresentationLayer\\HomePage.cs",
-              "RelativeDocumentMoniker": "PresentationLayer\\HomePage.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\PresentationLayer\\HomePage.cs",
-              "RelativeToolTip": "PresentationLayer\\HomePage.cs",
-              "ViewState": "AQIAAG8AAAAAAAAAAAAWwHwAAAACAAAA",
+              "Title": "Signup.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Signup.cshtml.cs",
+              "RelativeDocumentMoniker": "CinemaVaultWeb\\Pages\\Signup.cshtml.cs",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Signup.cshtml.cs",
+              "RelativeToolTip": "CinemaVaultWeb\\Pages\\Signup.cshtml.cs",
+              "ViewState": "AQIAABwAAAAAAAAAAAAjwDcAAAAIAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-16T19:03:07.624Z",
+              "WhenOpened": "2024-09-17T07:12:09.09Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Login.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Login.cshtml.cs",
+              "RelativeDocumentMoniker": "CinemaVaultWeb\\Pages\\Login.cshtml.cs",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Login.cshtml.cs",
+              "RelativeToolTip": "CinemaVaultWeb\\Pages\\Login.cshtml.cs",
+              "ViewState": "AQIAAAYAAAAAAAAAAAAAABUAAAA3AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-17T07:14:23.479Z",
+              "IsPinned": true,
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "AddContentPage.cs",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\PresentationLayer\\AddContentPage.cs",
-              "RelativeDocumentMoniker": "PresentationLayer\\AddContentPage.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\PresentationLayer\\AddContentPage.cs",
-              "RelativeToolTip": "PresentationLayer\\AddContentPage.cs",
-              "ViewState": "AQIAADEAAAAAAAAAAAAAAE0AAAAIAAAA",
+              "Title": "Signup.cshtml",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Signup.cshtml",
+              "RelativeDocumentMoniker": "CinemaVaultWeb\\Pages\\Signup.cshtml",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Signup.cshtml",
+              "RelativeToolTip": "CinemaVaultWeb\\Pages\\Signup.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAMAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-09-17T07:11:39.199Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Login.cshtml",
+              "RelativeDocumentMoniker": "CinemaVaultWeb\\Pages\\Login.cshtml",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Login.cshtml",
+              "RelativeToolTip": "CinemaVaultWeb\\Pages\\Login.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-09-17T07:14:24.362Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UserManager.cs",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\UserManager.cs",
+              "RelativeDocumentMoniker": "LogicLayer\\UserManager.cs",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\UserManager.cs",
+              "RelativeToolTip": "LogicLayer\\UserManager.cs",
+              "ViewState": "AQIAACAAAAAAAAAAAAAqwDgAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-16T18:52:52.374Z",
+              "WhenOpened": "2024-09-17T07:49:59.904Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\Entitys\\User.cs",
+              "RelativeDocumentMoniker": "DataLayer\\Entitys\\User.cs",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\Entitys\\User.cs",
+              "RelativeToolTip": "DataLayer\\Entitys\\User.cs",
+              "ViewState": "AQIAAB4AAAAAAAAAAAA0wCMAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-17T07:42:45.958Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 7,
-              "Title": "AddContentPage.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\PresentationLayer\\AddContentPage.cs",
-              "RelativeDocumentMoniker": "PresentationLayer\\AddContentPage.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\PresentationLayer\\AddContentPage.cs [Design]",
-              "RelativeToolTip": "PresentationLayer\\AddContentPage.cs [Design]",
+              "Title": "UserDbHelper.cs",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\UserDbHelper.cs",
+              "RelativeDocumentMoniker": "DataLayer\\UserDbHelper.cs",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\UserDbHelper.cs",
+              "RelativeToolTip": "DataLayer\\UserDbHelper.cs",
+              "ViewState": "AQIAAGkAAAAAAAAAAAAiwIEAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-16T18:52:41.432Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2024-09-17T07:40:43.351Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 8,
-              "Title": "ContentPage.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\PresentationLayer\\ContentPage.cs",
-              "RelativeDocumentMoniker": "PresentationLayer\\ContentPage.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\PresentationLayer\\ContentPage.cs [Design]",
-              "RelativeToolTip": "PresentationLayer\\ContentPage.cs [Design]",
+              "Title": "LoginDTO.cs",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DTOs\\LoginDTO.cs",
+              "RelativeDocumentMoniker": "DTOs\\LoginDTO.cs",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DTOs\\LoginDTO.cs",
+              "RelativeToolTip": "DTOs\\LoginDTO.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAKAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-16T18:52:40.843Z",
-              "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "HomePage.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\PresentationLayer\\HomePage.cs",
-              "RelativeDocumentMoniker": "PresentationLayer\\HomePage.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\PresentationLayer\\HomePage.cs [Design]",
-              "RelativeToolTip": "PresentationLayer\\HomePage.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-16T18:52:39.301Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2024-09-17T07:18:14.628Z",
+              "EditorCaption": ""
             }
           ]
         }

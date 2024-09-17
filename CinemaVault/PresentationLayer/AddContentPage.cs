@@ -75,6 +75,8 @@ namespace PresentationLayer
                 content = new Serie(0, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), (int)SeasonsNUD.Value, (int)EpisodesNUD.Value);
             }
             contentManager.AddContent(content);
+            ClearPage();
+            MessageBox.Show("Content created");
         }
 
         private bool validationCheck()
@@ -118,7 +120,22 @@ namespace PresentationLayer
             }
             return true;
         }
-
-
+        private void ClearPage()
+        {
+            MovieRb.Checked = false;
+            SerieRb.Checked = false;
+            TitleTb.Text = string.Empty;
+            DescriptionTb.Text = string.Empty;
+            GenreTb.Text = string.Empty;
+            DateTimeTb.Text = string.Empty;
+            DirectorTb.Text = string.Empty;
+            DurationTb.Text = string.Empty;
+            EpisodesNUD.Value = 1;
+            SeasonsNUD.Value = 1;
+            DirectorTb.Visible = false;
+            DurationTb.Visible = false;
+            SeasonsNUD.Visible = false;
+            EpisodesNUD.Visible = false;
+        }
     }
 }

@@ -20,13 +20,16 @@ namespace DataLayer
         public void AddUser(User user)
         {
             var conn = GetConnection();
-            string sql = @"INSERT INTO [User] (Username, Password, Email) 
-                           VALUES (@username, @password, @email)";
+            string sql = @"INSERT INTO [User] (Username, Password, Email, FirstName, LastName, Description) 
+                           VALUES (@username, @password, @email, @firstName, @lastName, @description)";
             SqlCommand cmd = new SqlCommand(sql, conn);
 
             cmd.Parameters.AddWithValue("@username", user.Username);
             cmd.Parameters.AddWithValue("@password", user.Password);
             cmd.Parameters.AddWithValue("@email", user.Email);
+            cmd.Parameters.AddWithValue("@firstName", user.Firstname);
+            cmd.Parameters.AddWithValue("@lastName", user.Lastname);
+            cmd.Parameters.AddWithValue("@description", user.Description);
 
             conn.Open();
             cmd.ExecuteNonQuery();
@@ -50,7 +53,7 @@ namespace DataLayer
             var conn = GetConnection();
             User user = null;
 
-            string sql = @"SELECT Id, Username, Password, Email 
+            string sql = @"SELECT Id, Username, Password, Email, FirstName, LastName, Description
                             FROM [User] WHERE Id = @id";
 
             SqlCommand cmd = new SqlCommand(sql, conn);
@@ -65,7 +68,10 @@ namespace DataLayer
                     (int)dr[0],
                     dr[1].ToString(),
                     dr[2].ToString(),
-                    dr[3].ToString());
+                    dr[3].ToString(),
+                    dr[4].ToString(),
+                    dr[5].ToString(),
+                    dr[6].ToString());
                 user = foundUser;
             }
             conn.Close();
@@ -77,7 +83,7 @@ namespace DataLayer
             List<User> foundUsers = new List<User>();
             var conn = GetConnection();
 
-            string sql = @"SELECT Id, Username, Password, Email 
+            string sql = @"SELECT Id, Username, Password, Email, FirstName, LastName, Description 
                            FROM [User]";
 
             SqlCommand cmd = new SqlCommand(sql, conn);
@@ -90,11 +96,34 @@ namespace DataLayer
                     (int)dr[0],
                     dr[1].ToString(),
                     dr[2].ToString(),
-                    dr[3].ToString()));
+                    dr[3].ToString(),
+                    dr[4].ToString(),
+                    dr[5].ToString(),
+                    dr[6].ToString()));
             }
             conn.Close();
 
             return foundUsers.ToArray();
+        }
+        public string[] GetAllUserNames()
+        {
+            List<string> foundUserNames = new List<string>();
+            var conn = GetConnection();
+
+            string sql = @"SELECT Username 
+                           FROM [User]";
+
+            SqlCommand cmd = new SqlCommand(sql, conn);
+
+            conn.Open();
+            var dr = cmd.ExecuteReader();
+            while (dr.Read())
+            {
+                foundUserNames.Add(dr[0].ToString());
+            }
+            conn.Close();
+
+            return foundUserNames.ToArray();
         }
     }
 }

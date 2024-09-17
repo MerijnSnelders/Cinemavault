@@ -13,5 +13,6 @@ namespace DataLayer
         public void UpdateUser(int id, string email);
         public User GetUser(int id);
         public User[] GetAllUsers();
+        public string[] GetAllUserNames();
     }
 }

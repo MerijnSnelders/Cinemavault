@@ -25,9 +25,9 @@ namespace DataLayer
             SqlCommand cmd = new SqlCommand(sql, conn);
 
             cmd.Parameters.AddWithValue("@contentId", contentId);
-            cmd.Parameters.AddWithValue("@director", serie.Episodes);
-            cmd.Parameters.AddWithValue("@duration", serie.Seasons);
-
+            cmd.Parameters.AddWithValue("@seasons", serie.Seasons);
+            cmd.Parameters.AddWithValue("@episodes", serie.Episodes);
+            
             conn.Open();
             cmd.ExecuteNonQuery();
             conn.Close();

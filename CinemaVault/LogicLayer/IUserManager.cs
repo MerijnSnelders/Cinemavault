@@ -16,5 +16,6 @@ namespace LogicLayer
         public bool IsLoggedIn();
         public User? Login(string username, string password);
         public User[] GetAllUsers();
+        public string[] GetAllUserNames();
     }
 }

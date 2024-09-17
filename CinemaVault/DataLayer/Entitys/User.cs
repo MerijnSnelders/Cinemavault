@@ -13,17 +13,26 @@ namespace DataLayer.Entitys
         private string username;
         private string password;
         private string email;
-        public User(int id, string username, string password, string email) 
+        private string firstname;
+        private string lastname;
+        private string description;
+        public User(int id, string username, string password, string email, string firstname, string lastname, string description) 
         {
             this.id = id;
             this.username = username;
             this.password = password;
             this.email = email;
+            this.firstname = firstname; 
+            this.lastname = lastname;
+            this.description = description;
         }
         public int Id { get { return id; } }
         public string Username { get { return username; } }
         public string Password { get { return password; } }
         public string Email { get { return email; } }
+        public string Firstname { get { return firstname;} }
+        public string Lastname { get { return lastname;} }
+        public string Description { get { return description; } }
         public string HashPassword(string password)
         {
             using SHA256 sha256 = SHA256.Create();

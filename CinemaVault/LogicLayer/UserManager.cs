@@ -54,5 +54,10 @@ namespace LogicLayer
         {
             return userDbHelper.GetAllUsers();
         }
+
+        public string[] GetAllUserNames()
+        {
+            return userDbHelper.GetAllUserNames();
+        }
     }
 }
