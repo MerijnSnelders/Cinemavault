@@ -53,7 +53,7 @@ namespace DataLayer
             List<string> list = new List<string>();
             var conn = GetConnection();
 
-            string sql = @"SELECT Director, Duration
+            string sql = @"SELECT Seasons, Episodes
                            FROM Serie WHERE ContentId = @id";
             SqlCommand cmd = new SqlCommand(sql, conn);
 

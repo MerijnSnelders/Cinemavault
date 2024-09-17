@@ -36,5 +36,9 @@ namespace LogicLayer
         {
             return contentDbHelper.SearchContent(query);
         }
+        public Content[] GetAllContent()
+        {
+            return contentDbHelper.GetAllContent();
+        }
     }
 }
