@@ -1,15 +1,17 @@
-﻿@page
+﻿@page "{id:int}"
 @model CinemaVaultWeb.Pages.ContentModel
 @{
 	ViewData["Title"] = "Content page";
 }
 
-<h1> Content Title</h1>
-<div class="card" style="width: 18rem;">
+<h1>@Model.Title</h1>
+<div class="card" style="width: 25rem;">
 	<div class="card-body">
-		<h5 class="card-title">Card title</h5>
-		<h6 class="card-subtitle mb-2 text-body-secondary">Card subtitle</h6>
-		<p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+		<h5 class="card-subtitle">Description: @Model.Description</h5>
+		<br />
+		<h6 class="card-subtitle mb-2 text-body-secondary">Release date: @Model.ReleaseDate</h6>
+		<br />
+		<p class="card-subtitle">Genre: @Model.Genre</p>
 	</div>
 </div>
 <div class="card mt-3">

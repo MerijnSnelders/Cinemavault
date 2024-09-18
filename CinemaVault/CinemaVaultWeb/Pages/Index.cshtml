@@ -17,7 +17,7 @@
                     <div class="card-body">
                         <h5 class="card-title">@content.Title</h5>
                         <p class="card-text">@content.Description</p>
-                        <button class="btn btn-warning" type="submit" href="/Content">See content</button>
+                        <a class="btn btn-warning" asp-page="/Content" asp-route-id = "@(content.ContentId)">See content</a>
                     </div>
                 </div>
             </div>   
