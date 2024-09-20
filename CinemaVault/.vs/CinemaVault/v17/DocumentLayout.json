@@ -7,11 +7,11 @@
       "RelativeMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|solutionrelative:cinemavaultweb\\pages\\content.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\cinemavaultweb\\pages\\content.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\cinemavaultweb\\pages\\content.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|solutionrelative:cinemavaultweb\\pages\\content.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\cinemavaultweb\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\cinemavaultweb\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|solutionrelative:cinemavaultweb\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
@@ -19,7 +19,7 @@
       "RelativeMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|solutionrelative:cinemavaultweb\\pages\\signup.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DAD2B8E7-9074-48B3-9735-02A06C9BEBC4}|DataLayer\\DataLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\datalayer\\entitys\\content.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{DAD2B8E7-9074-48B3-9735-02A06C9BEBC4}|DataLayer\\DataLayer.csproj|C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\datalayer\\entitys\\content.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DAD2B8E7-9074-48B3-9735-02A06C9BEBC4}|DataLayer\\DataLayer.csproj|solutionrelative:datalayer\\entitys\\content.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -46,8 +46,7 @@
               "RelativeToolTip": "DataLayer\\Entitys\\Content.cs",
               "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-18T11:24:46.158Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-18T11:24:46.158Z"
             },
             {
               "$type": "Document",
@@ -59,8 +58,7 @@
               "RelativeToolTip": "CinemaVaultWeb\\Pages\\Index.cshtml",
               "ViewState": "AQIAAAEAAAAAAAAAAAAswA4AAAAvAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2024-09-18T11:07:01.892Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-18T11:07:01.892Z"
             },
             {
               "$type": "Document",
@@ -72,8 +70,7 @@
               "RelativeToolTip": "CinemaVaultWeb\\Pages\\Content.cshtml.cs",
               "ViewState": "AQIAAAkAAAAAAAAAAAAxwBgAAAAuAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-18T11:06:28.194Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-18T11:06:28.194Z"
             },
             {
               "$type": "Document",
@@ -98,8 +95,7 @@
               "RelativeToolTip": "CinemaVaultWeb\\Pages\\Signup.cshtml.cs",
               "ViewState": "AQIAADkAAAAAAAAAAAAWwEwAAAAIAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-17T11:06:42.777Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-17T11:06:42.777Z"
             },
             {
               "$type": "Document",
@@ -111,8 +107,7 @@
               "RelativeToolTip": "CinemaVaultWeb\\Pages\\Index.cshtml.cs",
               "ViewState": "AQIAAAYAAAAAAAAAAAAAACAAAAAhAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-17T08:16:22.852Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-17T08:16:22.852Z"
             }
           ]
         }
