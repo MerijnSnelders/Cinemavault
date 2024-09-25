@@ -59,5 +59,10 @@ namespace LogicLayer
         {
             return userDbHelper.GetAllUserNames();
         }
+
+        public void RemoveUser(User user)
+        {
+            userDbHelper.RemoveUser(user);
+        }
     }
 }

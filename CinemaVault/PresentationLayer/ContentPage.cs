@@ -39,21 +39,21 @@ namespace PresentationLayer
         {
             if (ContentLb.SelectedItem != null)
             {
-                enebleContent();
+                EnableContent();
             }
 
         }
 
         private void ContentLb_SelectedIndexChanged(object sender, EventArgs e)
         {
-            disableContent();
+            DisableContent();
             if (ContentLb.SelectedItem != null)
             {
-                showContent(contents[ContentLb.SelectedIndex]);
+                ShowContent(contents[ContentLb.SelectedIndex]);
             }
 
         }
-        private void showContent(Content content)
+        private void ShowContent(Content content)
         {
             TitleTb.Text = content.Title;
             TitleTb.Visible = true;
@@ -84,7 +84,7 @@ namespace PresentationLayer
                 DirectorTb.Visible = false;
             }
         }
-        private void enebleContent()
+        private void EnableContent()
         {
             TitleTb.Enabled = true;
             DescriptionTb.Enabled = true;
@@ -96,7 +96,7 @@ namespace PresentationLayer
             DirectorTb.Enabled = true;
             ConfirmUpdateBtn.Visible = true;
         }
-        private void disableContent()
+        private void DisableContent()
         {
             TitleTb.Enabled = false;
             DescriptionTb.Enabled = false;
@@ -111,37 +111,39 @@ namespace PresentationLayer
         private void ConfirmUpdateBtn_Click(object sender, EventArgs e)
         {
             // add movie/serie update
-            validationCheck();
-            if(DirectorTb.Visible)
+            if (ValidationCheck())
             {
-                if (contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), true, DirectorTb.Text, TimeSpan.Parse(DurationTb.Text), 0, 0))
+                if (DirectorTb.Visible)
                 {
-                    contentManager.UpdateContent(contents[ContentLb.SelectedIndex].ContentId, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), true, DirectorTb.Text, TimeSpan.Parse(DurationTb.Text), 0, 0);
+                    if (contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), true, DirectorTb.Text, TimeSpan.Parse(DurationTb.Text), 0, 0))
+                    {
+                        contentManager.UpdateContent(contents[ContentLb.SelectedIndex].ContentId, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), true, DirectorTb.Text, TimeSpan.Parse(DurationTb.Text), 0, 0);
+                    }
+                    else
+                    {
+                        MessageBox.Show("invaled values");
+                        return;
+                    }
+
                 }
                 else
                 {
-                    MessageBox.Show("invaled values");
-                    return;
+                    if (contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), false, string.Empty, TimeSpan.Zero, (int)EpisodesNUD.Value, (int)SeasonsNUD.Value))
+                    {
+                        contentManager.UpdateContent(contents[ContentLb.SelectedIndex].ContentId, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), false, string.Empty, TimeSpan.Zero, (int)EpisodesNUD.Value, (int)SeasonsNUD.Value);
+                    }
+                    else
+                    {
+                        MessageBox.Show("invaled values");
+                        return;
+                    }
                 }
-                
+
+                homePage.OpenChildForm(new ContentPage(homePage, contentManager));
             }
-            else
-            {
-                if(contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), false, string.Empty, TimeSpan.Zero, (int)EpisodesNUD.Value, (int)SeasonsNUD.Value))
-                {
-                    contentManager.UpdateContent(contents[ContentLb.SelectedIndex].ContentId, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), false, string.Empty, TimeSpan.Zero, (int)EpisodesNUD.Value, (int)SeasonsNUD.Value);
-                }
-                else
-                {
-                    MessageBox.Show("invaled values");
-                    return;
-                }
-            }
-            
-            homePage.OpenChildForm(new ContentPage(homePage, contentManager));
         }
 
-        private bool validationCheck()
+        private bool ValidationCheck()
         {
             string empty = "";
             if (TitleTb.Text == empty || DescriptionTb.Text == empty || GenreTb.Text == empty || DateTimeTb.Text == empty)

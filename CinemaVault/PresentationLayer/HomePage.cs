@@ -12,6 +12,7 @@ namespace PresentationLayer
 		private Color color = Color.FromArgb(119, 45, 139);
 		private Form currentChildForm;
 		private ContentManager contentManager;
+		private UserManager userManager;
 		public HomePage()
 		{
 			InitializeComponent();
@@ -20,6 +21,7 @@ namespace PresentationLayer
 			PanelMenu.Controls.Add(MidTopPanel);
 			this.MaximizedBounds = Screen.FromHandle(this.Handle).WorkingArea;
 			contentManager = new ContentManager(new ContentDbHelper());
+			userManager = new UserManager(new UserDbHelper());
 		}
 
 		private void ActiveButton(object sender, Color color)
@@ -154,6 +156,7 @@ namespace PresentationLayer
 		private void StatisticBtn_Click(object sender, EventArgs e)
 		{
 			ActiveButton(sender, color);
+			OpenChildForm(new ManageUsersPage(this, userManager));
 		}
 	}
 }

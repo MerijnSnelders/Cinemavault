@@ -14,5 +14,6 @@ namespace DataLayer
         public User GetUser(int id);
         public User[] GetAllUsers();
         public string[] GetAllUserNames();
+        public void RemoveUser(User user);
     }
 }

@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Reflection.Metadata;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -124,6 +125,20 @@ namespace DataLayer
             conn.Close();
 
             return foundUserNames.ToArray();
+        }
+
+        public void RemoveUser(User user)
+        {
+            var conn = GetConnection();
+            string sql = @"DELETE FROM [User]
+                           WHERE Id = @id";
+            SqlCommand cmd = new SqlCommand(sql, conn);
+
+            cmd.Parameters.AddWithValue("@id", user.Id);
+
+            conn.Open();
+            cmd.ExecuteNonQuery();
+            conn.Close();
         }
     }
 }
