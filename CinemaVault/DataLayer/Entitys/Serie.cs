@@ -18,5 +18,14 @@ namespace DataLayer.Entitys
         }
         public int Seasons { get { return seasons; } }
         public int Episodes { get { return episodes; } }
+
+        public override bool IsLongForm()
+        {
+            return Seasons >= 3 || Episodes >= 50;
+        }
+        public override bool IsShortForm()
+        {
+            return Seasons <= 2 && Episodes <= 10;
+        }
     }
 }

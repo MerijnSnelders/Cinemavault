@@ -18,5 +18,13 @@ namespace DataLayer.Entitys
         }
         public string Director { get { return director; } } 
         public TimeSpan Duration { get { return duration; } }
+        public override bool IsLongForm()
+        {
+            return Duration.TotalMinutes > 120;
+        }
+        public override bool IsShortForm()
+        {
+            return Duration.TotalMinutes <= 90;
+        }
     }
 }

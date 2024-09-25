@@ -27,5 +27,8 @@ namespace DataLayer.Entitys
         public string Description { get { return description; } }
         public string Genre { get {  return genre; } }
         public DateTime ReleaseDate { get {  return releaseDate; } }
+
+        public abstract bool IsLongForm();
+        public abstract bool IsShortForm();
     }
 }
