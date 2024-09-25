@@ -10,10 +10,11 @@ namespace DataLayer
     public interface IUserDbHelper
     {
         public void AddUser(User user);
-        public void UpdateUser(int id, string email);
+        public void UpdateUser(int id, string username, string email, string firstname, string lastname, string description);
         public User GetUser(int id);
         public User[] GetAllUsers();
         public string[] GetAllUserNames();
+        public string[] GetAllUserNamesExceptUser(int userId);
         public void RemoveUser(User user);
     }
 }

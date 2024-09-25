@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Forms;
+using MessageBox = System.Windows.Forms.MessageBox;
 
 namespace PresentationLayer
 {
@@ -92,12 +93,13 @@ namespace PresentationLayer
 
         private void ConfirmUpdateBtn_Click(object sender, EventArgs e)
         {
-            
-        }
-
-        private bool ValidationHCheck()
-        {
-            return true
+            if (!userManager.UserCheck(users[UserLb.SelectedIndex].Id, UserNameTb.Text, EmailTb.Text, FirstNameTb.Text, LastNameTb.Text, DescriptionTb.Text))
+            {
+                MessageBox.Show("invalid fields");
+                return;
+            }
+            userManager.UpdateUser(users[UserLb.SelectedIndex].Id, UserNameTb.Text, EmailTb.Text, FirstNameTb.Text, LastNameTb.Text, DescriptionTb.Text);
+            homePage.OpenChildForm(new ManageUsersPage(homePage, userManager));
         }
     }
 }

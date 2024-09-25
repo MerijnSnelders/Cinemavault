@@ -1,5 +1,6 @@
 ﻿using DataLayer;
 using DataLayer.Entitys;
+using System.Text.RegularExpressions;
 
 namespace LogicLayer
 {
@@ -15,9 +16,9 @@ namespace LogicLayer
         {
             userDbHelper.AddUser(user);
         }
-        public void UpdateUser(int id, string email)
+        public void UpdateUser(int id, string username, string email, string firstname, string lastname, string description)
         {
-            userDbHelper.UpdateUser(id, email);
+            userDbHelper.UpdateUser(id, username, email, firstname, lastname, description);
         }
         public User GetUser(int id)
         {
@@ -59,10 +60,39 @@ namespace LogicLayer
         {
             return userDbHelper.GetAllUserNames();
         }
+        public string[] GetAllUserNamesExceptUser(int userId)
+        {
+            return userDbHelper.GetAllUserNamesExceptUser(userId);
+        }
 
         public void RemoveUser(User user)
         {
             userDbHelper.RemoveUser(user);
+        }
+        public bool UserCheck(int id, string username, string email, string firstname, string lastname, string description)
+        {
+            if(username == string.Empty || username.Length > 100 || this.userNameCheck(id, username))
+                return false;
+            else if(email == string.Empty || email.Length > 100 || isValidEmail(email))
+                return false;
+            else if(firstname == string.Empty || firstname.Length > 50)
+                return false;
+            else if(lastname == string.Empty || lastname.Length > 50)
+                return false;
+            else if(description == string.Empty ||  description.Length > 2000)
+                return false;
+            return true;
+        }
+        private bool userNameCheck(int id, string username)
+        {
+            if(this.GetAllUserNamesExceptUser(id).Contains(username))
+                return true;
+            return false;
+        }
+        private bool isValidEmail(string email)
+        {
+            Regex regexEmail = new Regex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$", RegexOptions.IgnoreCase);
+            return !regexEmail.IsMatch(email);
         }
     }
 }

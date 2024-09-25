@@ -36,15 +36,19 @@ namespace DataLayer
             cmd.ExecuteNonQuery();
             conn.Close();
         }
-        public void UpdateUser(int id, string email)
+        public void UpdateUser(int id, string username, string email, string firstname, string lastname, string description)
         {
             var conn = GetConnection();
-            string sql = @"UPDATE [User] SET Email = @email
+            string sql = @"UPDATE [User] SET Username = @username, Email = @email, FirstName = @firstname, LastName = @lastname, Description = @description
                            WHERE Id = @id";
             SqlCommand cmd = new SqlCommand(sql, conn);
 
             cmd.Parameters.AddWithValue("@id", id);
+            cmd.Parameters.AddWithValue("@username", username);
             cmd.Parameters.AddWithValue("@email", email);
+            cmd.Parameters.AddWithValue("@firstname", firstname);
+            cmd.Parameters.AddWithValue("@lastname", lastname);
+            cmd.Parameters.AddWithValue("@description", description);
             conn.Open();
             cmd.ExecuteNonQuery();
             conn.Close();
@@ -115,6 +119,29 @@ namespace DataLayer
                            FROM [User]";
 
             SqlCommand cmd = new SqlCommand(sql, conn);
+
+            conn.Open();
+            var dr = cmd.ExecuteReader();
+            while (dr.Read())
+            {
+                foundUserNames.Add(dr[0].ToString());
+            }
+            conn.Close();
+
+            return foundUserNames.ToArray();
+        }
+
+        public string[] GetAllUserNamesExceptUser(int userId)
+        {
+            List<string> foundUserNames = new List<string>();
+            var conn = GetConnection();
+
+            string sql = @"SELECT Username 
+                           FROM [User]
+                           WHERE Id != @id";
+            SqlCommand cmd = new SqlCommand(sql, conn);
+
+            cmd.Parameters.AddWithValue("@id", userId);
 
             conn.Open();
             var dr = cmd.ExecuteReader();
