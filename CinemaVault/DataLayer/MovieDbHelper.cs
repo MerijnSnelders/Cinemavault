@@ -72,5 +72,20 @@ namespace DataLayer
             conn.Close();
             return list;
         }
+        public void UpdateMovie(int contentId, string Director, TimeSpan Duration)
+        {
+            var conn = GetConnection();
+
+            string sql = @"UPDATE [Movie] SET Director = @director, Duration = @duration
+                        WHERE ContentId = @id";
+            SqlCommand cmd = new SqlCommand(sql, conn);
+
+            cmd.Parameters.AddWithValue("@director", Director);
+            cmd.Parameters.AddWithValue("@duration", Duration);
+            cmd.Parameters.AddWithValue("@id", contentId);
+            conn.Open();
+            cmd.ExecuteNonQuery();
+            conn.Close();
+        }
     }
 }

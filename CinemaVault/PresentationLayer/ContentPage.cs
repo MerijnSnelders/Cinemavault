@@ -15,9 +15,9 @@ namespace PresentationLayer
     public partial class ContentPage : Form
     {
         private HomePage homePage;
-        private IContentManager contentManager;
+        private ContentManager contentManager;
         private List<Content> contents;
-        public ContentPage(HomePage home, IContentManager contentManager)
+        public ContentPage(HomePage home, ContentManager contentManager)
         {
             InitializeComponent();
             homePage = home;
@@ -112,7 +112,32 @@ namespace PresentationLayer
         {
             // add movie/serie update
             validationCheck();
-            contentManager.UpdateContent(contents[ContentLb.SelectedIndex].ContentId, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text));
+            if(DirectorTb.Visible)
+            {
+                if (contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), true, DirectorTb.Text, TimeSpan.Parse(DurationTb.Text), 0, 0))
+                {
+                    contentManager.UpdateContent(contents[ContentLb.SelectedIndex].ContentId, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), true, DirectorTb.Text, TimeSpan.Parse(DurationTb.Text), 0, 0);
+                }
+                else
+                {
+                    MessageBox.Show("invaled values");
+                    return;
+                }
+                
+            }
+            else
+            {
+                if(contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), false, string.Empty, TimeSpan.Zero, (int)EpisodesNUD.Value, (int)SeasonsNUD.Value))
+                {
+                    contentManager.UpdateContent(contents[ContentLb.SelectedIndex].ContentId, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), false, string.Empty, TimeSpan.Zero, (int)EpisodesNUD.Value, (int)SeasonsNUD.Value);
+                }
+                else
+                {
+                    MessageBox.Show("invaled values");
+                    return;
+                }
+            }
+            
             homePage.OpenChildForm(new ContentPage(homePage, contentManager));
         }
 

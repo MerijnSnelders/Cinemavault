@@ -76,7 +76,7 @@ namespace DataLayer
             cmd.ExecuteNonQuery();
             conn.Close();
         }
-        public void UpdateContent(int id, string title, string description, string genre, DateTime releaseDate)
+        public void UpdateContent(int id, string title, string description, string genre, DateTime releaseDate, bool IsMovie, string director, TimeSpan duration, int episodes, int seasons)
         {
             var conn = GetConnection();
             string sql = @"UPDATE [Content] SET Title = @title, Description = @description, Genre = @genre, ReleaseDate = @releaseDate
@@ -92,6 +92,14 @@ namespace DataLayer
             conn.Open();
             cmd.ExecuteNonQuery();
             conn.Close();
+            if (IsMovie)
+            {
+                movieDbHelper.UpdateMovie(id, director, duration);
+            }
+            else
+            {
+                serieDbHelper.UpdateSerie(id, seasons, episodes);
+            }
         }
         public Content GetContent(int id)
         {

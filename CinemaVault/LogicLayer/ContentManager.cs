@@ -8,10 +8,10 @@ using System.Threading.Tasks;
 
 namespace LogicLayer
 {
-    public class ContentManager : IContentManager
+    public class ContentManager
     {
         private readonly IContentDbHelper contentDbHelper;
-        public ContentManager(IContentDbHelper contentDbHelper) 
+        public ContentManager(IContentDbHelper contentDbHelper)
         {
             this.contentDbHelper = contentDbHelper;
         }
@@ -24,9 +24,9 @@ namespace LogicLayer
         {
             contentDbHelper.RemoveContent(content);
         }
-        public void UpdateContent(int id, string title, string description, string genre, DateTime releaseDate)
+        public void UpdateContent(int id, string title, string description, string genre, DateTime releaseDate, bool IsMovie, string director, TimeSpan duration, int episodes, int seasons)
         {
-            contentDbHelper.UpdateContent(id, title, description, genre, releaseDate);
+            contentDbHelper.UpdateContent(id, title, description, genre, releaseDate, IsMovie, director, duration, episodes, seasons);
         }
         public Content GetContent(int id)
         {
@@ -39,6 +39,50 @@ namespace LogicLayer
         public Content[] GetAllContent()
         {
             return contentDbHelper.GetAllContent();
+        }
+
+        public bool ContentCheck(string title, string description, string genre, DateTime releaseDate, bool IsMovie, string director, TimeSpan duration, int episodes, int seasons)
+        {
+            if (title == string.Empty || title.Length > 50)
+            {
+                return false;
+            }
+            else if (description == string.Empty || description.Length > 2000)
+            {
+                return false;
+            }
+            else if (genre == string.Empty || genre.Length > 50)
+            {
+                return false;
+            }
+            else if (releaseDate < DateTime.MinValue ||  releaseDate > DateTime.MaxValue)
+            {
+                return false;
+            }
+            if(IsMovie)
+            {
+                if(director == string.Empty || director.Length > 100)
+                {
+                    return false;
+                }
+                else if (duration < TimeSpan.Zero || duration > TimeSpan.MaxValue)
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                if(episodes < 0)
+                {
+                    return false;
+                }
+                else if(seasons < 0)
+                {
+                    return false;
+                }
+            }
+            return true;
+
         }
     }
 }

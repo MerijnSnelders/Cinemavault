@@ -11,7 +11,7 @@ namespace PresentationLayer
 		private Panel MidTopPanel;
 		private Color color = Color.FromArgb(119, 45, 139);
 		private Form currentChildForm;
-		private IContentManager contentManager;
+		private ContentManager contentManager;
 		public HomePage()
 		{
 			InitializeComponent();

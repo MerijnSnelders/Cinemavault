@@ -14,8 +14,8 @@ namespace PresentationLayer
 {
     public partial class AddContentPage : Form
     {
-        private IContentManager contentManager;
-        public AddContentPage(IContentManager contentManager)
+        private ContentManager contentManager;
+        public AddContentPage(ContentManager contentManager)
         {
             InitializeComponent();
             this.contentManager = contentManager;
@@ -68,11 +68,28 @@ namespace PresentationLayer
             Content content;
             if (MovieRb.Checked)
             {
-                content = new Movie(0, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), DirectorTb.Text, TimeSpan.Parse(DurationTb.Text));
+                if(contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), true, DirectorTb.Text, TimeSpan.Parse(DurationTb.Text), 0, 0))
+                {
+                    content = new Movie(0, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), DirectorTb.Text, TimeSpan.Parse(DurationTb.Text));
+                }
+                else
+                {
+                    MessageBox.Show("Invaled values");
+                    return;
+                }
+                
             }
             else
             {
-                content = new Serie(0, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), (int)SeasonsNUD.Value, (int)EpisodesNUD.Value);
+                if(contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), false, DirectorTb.Text, TimeSpan.Parse(DurationTb.Text), (int)SeasonsNUD.Value, (int)EpisodesNUD.Value))
+                {
+                    content = new Serie(0, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), (int)SeasonsNUD.Value, (int)EpisodesNUD.Value);
+                }
+                else
+                {
+                    MessageBox.Show("Invaled values");
+                    return;
+                }
             }
             contentManager.AddContent(content);
             ClearPage();

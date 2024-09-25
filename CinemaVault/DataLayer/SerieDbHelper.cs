@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -68,6 +69,21 @@ namespace DataLayer
             }
             conn.Close();
             return list;
+        }
+        public void UpdateSerie(int contentId, int Seasons, int Episodes)
+        {
+            var conn = GetConnection();
+
+            string sql = @"UPDATE [Serie] SET Seasons = @seasons, episodes = @episodes
+                        WHERE ContentId = @id";
+            SqlCommand cmd = new SqlCommand(sql, conn);
+
+            cmd.Parameters.AddWithValue("@seasons", Seasons);
+            cmd.Parameters.AddWithValue("@episodes", Episodes);
+            cmd.Parameters.AddWithValue("@id", contentId);
+            conn.Open();
+            cmd.ExecuteNonQuery();
+            conn.Close();
         }
     }
 }

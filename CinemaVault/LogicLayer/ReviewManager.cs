@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace LogicLayer
 {
-    public class ReviewManager : IReviewManager
+    public class ReviewManager
     {
         private IReviewDbHelper reviewDbHelper;
         public ReviewManager(IReviewDbHelper reviewDbHelper) 

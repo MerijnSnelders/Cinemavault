@@ -3,7 +3,7 @@ using DataLayer.Entitys;
 
 namespace LogicLayer
 {
-    public class UserManager : IUserManager
+    public class UserManager
     {
         private readonly IUserDbHelper userDbHelper;
         private User sessionUser;
