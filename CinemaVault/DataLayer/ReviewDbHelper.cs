@@ -88,5 +88,30 @@ namespace DataLayer
 			conn.Close();
 			return reviews.ToArray();
         }
-    }
+		public Review[] GetReviewsByUserId(int userId)
+		{
+			List<Review> reviews = new List<Review>();
+			var conn = GetConnection();
+			string sql = @"SELECT Id, ContentId, UserId, Comment, ReviewDate 
+                           FROM [Review] WHERE UserId = @userId";
+			SqlCommand cmd = new SqlCommand(sql, conn);
+
+			cmd.Parameters.AddWithValue("@userId", userId);
+
+			conn.Open();
+			var dr = cmd.ExecuteReader();
+			while (dr.Read())
+			{
+				reviews.Add(new Review(
+					(int)dr[0],
+					(int)dr[1],
+					userDbHelper.GetUser((int)dr[2]),
+					dr[3].ToString(),
+					DateTime.Parse(dr[4].ToString())));
+			}
+			conn.Close();
+			return reviews.ToArray();
+		}
+
+	}
 }

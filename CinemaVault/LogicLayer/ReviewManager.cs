@@ -31,5 +31,10 @@ namespace LogicLayer
         {
             return reviewDbHelper.GetReviewsByContentId(contentId);
         }
-    }
+        public Review[] GetReviewsByUserId(int userId)
+        {
+            return reviewDbHelper.GetReviewsByUserId(userId);
+		}
+
+	}
 }

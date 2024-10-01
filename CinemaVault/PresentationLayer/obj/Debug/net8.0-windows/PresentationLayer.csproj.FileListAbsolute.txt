@@ -31,3 +31,6 @@ C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\PresentationLayer\obj\De
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\PresentationLayer\obj\Debug\net8.0-windows\PresentationLayer.ContentPage.resources
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\PresentationLayer\obj\Debug\net8.0-windows\PresentationLayer.AddContentPage.resources
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\PresentationLayer\obj\Debug\net8.0-windows\PresentationLayer.ManageUsersPage.resources
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\PresentationLayer\bin\Debug\net8.0-windows\EntityLayer.dll
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\PresentationLayer\bin\Debug\net8.0-windows\EntityLayer.pdb
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\PresentationLayer\obj\Debug\net8.0-windows\PresentationLayer.CheckReviewPage.resources

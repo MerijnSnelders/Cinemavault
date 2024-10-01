@@ -13,5 +13,7 @@ namespace DataLayer
         public void RemoveReview(Review review);
         public void UpdateReview(int reviewId, string comment);
         public Review[] GetReviewsByContentId(int contentId);
-    }
+        public Review[] GetReviewsByUserId(int userId);
+
+	}
 }

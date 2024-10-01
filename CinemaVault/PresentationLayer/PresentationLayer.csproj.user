@@ -4,6 +4,9 @@
     <Compile Update="AddContentPage.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="CheckReviewPage.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="ContentPage.cs">
       <SubType>Form</SubType>
     </Compile>
