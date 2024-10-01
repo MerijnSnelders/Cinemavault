@@ -11,7 +11,11 @@ namespace DataLayer
     public class ReviewDbHelper : IReviewDbHelper
     {
 		private static readonly string connectionString = "Server=mssqlstud.fhict.local;Database=dbi512755_cinema;User Id=dbi512755_cinema;Password=Merijn2005;";
-		public ReviewDbHelper() { }
+		private IUserDbHelper userDbHelper;
+		public ReviewDbHelper(IUserDbHelper userDbHelper)
+		{
+			this.userDbHelper = userDbHelper;
+		}
 		public SqlConnection GetConnection()
 		{
 			return new SqlConnection(connectionString);
@@ -24,9 +28,9 @@ namespace DataLayer
 			SqlCommand cmd = new SqlCommand(sql, conn);
 
 			cmd.Parameters.AddWithValue("@contentId", review.ContentId);
-			cmd.Parameters.AddWithValue("@userId", review.UserId);
+			cmd.Parameters.AddWithValue("@userId", review.User.Id);
 			cmd.Parameters.AddWithValue("@comment", review.Comment);
-			cmd.Parameters.AddWithValue("@reviewData", review.ReviewDate);
+			cmd.Parameters.AddWithValue("@reviewData", review.ReviewDate.Date);
 
 			conn.Open();
 			cmd.ExecuteNonQuery();
@@ -77,7 +81,7 @@ namespace DataLayer
 				reviews.Add(new Review(
 					(int)dr[0],
 					(int)dr[1],
-					(int)dr[2],
+					userDbHelper.GetUser((int)dr[2]),
 					dr[3].ToString(),
 					DateTime.Parse(dr[4].ToString())));
 			}

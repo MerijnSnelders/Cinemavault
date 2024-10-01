@@ -13,21 +13,21 @@ namespace DataLayer.Entitys
         private string comment;
         private DateTime reviewDate;
         private int contentId;
-        private int userId;
+        private User user;
         
-        public Review(int reviewID, int contentId, int userId, string comment, DateTime reviewDate) 
+        public Review(int reviewID, int contentId, User user, string comment, DateTime reviewDate) 
         {
             this.reviewId = reviewID;
             this.comment = comment;
             this.reviewDate = reviewDate;
             this.contentId = contentId;
-            this.userId = userId;
+            this.user = user;
         }
         public int ReviewId { get {  return reviewId; } }
         public int ContentId {  get { return contentId; } }
-        public int UserId { get { return userId; } }
+        public User User { get { return user; } }
         public string Comment { get { return comment; } }
-        public DateTime ReviewDate { get {  return reviewDate; }
-    }
+        public DateTime ReviewDate { get {  return reviewDate; } }
+        
     }
 }
