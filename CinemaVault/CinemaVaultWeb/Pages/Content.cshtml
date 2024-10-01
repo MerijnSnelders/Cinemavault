@@ -3,25 +3,26 @@
 @{
 	ViewData["Title"] = "Content page";
 }
-
-<h1>@Model.Title</h1>
-<div class="card" style="width: 25rem;">
-	<div class="card-body">
-		<h5 class="card-subtitle">Description: @Model.Description</h5>
-		<br />
-		<h6 class="card-subtitle mb-2 text-body-secondary">Release date: @Model.ReleaseDate</h6>
-		<br />
-		<p class="card-subtitle">Genre: @Model.Genre</p>
+<form method="post">
+	<h1>@Model.contentDTO.content.Title</h1>
+	<div class="card" style="width: 25rem;">
+		<div class="card-body">
+			<h5 class="card-subtitle">Description: @Model.contentDTO.content.Description</h5>
+			<br />
+			<h6 class="card-subtitle mb-2 text-body-secondary">Release date: @Model.contentDTO.content.ReleaseDate</h6>
+			<br />
+			<p class="card-subtitle">Genre: @Model.contentDTO.content.Genre</p>
+		</div>
 	</div>
-</div>
-<div class="card mt-3">
-	<div class="card-body">
-		<p class="card-text">here will be the reviews</p>
+	<div class="card mt-3">
+		<div class="card-body">
+			<p class="card-text">here will be the reviews</p>
+		</div>
 	</div>
-</div>
 
-<div class="mb-3">
-	<label for="exampleFormControlTextarea1" class="form-label">Place review</label>
-	<textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
-</div>
-<button type="submit" class="btn btn-warning">Add review</button>
+	<div class="mb-3">
+		<label for="exampleFormControlTextarea1" class="form-label">Place review</label>
+		<textarea class="form-control" id="exampleFormControlTextarea1" rows="3" asp-for="Review"></textarea>
+	</div>
+	<button type="submit" class="btn btn-warning">Add review</button>
+</form>

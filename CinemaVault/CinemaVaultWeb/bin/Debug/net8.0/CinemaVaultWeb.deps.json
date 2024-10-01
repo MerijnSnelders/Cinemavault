@@ -10,6 +10,7 @@
         "dependencies": {
           "DTOs": "1.0.0",
           "DataLayer": "1.0.0",
+          "EntityLayer": "1.0.0",
           "LogicLayer": "1.0.0"
         },
         "runtime": {
@@ -93,6 +94,7 @@
       "System.Security.Principal.Windows/4.7.0": {},
       "DataLayer/1.0.0": {
         "dependencies": {
+          "EntityLayer": "1.0.0",
           "System.Data.SqlClient": "4.8.6"
         },
         "runtime": {
@@ -100,13 +102,22 @@
         }
       },
       "DTOs/1.0.0": {
+        "dependencies": {
+          "EntityLayer": "1.0.0"
+        },
         "runtime": {
           "DTOs.dll": {}
         }
       },
+      "EntityLayer/1.0.0": {
+        "runtime": {
+          "EntityLayer.dll": {}
+        }
+      },
       "LogicLayer/1.0.0": {
         "dependencies": {
-          "DataLayer": "1.0.0"
+          "DataLayer": "1.0.0",
+          "EntityLayer": "1.0.0"
         },
         "runtime": {
           "LogicLayer.dll": {}
@@ -189,6 +200,11 @@
       "sha512": ""
     },
     "DTOs/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "EntityLayer/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

@@ -13,3 +13,5 @@ C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\obj\Debug\net
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\obj\Debug\net8.0\refint\LogicLayer.dll
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\obj\Debug\net8.0\LogicLayer.pdb
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\obj\Debug\net8.0\ref\LogicLayer.dll
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\bin\Debug\net8.0\EntityLayer.dll
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\bin\Debug\net8.0\EntityLayer.pdb

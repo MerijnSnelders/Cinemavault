@@ -9,3 +9,7 @@ C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\DTOs\obj\Debug\net8.0\DT
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\DTOs\obj\Debug\net8.0\refint\DTOs.dll
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\DTOs\obj\Debug\net8.0\DTOs.pdb
 C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\DTOs\obj\Debug\net8.0\ref\DTOs.dll
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\DTOs\bin\Debug\net8.0\EntityLayer.dll
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\DTOs\bin\Debug\net8.0\EntityLayer.pdb
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\DTOs\obj\Debug\net8.0\DTOs.csproj.AssemblyReference.cache
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\DTOs\obj\Debug\net8.0\DTOs.csproj.Up2Date

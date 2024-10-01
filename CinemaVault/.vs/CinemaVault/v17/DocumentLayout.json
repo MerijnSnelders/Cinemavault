@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{7384D064-5C37-44C5-9B1D-1CF46EC42053}|DTOs\\DTOs.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\dtos\\dtos.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{7384D064-5C37-44C5-9B1D-1CF46EC42053}|DTOs\\DTOs.csproj|solutionrelative:dtos\\dtos.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\cinemavaultweb\\pages\\content.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|solutionrelative:cinemavaultweb\\pages\\content.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5230FCA0-FB05-4F7B-B26F-C79652583B28}|LogicLayer\\LogicLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\logiclayer\\logiclayer.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{5230FCA0-FB05-4F7B-B26F-C79652583B28}|LogicLayer\\LogicLayer.csproj|solutionrelative:logiclayer\\logiclayer.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\cinemavaultweb\\pages\\content.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|solutionrelative:cinemavaultweb\\pages\\content.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\cinemavaultweb\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|solutionrelative:cinemavaultweb\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,32 +22,45 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "DTOs",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DTOs\\DTOs.csproj",
-              "RelativeDocumentMoniker": "DTOs\\DTOs.csproj",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DTOs\\DTOs.csproj",
-              "RelativeToolTip": "DTOs\\DTOs.csproj",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2024-10-01T09:43:36.699Z",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "CinemaVaultWeb\\Pages\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Index.cshtml.cs",
+              "RelativeToolTip": "CinemaVaultWeb\\Pages\\Index.cshtml.cs",
+              "ViewState": "AQIAAAsAAAAAAAAAAAAAwCEAAAANAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-01T09:55:58.844Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "LogicLayer",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\LogicLayer.csproj",
-              "RelativeDocumentMoniker": "LogicLayer\\LogicLayer.csproj",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\LogicLayer.csproj",
-              "RelativeToolTip": "LogicLayer\\LogicLayer.csproj",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA4AAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2024-10-01T09:43:18.363Z",
+              "Title": "Content.cshtml",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Content.cshtml",
+              "RelativeDocumentMoniker": "CinemaVaultWeb\\Pages\\Content.cshtml",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Content.cshtml",
+              "RelativeToolTip": "CinemaVaultWeb\\Pages\\Content.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABUAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-10-01T09:52:14.518Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Content.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Content.cshtml.cs",
+              "RelativeDocumentMoniker": "CinemaVaultWeb\\Pages\\Content.cshtml.cs",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Content.cshtml.cs",
+              "RelativeToolTip": "CinemaVaultWeb\\Pages\\Content.cshtml.cs",
+              "ViewState": "AQIAABUAAAAAAAAAAAAQwDEAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-01T09:46:31.876Z",
               "EditorCaption": ""
             }
           ]
