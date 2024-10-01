@@ -9,7 +9,7 @@ namespace CinemaVaultWeb.Pages
 {
     public class ContentModel : PageModel
     {
-        private IContentManager contentManager;
+        private ContentManager contentManager;
         public ContentModel()
         {
             contentManager = new ContentManager(new ContentDbHelper());

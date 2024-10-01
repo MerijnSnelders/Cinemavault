@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace DataLayer
 {
-    public class SerieDbHelper
+    public class SerieDbHelper : ISerieDbHelper
     {
         private static readonly string connectionString = "Server=mssqlstud.fhict.local;Database=dbi512755_cinema;User Id=dbi512755_cinema;Password=Merijn2005;";
         public SerieDbHelper() { }

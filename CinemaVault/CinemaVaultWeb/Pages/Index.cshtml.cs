@@ -10,7 +10,7 @@ namespace CinemaVaultWeb.Pages
     public class IndexModel : PageModel
     {
         private readonly ILogger<IndexModel> _logger;
-        private IContentManager contentManager;
+        private ContentManager contentManager;
         private List<Content> contents;
 
         public IndexModel(ILogger<IndexModel> logger)

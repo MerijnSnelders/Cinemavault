@@ -6,8 +6,8 @@ namespace DataLayer
     public class ContentDbHelper : IContentDbHelper
     {
         private static readonly string connectionString = "Server=mssqlstud.fhict.local;Database=dbi512755_cinema;User Id=dbi512755_cinema;Password=Merijn2005;";
-        private MovieDbHelper movieDbHelper;
-        private SerieDbHelper serieDbHelper;
+        private IMovieDbHelper movieDbHelper;
+        private ISerieDbHelper serieDbHelper;
         public ContentDbHelper() 
         {
             movieDbHelper = new MovieDbHelper();

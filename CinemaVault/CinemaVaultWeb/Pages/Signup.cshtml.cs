@@ -14,7 +14,7 @@ namespace CinemaVaultWeb.Pages
 {
     public class SignupModel : PageModel
     {
-        private IUserManager userManager;
+        private UserManager userManager;
         public SignupModel()
         {
             userManager = new UserManager(new UserDbHelper());
