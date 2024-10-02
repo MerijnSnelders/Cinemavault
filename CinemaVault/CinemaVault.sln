@@ -32,7 +32,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DTOs", "DTOs\DTOs.csproj", 
 		{70EFEEEC-6BDB-4FB9-BE34-1D6436DADA9C} = {70EFEEEC-6BDB-4FB9-BE34-1D6436DADA9C}
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EntityLayer", "EntityLayer\EntityLayer.csproj", "{70EFEEEC-6BDB-4FB9-BE34-1D6436DADA9C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EntityLayer", "EntityLayer\EntityLayer.csproj", "{70EFEEEC-6BDB-4FB9-BE34-1D6436DADA9C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
