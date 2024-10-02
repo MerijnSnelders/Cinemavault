@@ -23,14 +23,15 @@ namespace DataLayer
 		public void AddReview(Review review)
         {
 			var conn = GetConnection();
-			string sql = @"INSERT INTO [Review] (ContentId, UserId, Comment, ReviewDate) 
-                           VALUES (@contentId, @userId, @comment, @reviewData)";
+			string sql = @"INSERT INTO [Review] (ContentId, UserId, Comment, ReviewDate, IsFlagged) 
+                           VALUES (@contentId, @userId, @comment, @reviewData, @isFlagged)";
 			SqlCommand cmd = new SqlCommand(sql, conn);
 
 			cmd.Parameters.AddWithValue("@contentId", review.ContentId);
 			cmd.Parameters.AddWithValue("@userId", review.User.Id);
 			cmd.Parameters.AddWithValue("@comment", review.Comment);
 			cmd.Parameters.AddWithValue("@reviewData", review.ReviewDate.Date);
+			cmd.Parameters.AddWithValue("@isFlagged", false);
 
 			conn.Open();
 			cmd.ExecuteNonQuery();
@@ -68,7 +69,7 @@ namespace DataLayer
         {
 			List<Review> reviews = new List<Review>();
 			var conn = GetConnection();
-			string sql = @"SELECT Id, ContentId, UserId, Comment, ReviewDate 
+			string sql = @"SELECT Id, ContentId, UserId, Comment, ReviewDate, IsFlagged 
                            FROM [Review] WHERE ContentId = @contentId";
 			SqlCommand cmd = new SqlCommand(sql, conn);
 
@@ -83,7 +84,8 @@ namespace DataLayer
 					(int)dr[1],
 					userDbHelper.GetUser((int)dr[2]),
 					dr[3].ToString(),
-					DateTime.Parse(dr[4].ToString())));
+					DateTime.Parse(dr[4].ToString()),
+					(bool)dr[5]));
 			}
 			conn.Close();
 			return reviews.ToArray();
@@ -92,7 +94,7 @@ namespace DataLayer
 		{
 			List<Review> reviews = new List<Review>();
 			var conn = GetConnection();
-			string sql = @"SELECT Id, ContentId, UserId, Comment, ReviewDate 
+			string sql = @"SELECT Id, ContentId, UserId, Comment, ReviewDate, IsFlagged 
                            FROM [Review] WHERE UserId = @userId";
 			SqlCommand cmd = new SqlCommand(sql, conn);
 
@@ -107,11 +109,26 @@ namespace DataLayer
 					(int)dr[1],
 					userDbHelper.GetUser((int)dr[2]),
 					dr[3].ToString(),
-					DateTime.Parse(dr[4].ToString())));
+					DateTime.Parse(dr[4].ToString()),
+					(bool)dr[5]));
 			}
 			conn.Close();
 			return reviews.ToArray();
 		}
+		public void FlagReview(Review review)
+		{
+			var conn = GetConnection();
+			string sql = @"UPDATE [Review] SET IsFlagged = @isFlagged
+						   WHERE Id = @id";
 
-	}
+			SqlCommand cmd = new SqlCommand(sql, conn);
+
+			cmd.Parameters.AddWithValue("@id", review.ReviewId);
+			cmd.Parameters.AddWithValue("@isFlagged", true);
+
+			conn.Open();
+			cmd.ExecuteNonQuery();
+			conn.Close();
+		}
+    }
 }

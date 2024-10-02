@@ -28,6 +28,7 @@ namespace CinemaVaultWeb.Pages
             var identity = User.FindFirst(ClaimTypes.Sid);
             if (identity != null)
             {
+                contentDTO.currrentUserId = int.Parse(identity.Value);
                 Content content = contentManager.GetContent(id);
                 if (content == null)
                 {
@@ -49,11 +50,12 @@ namespace CinemaVaultWeb.Pages
         {
             string filler = "";
 			var identity = User.FindFirst(ClaimTypes.Sid);
-            reviewManager.AddReview(new Review(0, id, new User(int.Parse(identity.Value),filler,filler,filler,filler,filler,filler), contentDTO.Review, DateTime.Now));
+            reviewManager.AddReview(new Review(0, id, new User(int.Parse(identity.Value),filler,filler,filler,filler,filler,filler), contentDTO.Review, DateTime.Now, false));
 			Content content = contentManager.GetContent(id);
 			contentDTO.content = content;
 			contentDTO.reviews = reviewManager.GetReviewsByContentId(id);
 			contentDTO.HasReviews = true;
+            contentDTO.Review = string.Empty;
 			if (contentDTO.reviews == null)
 			{
 				contentDTO.HasReviews = false;

@@ -17,5 +17,6 @@ namespace DTOs
 		public string Review { get; set; }
         public Review[] reviews { get; set; }
         public bool HasReviews  { get; set; }
+        public int currrentUserId { get; set; }
 	}
 }

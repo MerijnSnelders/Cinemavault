@@ -21,12 +21,25 @@
 				{
 					foreach (var review in Model.contentDTO.reviews)
 					{
-						<div class="card mt-1">
-							<div class="card-body">
-								<p class="card-text">@review.User.Username said: @review.Comment</p>
-								<sub>Review placed at: @review.ReviewDate.Date.Date.Date.Date.Date.Date.Date.Date.Date.Date.ToString("d")</sub>
+						if(review.IsFlagged && review.User.Id == Model.contentDTO.currrentUserId)
+						{
+							<div class="card text-white bg-danger mt-1">
+								<div class="card-body">
+									<div class="card-header">This comment has been flagged</div>
+									<p class="card-text">@review.User.Username said: @review.Comment</p>
+									<sub>Review placed at: @review.ReviewDate.Date.Date.Date.Date.Date.Date.Date.Date.Date.Date.ToString("d")</sub>
+								</div>
 							</div>
-						</div>
+						}
+						else if (review.IsFlagged != true)
+						{
+							<div class="card mt-1">
+								<div class="card-body">
+									<p class="card-text">@review.User.Username said: @review.Comment</p>
+									<sub>Review placed at: @review.ReviewDate.Date.Date.Date.Date.Date.Date.Date.Date.Date.Date.ToString("d")</sub>
+								</div>
+							</div>
+						}
 					}
 				}
 				else

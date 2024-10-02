@@ -104,7 +104,7 @@ namespace PresentationLayer
 
 		private void CheckReviewsBtn_Click(object sender, EventArgs e)
 		{
-			homePage.OpenChildForm(new CheckReviewPage(userManager.GetUser(users[UserLb.SelectedIndex].Id)));
+			homePage.OpenChildForm(new CheckReviewPage(userManager.GetUser(users[UserLb.SelectedIndex].Id), homePage));
 		}
 	}
 }

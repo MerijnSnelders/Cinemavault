@@ -35,6 +35,11 @@ namespace LogicLayer
         {
             return reviewDbHelper.GetReviewsByUserId(userId);
 		}
+        public void FlagReview(Review review)
+        {
+            reviewDbHelper.FlagReview(review);
+        }
 
-	}
+
+    }
 }
