@@ -1,0 +1,345 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\CinemaVaultWeb.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\CinemaVaultWeb.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\CinemaVaultWeb.csproj",
+        "projectName": "CinemaVaultWeb",
+        "projectPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\CinemaVaultWeb.csproj",
+        "packagesPath": "C:\\Users\\merij\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\merij\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\DataLayer.csproj": {
+                "projectPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\DataLayer.csproj"
+              },
+              "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DTOs\\DTOs.csproj": {
+                "projectPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DTOs\\DTOs.csproj"
+              },
+              "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\EntityLayer\\EntityLayer.csproj": {
+                "projectPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\EntityLayer\\EntityLayer.csproj"
+              },
+              "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\LogicLayer.csproj": {
+                "projectPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\LogicLayer.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.200/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\DataLayer.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\DataLayer.csproj",
+        "projectName": "DataLayer",
+        "projectPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\DataLayer.csproj",
+        "packagesPath": "C:\\Users\\merij\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\merij\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\EntityLayer\\EntityLayer.csproj": {
+                "projectPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\EntityLayer\\EntityLayer.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "System.Data.SqlClient": {
+              "target": "Package",
+              "version": "[4.8.6, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.200/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DTOs\\DTOs.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DTOs\\DTOs.csproj",
+        "projectName": "DTOs",
+        "projectPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DTOs\\DTOs.csproj",
+        "packagesPath": "C:\\Users\\merij\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DTOs\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\merij\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\EntityLayer\\EntityLayer.csproj": {
+                "projectPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\EntityLayer\\EntityLayer.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.200/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\EntityLayer\\EntityLayer.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\EntityLayer\\EntityLayer.csproj",
+        "projectName": "EntityLayer",
+        "projectPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\EntityLayer\\EntityLayer.csproj",
+        "packagesPath": "C:\\Users\\merij\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\EntityLayer\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\merij\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.200/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\LogicLayer.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\LogicLayer.csproj",
+        "projectName": "LogicLayer",
+        "projectPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\LogicLayer.csproj",
+        "packagesPath": "C:\\Users\\merij\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\merij\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\DataLayer.csproj": {
+                "projectPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\DataLayer\\DataLayer.csproj"
+              },
+              "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\EntityLayer\\EntityLayer.csproj": {
+                "projectPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\EntityLayer\\EntityLayer.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.200/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

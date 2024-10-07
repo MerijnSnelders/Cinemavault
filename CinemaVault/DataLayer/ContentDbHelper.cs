@@ -146,7 +146,46 @@ namespace DataLayer
         }
         public Content[] SearchContent(string query)
         {
-            return null;
+            List<Content> foundContent = new List<Content>();
+            List<string> movieList = new List<string>();
+
+            var conn = GetConnection();
+            string sql = @"SELECT * FROM Content 
+                           WHERE Title LIKE @query";
+            SqlCommand cmd = new SqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@query", "%"+query+"%");
+
+            conn.Open();
+            var dr = cmd.ExecuteReader();
+            while(dr.Read()) 
+            {
+                movieList = movieDbHelper.GetMovie((int)dr[0]);
+                if (movieList.Count != 0)
+                {
+                    foundContent.Add(new Movie((int)dr[0],
+                        dr[1].ToString(),
+                        dr[2].ToString(),
+                        dr[3].ToString(),
+                        DateTime.Parse(dr[4].ToString()),
+                        movieList[0],
+                        TimeSpan.Parse(movieList[1])));
+
+                }
+                else
+                {
+                    movieList = serieDbHelper.GetSerie((int)dr[0]);
+                    foundContent.Add(new Serie((int)dr[0],
+                        dr[1].ToString(),
+                        dr[2].ToString(),
+                        dr[3].ToString(),
+                        DateTime.Parse(dr[4].ToString()),
+                        int.Parse(movieList[0]),
+                        int.Parse(movieList[1])));
+                }
+            }
+            conn.Close();
+
+            return foundContent.ToArray();
         }
         public Content[] GetAllContent()
         {

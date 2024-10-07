@@ -1,0 +1,17 @@
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\bin\Debug\net8.0\LogicLayer.deps.json
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\bin\Debug\net8.0\LogicLayer.dll
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\bin\Debug\net8.0\LogicLayer.pdb
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\bin\Debug\net8.0\DataLayer.dll
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\bin\Debug\net8.0\DataLayer.pdb
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\obj\Debug\net8.0\LogicLayer.csproj.AssemblyReference.cache
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\obj\Debug\net8.0\LogicLayer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\obj\Debug\net8.0\LogicLayer.AssemblyInfoInputs.cache
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\obj\Debug\net8.0\LogicLayer.AssemblyInfo.cs
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\obj\Debug\net8.0\LogicLayer.csproj.CoreCompileInputs.cache
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\obj\Debug\net8.0\LogicLayer.csproj.Up2Date
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\obj\Debug\net8.0\LogicLayer.dll
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\obj\Debug\net8.0\refint\LogicLayer.dll
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\obj\Debug\net8.0\LogicLayer.pdb
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\obj\Debug\net8.0\ref\LogicLayer.dll
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\bin\Debug\net8.0\EntityLayer.dll
+C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\LogicLayer\bin\Debug\net8.0\EntityLayer.pdb
