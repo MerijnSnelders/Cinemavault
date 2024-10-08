@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CinemaVaultWeb")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b2d4d0d07b13805f0f23fd2a9ad1797e2635d13d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ca72a453e5c8bd2bace94a503ab24fb402652d0b")]
 [assembly: System.Reflection.AssemblyProductAttribute("CinemaVaultWeb")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CinemaVaultWeb")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

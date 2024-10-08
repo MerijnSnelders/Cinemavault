@@ -1,3 +1,5 @@
+using DataLayer;
+using LogicLayer;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using System.Security.Claims;
 
@@ -5,6 +7,19 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+// services will be created once per request and shared across different components
+// UserManager will automatically get the services they depend on (like IUserDbHelper),
+
+
+builder.Services.AddScoped<UserManager>();
+builder.Services.AddScoped<IUserDbHelper, UserDbHelper>();
+
+builder.Services.AddScoped<ReviewManager>();
+builder.Services.AddScoped<IReviewDbHelper, ReviewDbHelper>();
+
+builder.Services.AddScoped<ContentManager>();
+builder.Services.AddScoped<IContentDbHelper, ContentDbHelper>();
 
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)

@@ -13,9 +13,9 @@ namespace CinemaVaultWeb.Pages
     {
         private UserManager userManager;
 
-        public LoginModel()
+        public LoginModel(UserManager userManager)
         {
-            userManager = new UserManager(new UserDbHelper());
+            this.userManager = userManager; //new UserManager(new UserDbHelper());
             LoginDTO = new LoginDTO();
         }
         [BindProperty]

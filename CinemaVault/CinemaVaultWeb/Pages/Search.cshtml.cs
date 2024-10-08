@@ -10,9 +10,9 @@ namespace CinemaVaultWeb.Pages
     public class SearchModel : PageModel
     {
         private ContentManager contentManager;
-        public SearchModel()
+        public SearchModel(ContentManager contentManager)
         {
-            contentManager = new ContentManager(new ContentDbHelper());
+            this.contentManager = contentManager;
         }
         [BindProperty]
         public string Query { get; set; }

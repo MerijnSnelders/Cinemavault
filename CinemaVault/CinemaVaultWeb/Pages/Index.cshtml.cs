@@ -13,10 +13,10 @@ namespace CinemaVaultWeb.Pages
         private ContentManager contentManager;
         private List<Content> contents;
 
-        public IndexModel(ILogger<IndexModel> logger)
+        public IndexModel(ILogger<IndexModel> logger, ContentManager contentManager)
         {
             _logger = logger;
-            contentManager = new ContentManager(new ContentDbHelper());
+            this.contentManager = contentManager;
             contents = new List<Content>();
         }
 

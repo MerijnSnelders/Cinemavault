@@ -14,10 +14,10 @@ namespace CinemaVaultWeb.Pages
     {
         private ContentManager contentManager;
         private ReviewManager reviewManager;
-        public ContentModel()
+        public ContentModel(ReviewManager reviewManager, ContentManager contentManager)
         {
-            contentManager = new ContentManager(new ContentDbHelper());
-            reviewManager = new ReviewManager(new ReviewDbHelper(new UserDbHelper()));
+            this.contentManager = contentManager;
+            this.reviewManager = reviewManager;
             contentDTO = new ContentDTO();
         }
 		[BindProperty]
