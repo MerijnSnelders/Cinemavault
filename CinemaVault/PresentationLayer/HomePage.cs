@@ -20,7 +20,7 @@ namespace PresentationLayer
 			MidTopPanel.Size = new Size(7, 60);
 			PanelMenu.Controls.Add(MidTopPanel);
 			this.MaximizedBounds = Screen.FromHandle(this.Handle).WorkingArea;
-			contentManager = new ContentManager(new ContentDbHelper());
+			contentManager = new ContentManager(new ContentDbHelper(new MovieDbHelper(), new SerieDbHelper()));
 			userManager = new UserManager(new UserDbHelper());
 		}
 

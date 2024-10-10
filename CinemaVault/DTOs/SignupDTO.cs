@@ -22,6 +22,7 @@ namespace DTOs
         public string Lastname { get; set; } = null!;
         [Required]
         public string Description { get; set; } = null!;
+        public string Message { get; set; } = string.Empty;
         public SignupDTO() { }
     }
 }

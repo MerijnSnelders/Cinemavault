@@ -4,7 +4,7 @@
 	ViewData["Title"] = "Login";
 }
 <form method="post">
-    <span class="text-danger">@Model.Message</span>
+    <span class="text-danger">@Model.LoginDTO.Message</span>
     <div class="mb-3">
         <label for="InputUsername" class="form-label">Username</label>
         <input type="text" class="form-control" id="InputUsername" aria-describedby="username" asp-for="LoginDTO.Username">

@@ -83,6 +83,10 @@ namespace LogicLayer
                 return false;
             return true;
         }
+        public bool CheckIfEmailIsValid(string email)
+        {
+            return isValidEmail(email);
+        }
         private bool userNameCheck(int id, string username)
         {
             if(this.GetAllUserNamesExceptUser(id).Contains(username))
@@ -92,6 +96,8 @@ namespace LogicLayer
         private bool isValidEmail(string email)
         {
             Regex regexEmail = new Regex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$", RegexOptions.IgnoreCase);
+            bool t = regexEmail.IsMatch(email);
+            bool v = t;
             return !regexEmail.IsMatch(email);
         }
     }

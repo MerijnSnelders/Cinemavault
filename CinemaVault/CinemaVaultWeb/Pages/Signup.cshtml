@@ -4,7 +4,7 @@
 	ViewData["Title"] = "Sign-up";
 }
 <form class="row g-3" method="post">
-    <span class="text-danger">@Model.Message</span>
+    <span class="text-danger">@Model.SignupDTO.Message</span>
     <div class="col-md-6">
         <label for="InputUsername" class="form-label">Username</label>
         <input type="text" class="form-control" id="InputUsername" asp-for="SignupDTO.Username">

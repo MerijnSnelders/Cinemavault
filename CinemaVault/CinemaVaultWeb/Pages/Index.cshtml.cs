@@ -1,5 +1,6 @@
 using DataLayer;
 using DataLayer.Entitys;
+using DTOs;
 using LogicLayer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -11,16 +12,15 @@ namespace CinemaVaultWeb.Pages
     {
         private readonly ILogger<IndexModel> _logger;
         private ContentManager contentManager;
-        private List<Content> contents;
 
         public IndexModel(ILogger<IndexModel> logger, ContentManager contentManager)
         {
             _logger = logger;
             this.contentManager = contentManager;
-            contents = new List<Content>();
+            IndexDTO = new IndexDTO();
         }
 
-        public Content[] Contents { get { return contents.ToArray(); } }
+        public IndexDTO IndexDTO { get; set; }
 
         public async Task<IActionResult> OnPost()
         {
@@ -33,7 +33,7 @@ namespace CinemaVaultWeb.Pages
             if (identity != null)
             {
                 // algorithm
-                contents = contentManager.GetAllContent().ToList();
+                IndexDTO.Contents = contentManager.GetAllContent();
                 return Page();
             }
             return Redirect("/Login");

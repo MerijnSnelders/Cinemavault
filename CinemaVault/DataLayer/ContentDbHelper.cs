@@ -8,10 +8,10 @@ namespace DataLayer
         private static readonly string connectionString = "Server=mssqlstud.fhict.local;Database=dbi512755_cinema;User Id=dbi512755_cinema;Password=Merijn2005;";
         private IMovieDbHelper movieDbHelper;
         private ISerieDbHelper serieDbHelper;
-        public ContentDbHelper() 
+        public ContentDbHelper(MovieDbHelper movieDbHelper, SerieDbHelper serieDbHelper) 
         {
-            movieDbHelper = new MovieDbHelper();
-            serieDbHelper = new SerieDbHelper();
+            this.movieDbHelper = movieDbHelper;
+            this.serieDbHelper = serieDbHelper;
         }
 
         public SqlConnection GetConnection()

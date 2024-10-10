@@ -20,9 +20,10 @@ namespace CinemaVaultWeb.Pages
         }
         [BindProperty]
         public LoginDTO LoginDTO { get; set; } = null!;
-        public string Message { get; set; }
+        
         public async Task<IActionResult> OnPost()
         {
+            ModelState.Remove(LoginDTO.Message);
             if (!ModelState.IsValid) return Page();
 
             var loggedInUser = this.userManager.Login(this.LoginDTO.Username, this.LoginDTO.Password);
@@ -42,7 +43,7 @@ namespace CinemaVaultWeb.Pages
 
             }
 
-            Message = "Login failed! Username or password is incorrect!";
+            LoginDTO.Message = "Login failed! Username or password is incorrect!";
             return Page();
         }
         public void OnGet()

@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "zQmo4rV8xpFxNmyymYQUy7HqT/F8aPTPpqnH7KLfS9c=",
+  "Hash": "mP+6/iGffXbS0Tf8nd53ygrIumOhBy029t2dnfVmQ1M=",
   "Source": "CinemaVaultWeb",
   "BasePath": "_content/CinemaVaultWeb",
   "Mode": "Default",
@@ -53,6 +53,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\CinemaVaultWeb.bundle.scp.css"
+    },
+    {
+      "Identity": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\wwwroot\\css\\ProfilePage.css",
+      "SourceId": "CinemaVaultWeb",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\wwwroot\\",
+      "BasePath": "_content/CinemaVaultWeb",
+      "RelativePath": "css/ProfilePage.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\ProfilePage.css"
     },
     {
       "Identity": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\wwwroot\\css\\site.css",

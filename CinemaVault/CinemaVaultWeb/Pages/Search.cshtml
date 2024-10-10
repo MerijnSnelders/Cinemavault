@@ -5,23 +5,23 @@
 }
 <form method="post">
     <div class="d-flex mb-2">
-        <input class="form-control me-2" type="text" placeholder="Search" aria-label="Search" asp-for="Query">
+        <input class="form-control me-2" type="text" placeholder="Search" aria-label="Search" asp-for="SearchDTO.Query">
         <button class="btn btn-outline-warning" type="submit">Search</button>
     </div>
     <div class="form-check form-switch">
-        <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" asp-for="IsShortForm" checked>
+        <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" asp-for="SearchDTO.IsShortForm">
         <label class="form-check-label" for="flexSwitchCheckChecked">Short form content</label>
     </div>
     <div class="form-check form-switch">
-        <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" asp-for="IsLongForm" checked>
+        <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" asp-for="SearchDTO.IsLongForm">
         <label class="form-check-label" for="flexSwitchCheckChecked">Long form content</label>
     </div>
 </form>
 <div class="row align-items-center" style="padding-top: 10px;">
     @{
-        if (Model.contents != null)
+        if (Model.SearchDTO.contents != null)
         {
-            foreach (var content in Model.contents)
+            foreach (var content in Model.SearchDTO.contents)
             {
                 <div class="col-sm-4 mb-3 mb-sm-0">
                     <div class="card">
@@ -36,3 +36,6 @@
         }
     }
 </div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

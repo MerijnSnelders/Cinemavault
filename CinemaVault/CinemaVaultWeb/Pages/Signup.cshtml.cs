@@ -21,10 +21,11 @@ namespace CinemaVaultWeb.Pages
         }
         [BindProperty]
         public SignupDTO SignupDTO { get; set; }
-        public string Message { get; set; }
+        
 
         public async Task<IActionResult> OnPost()
         {
+            ModelState.Remove(SignupDTO.Message);
             if (!ModelState.IsValid) return Page();
             if (verifyData()!)
             {
@@ -47,10 +48,10 @@ namespace CinemaVaultWeb.Pages
 
                 }
 
-                Message = "Login failed! Username or password is incorrect!";
+                SignupDTO.Message = "Login failed! Username or password is incorrect!";
                 return Page();
             }
-            Message = "Username already taken";
+            SignupDTO.Message = "Username already taken";
             return Page();
            
         }

@@ -1,5 +1,6 @@
 using DataLayer;
 using DataLayer.Entitys;
+using DTOs;
 using LogicLayer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -13,38 +14,34 @@ namespace CinemaVaultWeb.Pages
         public SearchModel(ContentManager contentManager)
         {
             this.contentManager = contentManager;
+            SearchDTO = new SearchDTO();
         }
         [BindProperty]
-        public string Query { get; set; }
-        [BindProperty]
-        public bool IsLongForm { get; set; }
-        [BindProperty]
-        public bool IsShortForm { get; set; }
-        public Content[] contents { get; set; }
+        public SearchDTO SearchDTO { get; set; }
         public async Task<IActionResult> OnGet()
         {
             var identity = User.FindFirst(ClaimTypes.Sid);
             if (identity != null)
             {
-                contents = contentManager.SearchContent(string.Empty);
+                SearchDTO.contents = contentManager.SearchContent(string.Empty);
                 return Page();
             }
             return Redirect("/Login");
         }
-        public void OnPost()
+        public async Task<IActionResult> OnPost()
         {
             List<Content> remainingContent = new List<Content>();
-            Content[] allFoundContent = contentManager.SearchContent(Query);
+            Content[] allFoundContent = contentManager.SearchContent(SearchDTO.Query);
             foreach(Content content in allFoundContent)
             {
-                if (IsLongForm)
+                if (SearchDTO.IsLongForm)
                 {
                     if (content.IsLongForm())
                     {
                         remainingContent.Add(content);
                     }    
                 }
-                else if(IsShortForm)
+                else if(SearchDTO.IsShortForm)
                 {
                     if (content.IsShortForm())
                     {
@@ -52,7 +49,8 @@ namespace CinemaVaultWeb.Pages
                     }
                 }
             }
-            contents = remainingContent.ToArray();
+            SearchDTO.contents = remainingContent.ToArray();
+            return Page();
         }
     }
 }

@@ -5,6 +5,10 @@
       "PackagePath": "staticwebassets\\CinemaVaultWeb.bundle.scp.css"
     },
     {
+      "Id": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\wwwroot\\css\\ProfilePage.css",
+      "PackagePath": "staticwebassets\\css\\ProfilePage.css"
+    },
+    {
       "Id": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\wwwroot\\css\\site.css",
       "PackagePath": "staticwebassets\\css\\site.css"
     },

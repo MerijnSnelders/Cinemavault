@@ -39,7 +39,5 @@ namespace LogicLayer
         {
             reviewDbHelper.FlagReview(review);
         }
-
-
     }
 }
