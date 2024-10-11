@@ -18,11 +18,18 @@ builder.Services.AddScoped<IUserDbHelper, UserDbHelper>();
 builder.Services.AddScoped<ReviewManager>();
 builder.Services.AddScoped<IReviewDbHelper, ReviewDbHelper>();
 
-builder.Services.AddScoped<ContentManager>();
-builder.Services.AddScoped<IContentDbHelper, ContentDbHelper>();
+//builder.Services.AddScoped<IMovieDbHelper, MovieDbHelper>();
+//builder.Services.AddScoped<ISerieDbHelper, SerieDbHelper>();
 
+builder.Services.AddScoped<ContentManager>();
+//builder.Services.AddScoped<IContentDbHelper, ContentDbHelper>();
+
+
+builder.Services.AddScoped<IContentDbHelper, ContentDbHelper>();
 builder.Services.AddScoped<IMovieDbHelper, MovieDbHelper>();
 builder.Services.AddScoped<ISerieDbHelper, SerieDbHelper>();
+
+
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme, options =>
