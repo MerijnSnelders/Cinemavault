@@ -1,0 +1,31 @@
+﻿@page
+@model CinemaVaultWeb.Pages.ProfileModel
+@{
+	ViewData["Title"] = "Profile page";
+}
+<link rel="stylesheet" href="/css/ProfilePage.css" asp-append-version="true" />
+<form method="post">
+    <div class="card pt-2">
+        <div class="card-body">
+            <div class="ProfileBox">
+                <h5 class="card-title">Profile</h5>
+                <div class="field">
+                    <input type="text" class="card-text" asp-for="@Model.ProfileDTO.user.Username" disabled />
+                </div>
+                <div class="field">
+                    <input type="text" class="card-text" asp-for="@Model.ProfileDTO.user.Email" disabled />
+                </div>
+                <div class="field">
+                    <input type="text" class="card-text" asp-for="@Model.ProfileDTO.user.Firstname" disabled/>
+                </div>
+                <div class="field">
+                    <input type="text" class="card-text" asp-for="@Model.ProfileDTO.user.Lastname" disabled />
+                </div>
+                <div class="field">
+                    <input type="text" class="card-text" asp-for="@Model.ProfileDTO.user.Description" disabled />
+                </div>
+                <a href="#" class="btn btn-warning">Watchlist</a>
+            </div>
+        </div>
+    </div>
+</form>
