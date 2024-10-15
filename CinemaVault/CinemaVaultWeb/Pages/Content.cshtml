@@ -3,58 +3,78 @@
 @{
 	ViewData["Title"] = "Content page";
 }
-<form method="post">
-	<h1>@Model.contentDTO.content.Title</h1>
-	<div class="card" style="width: 25rem;">
-		<div class="card-body">
-			<h5 class="card-subtitle">Description: @Model.contentDTO.content.Description</h5>
-			<br />
-			<h6 class="card-subtitle mb-2 text-body-secondary">Release date: @Model.contentDTO.content.ReleaseDate.Date.ToString("d")</h6>
-			<br />
-			<p class="card-subtitle">Genre: @Model.contentDTO.content.Genre</p>
-		</div>
+
+<h1>@Model.contentDTO.content.Title</h1>
+<div class="card" style="width: 25rem;">
+	<div class="card-body">
+		<h5 class="card-subtitle">Description: @Model.contentDTO.content.Description</h5>
+		<br />
+		<h6 class="card-subtitle mb-2 text-body-secondary">Release date: @Model.contentDTO.content.ReleaseDate.Date.ToString("d")</h6>
+		<br />
+		<p class="card-subtitle">Genre: @Model.contentDTO.content.Genre</p>
 	</div>
-	<div class="card mt-3">
-		<div class="card-body">
-			@{
-				if (Model.contentDTO.HasReviews)
+</div>
+
+<form method="post">
+	@{
+		if (Model.contentDTO.IsAddedToWatchlist)
+		{
+			<button type="submit" class="btn btn-warning mt-3" name="action" value="RemoveFromWatchlist">Remove from watchlist</button>
+		}
+		else
+		{
+			<button type="submit" class="btn btn-warning mt-3" name="action" value="Watchlist">Add to watchlist</button>
+		}
+	}
+</form>
+
+<div class="card mt-3">
+	<h5 class="card-subtitle m-3">Reviews</h5>
+	<div class="card-body">
+		@{
+			if (Model.contentDTO.HasReviews)
+			{
+				foreach (var review in Model.contentDTO.reviews)
 				{
-					foreach (var review in Model.contentDTO.reviews)
+					if(review.IsFlagged && review.User.Id == Model.contentDTO.currrentUserId)
 					{
-						if(review.IsFlagged && review.User.Id == Model.contentDTO.currrentUserId)
-						{
-							<div class="card text-white bg-danger mt-1">
-								<div class="card-body">
-									<div class="card-header">This comment has been flagged!</div>
-									<p class="card-text">@review.User.Username said: @review.Comment</p>
-									<sub>Review placed at: @review.ReviewDate.Date.Date.Date.Date.Date.Date.Date.Date.Date.Date.ToString("d")</sub>
-								</div>
+						<div class="card text-white bg-danger mt-1">
+							<div class="card-body">
+								<div class="card-header">This comment has been flagged!</div>
+								<p class="card-text">@review.User.Username said: @review.Comment</p>
+								<sub>Review placed at: @review.ReviewDate.Date.Date.Date.Date.Date.Date.Date.Date.Date.Date.ToString("d")</sub>
 							</div>
-						}
-						else if (review.IsFlagged != true)
-						{
-							<div class="card mt-1">
-								<div class="card-body">
-									<p class="card-text">@review.User.Username said: @review.Comment</p>
-									<sub>Review placed at: @review.ReviewDate.Date.Date.Date.Date.Date.Date.Date.Date.Date.Date.ToString("d")</sub>
-								</div>
+						</div>
+					}
+					else if (review.IsFlagged != true)
+					{
+						<div class="card mt-1">
+							<div class="card-body">
+								<p class="card-text">@review.User.Username said: @review.Comment</p>
+								<sub>Review placed at: @review.ReviewDate.Date.Date.Date.Date.Date.Date.Date.Date.Date.Date.ToString("d")</sub>
 							</div>
-						}
+						</div>
 					}
 				}
-				else
-				{
-					<p class="card-text">There are no reviews yet</p>
-				}
-
 			}
-			
-		</div>
+			else
+			{
+				<p class="card-text">There are no reviews yet</p>
+			}
+			}
+		
 	</div>
-
+</div>
+<form method="post">
 	<div class="mb-3">
 		<label for="exampleFormControlTextarea1" class="form-label">Place review</label>
 		<textarea class="form-control" id="exampleFormControlTextarea1" rows="3" asp-for="contentDTO.Review"></textarea>
+		<span class="text-danger" asp-validation-for="contentDTO.Review"></span>
 	</div>
-	<button type="submit" class="btn btn-warning">Add review</button>
+	<button type="submit" class="btn btn-warning" name="action" value="Review">Add review</button>
 </form>
+
+
+@section Scripts {
+		<partial name="_ValidationScriptsPartial" />
+}

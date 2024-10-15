@@ -18,5 +18,6 @@ namespace DTOs
         public Review[] reviews { get; set; }
         public bool HasReviews  { get; set; }
         public int currrentUserId { get; set; }
+        public bool IsAddedToWatchlist { get; set; }
 	}
 }

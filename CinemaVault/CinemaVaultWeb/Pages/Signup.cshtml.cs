@@ -15,9 +15,12 @@ namespace CinemaVaultWeb.Pages
     public class SignupModel : PageModel
     {
         private UserManager userManager;
-        public SignupModel(UserManager userManager)
+        private WatchlistManager watchlistManager;
+        public SignupModel(UserManager userManager, WatchlistManager watchlistManager)
         {
             this.userManager = userManager;
+            this.watchlistManager = watchlistManager;
+            SignupDTO = new SignupDTO();
         }
         [BindProperty]
         public SignupDTO SignupDTO { get; set; }
@@ -33,10 +36,11 @@ namespace CinemaVaultWeb.Pages
 
                 var loggedInUser = this.userManager.Login(this.SignupDTO.Username, this.SignupDTO.Password);
 
+                watchlistManager.AddWatchlist(loggedInUser.Id);
+
                 if (loggedInUser != null)
                 {
-                    var claims = new List<Claim>()
-                {
+                    var claims = new List<Claim>(){
                     new Claim(ClaimTypes.Email, loggedInUser.Email),
                     new Claim(ClaimTypes.Sid, loggedInUser.Id.ToString()),
                 };
@@ -44,6 +48,7 @@ namespace CinemaVaultWeb.Pages
                     var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                     await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
 
+                    
                     return Redirect("/Index");
 
                 }

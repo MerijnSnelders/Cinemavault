@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
 using System.Reflection.Metadata;
 using System.Security.Claims;
+using System.Security.Principal;
 
 namespace CinemaVaultWeb.Pages
 {
@@ -14,10 +15,12 @@ namespace CinemaVaultWeb.Pages
     {
         private ContentManager contentManager;
         private ReviewManager reviewManager;
-        public ContentModel(ReviewManager reviewManager, ContentManager contentManager)
+        private WatchlistManager watchlistManager;
+        public ContentModel(ReviewManager reviewManager, ContentManager contentManager, WatchlistManager watchlistManager)
         {
             this.contentManager = contentManager;
             this.reviewManager = reviewManager;
+            this.watchlistManager = watchlistManager;
             contentDTO = new ContentDTO();
         }
 		[BindProperty]
@@ -40,27 +43,42 @@ namespace CinemaVaultWeb.Pages
 				if (contentDTO.reviews.Count() == 0)
                 {
                     contentDTO.HasReviews = false;
-                    return Page();
                 }
+                contentDTO.IsAddedToWatchlist = watchlistManager.ContentIsAddedByUser(contentDTO.currrentUserId, id);
                 return Page();
             }
             return Redirect("/Login");
         }
-        public async Task<IActionResult> OnPost(int id)
+        public async Task<IActionResult> OnPost(int id, string action)
         {
-            string filler = "";
-			var identity = User.FindFirst(ClaimTypes.Sid);
-            reviewManager.AddReview(new Review(0, id, new User(int.Parse(identity.Value),filler,filler,filler,filler,filler,filler), contentDTO.Review, DateTime.Now, false));
+            var identity = User.FindFirst(ClaimTypes.Sid);
+
+			if (action == "Review")
+            {
+                string filler = "";
+                reviewManager.AddReview(new Review(0, id, new User(int.Parse(identity.Value), filler, filler, filler, filler, filler, filler), contentDTO.Review, DateTime.Now, false));
+            }
+            else if (action == "Watchlist")
+            {
+				watchlistManager.AddContentToWatchlist(id, int.Parse(identity.Value));
+            }
+            else if(action == "RemoveFromWatchlist")
+            {
+                watchlistManager.RemoveContentFromWatchlist(int.Parse(identity.Value), id);
+            }
+
 			Content content = contentManager.GetContent(id);
 			contentDTO.content = content;
 			contentDTO.reviews = reviewManager.GetReviewsByContentId(id);
 			contentDTO.HasReviews = true;
-            contentDTO.Review = string.Empty;
+			contentDTO.Review = "";
+			contentDTO.currrentUserId = int.Parse(identity.Value);
 			if (contentDTO.reviews == null)
 			{
 				contentDTO.HasReviews = false;
 				return Page();
 			}
+            contentDTO.IsAddedToWatchlist = watchlistManager.ContentIsAddedByUser(contentDTO.currrentUserId, id);
 			return Page();
         }
     }

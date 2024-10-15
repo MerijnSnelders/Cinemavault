@@ -9,6 +9,7 @@ namespace DTOs
 {
     public class SignupDTO
     {
+        public SignupDTO() { }
         [Required]
         public string Username { get; set; } = null!;
         [Required]
@@ -23,6 +24,6 @@ namespace DTOs
         [Required]
         public string Description { get; set; } = null!;
         public string Message { get; set; } = string.Empty;
-        public SignupDTO() { }
+
     }
 }
