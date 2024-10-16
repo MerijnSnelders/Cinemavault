@@ -12,12 +12,14 @@ namespace CinemaVaultWeb.Pages
     {
         private readonly ILogger<IndexModel> _logger;
         private ContentManager contentManager;
+        private RecommendationSystem recommendationSystem;
 
-        public IndexModel(ILogger<IndexModel> logger, ContentManager contentManager)
+        public IndexModel(ILogger<IndexModel> logger, ContentManager contentManager, RecommendationSystem recommendationSystem)
         {
             _logger = logger;
             this.contentManager = contentManager;
             IndexDTO = new IndexDTO();
+            this.recommendationSystem = recommendationSystem;
         }
 
         public IndexDTO IndexDTO { get; set; }
@@ -33,10 +35,15 @@ namespace CinemaVaultWeb.Pages
             if (identity != null)
             {
                 // algorithm
-                IndexDTO.Contents = contentManager.GetAllContent();
+
+                IndexDTO.Contents = recommendationSystem.RecommendContent(int.Parse(identity.Value));
+                if(IndexDTO.Contents.Count() == 0)
+                {
+                    IndexDTO.Contents = recommendationSystem.GetMostedLikedContent();
+                }
                 return Page();
             }
             return Redirect("/Login");
         }
     }
-}
+} 

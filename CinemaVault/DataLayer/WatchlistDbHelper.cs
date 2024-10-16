@@ -114,5 +114,29 @@ namespace DataLayer
 			cmd.ExecuteNonQuery();
 			conn.Close();
 		}
+		public Content[] GetTopContent()
+		{
+			List<Content> TopContent = new List<Content>();
+			List<int> topContentIDs = new List<int>();
+			var conn = GetConnection();
+			string sql = @"SELECT TOP 3 wc.ContentId, COUNT(wc.ContentId) AS WatchlistCount
+						   FROM WatchlistContent wc
+						   GROUP BY wc.ContentId
+						   ORDER BY WatchlistCount DESC";
+			SqlCommand cmd = new SqlCommand(sql,conn);
+			conn.Open();
+			var dr = cmd.ExecuteReader();
+			while (dr.Read())
+			{
+				topContentIDs.Add((int)dr[0]);
+			}
+			conn.Close();
+
+			foreach(int contentId in  topContentIDs)
+			{
+				TopContent.Add(contentDbHelper.GetContent(contentId));
+			}
+			return TopContent.ToArray();
+        }
 	}
 }

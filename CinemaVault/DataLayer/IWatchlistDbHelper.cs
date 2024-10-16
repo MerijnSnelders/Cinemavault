@@ -15,6 +15,8 @@ namespace DataLayer
 		public Watchlist GetWatchlistForUser(int userId);
 		public bool ContentIsAddedByUser(int userId, int contentId);
 		public void RemoveContentFromWatchlist(int userId, int contentId);
+		public Content[] GetTopContent();
 
-	}
+
+    }
 }

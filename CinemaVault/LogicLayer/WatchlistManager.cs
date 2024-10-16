@@ -40,5 +40,6 @@ namespace LogicLayer
 		{
 			watchlistDbHelper.RemoveContentFromWatchlist(userId, contentId);
 		}
+		
 	}
 }
