@@ -46,8 +46,14 @@ namespace CinemaVaultWeb.Pages
             LoginDTO.Message = "Login failed! Username or password is incorrect!";
             return Page();
         }
-        public void OnGet()
+        public async Task<IActionResult> OnGet()
         {
+            var identity = User.FindFirst(ClaimTypes.Sid);
+            if (identity != null)
+            {
+                return Redirect("/Index");
+            }
+            return Page();
         }
     }
 }

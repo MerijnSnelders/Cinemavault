@@ -31,7 +31,16 @@ namespace CinemaVaultWeb.Pages
         public async Task<IActionResult> OnPost()
         {
             List<Content> remainingContent = new List<Content>();
-            Content[] allFoundContent = contentManager.SearchContent(SearchDTO.Query);
+            Content[] allFoundContent;
+
+			if (SearchDTO.Query == null) 
+            {
+                allFoundContent = contentManager.GetAllContent();
+            }
+            else
+            {
+				allFoundContent = contentManager.SearchContent(SearchDTO.Query);
+			}	
             foreach(Content content in allFoundContent)
             {
                 if (SearchDTO.IsLongForm)

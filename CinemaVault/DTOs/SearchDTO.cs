@@ -11,7 +11,7 @@ namespace DTOs
     public class SearchDTO
     {
         public SearchDTO() { }
-        public string Query { get; set; }
+        public string? Query { get; set; }
         public bool IsLongForm { get; set; } = true;
         public bool IsShortForm { get; set; } = true;
         public Content[] contents { get; set; }
