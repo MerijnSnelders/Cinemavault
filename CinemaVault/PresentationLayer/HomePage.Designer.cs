@@ -304,5 +304,5 @@
 		private FontAwesome.Sharp.IconPictureBox MinimizeBtn;
 		private FontAwesome.Sharp.IconPictureBox MaximizeBtn;
 		private Panel panel3;
-	}
+    }
 }

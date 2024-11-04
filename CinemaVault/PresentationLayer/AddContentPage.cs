@@ -81,7 +81,7 @@ namespace PresentationLayer
             }
             else
             {
-                if(contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), false, DirectorTb.Text, TimeSpan.Parse(DurationTb.Text), (int)SeasonsNUD.Value, (int)EpisodesNUD.Value))
+                if(contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), false, DirectorTb.Text, TimeSpan.Zero, (int)SeasonsNUD.Value, (int)EpisodesNUD.Value))
                 {
                     content = new Serie(0, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), (int)SeasonsNUD.Value, (int)EpisodesNUD.Value);
                 }
