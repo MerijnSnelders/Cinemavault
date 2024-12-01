@@ -15,5 +15,6 @@ namespace DataLayer
         public Content GetContent(int id);
         public Content[] SearchContent(string query);
         public Content[] GetAllContent();
+        public string[] GetAllGenres();
     }
 }

@@ -22,18 +22,22 @@ namespace UnitTest
             string firstname = "John";
             string lastname = "Doe";
             string description = "This is a test user.";
+            string[] genrePreferences = { "Action", "Comedy" };
+            bool preferencesEnabled = true;
 
             // Act
-            User user = new User(id, username, password, email, firstname, lastname, description);
+            User user = new User(id, username, password, email, firstname, lastname, description, genrePreferences, preferencesEnabled);
 
             // Assert
             Assert.AreEqual(id, user.Id);
             Assert.AreEqual(username, user.Username);
-            Assert.AreEqual(password, user.Password); 
+            Assert.AreEqual(password, user.Password);
             Assert.AreEqual(email, user.Email);
             Assert.AreEqual(firstname, user.Firstname);
             Assert.AreEqual(lastname, user.Lastname);
             Assert.AreEqual(description, user.Description);
+            CollectionAssert.AreEqual(genrePreferences, user.GenrePreferences);
+            Assert.AreEqual(preferencesEnabled, user.PreferencesEnabled);
         }
 
         [TestMethod]
@@ -41,12 +45,12 @@ namespace UnitTest
         {
             // Arrange
             string password = "password123";
-            User user = new User(1, "testuser", password, "test@example.com", "John", "Doe", "Test user");
+            string[] genrePreferences = { "Action", "Comedy" };
+            User user = new User(1, "testuser", password, "test@example.com", "John", "Doe", "Test user", genrePreferences, true);
 
             // Act
             string hashedPassword = user.HashPassword(password);
 
-            
             using (SHA256 sha256 = SHA256.Create())
             {
                 byte[] hashedBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(password));
@@ -62,7 +66,17 @@ namespace UnitTest
         {
             // Arrange
             string password = "password123";
-            User user = new User(1, "testuser", "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f", "test@example.com", "John", "Doe", "Test user"); // Pre-hashed value of "password123"
+            string[] genrePreferences = { "Action", "Comedy" };
+            User user = new User(
+                1,
+                "testuser",
+                "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f",
+                "test@example.com",
+                "John",
+                "Doe",
+                "Test user",
+                genrePreferences,
+                true); // Pre-hashed value of "password123"
 
             // Act
             bool isPasswordCorrect = user.IsPasswordCorrect(password);
@@ -76,13 +90,65 @@ namespace UnitTest
         {
             // Arrange
             string password = "wrongpassword";
-            User user = new User(1, "testuser", "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f", "test@example.com", "John", "Doe", "Test user"); // Pre-hashed value of "password123"
+            string[] genrePreferences = { "Action", "Comedy" };
+            User user = new User(
+                1,
+                "testuser",
+                "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f",
+                "test@example.com",
+                "John",
+                "Doe",
+                "Test user",
+                genrePreferences,
+                true); // Pre-hashed value of "password123"
 
             // Act
             bool isPasswordCorrect = user.IsPasswordCorrect(password);
 
             // Assert
             Assert.IsFalse(isPasswordCorrect);
+        }
+
+        [TestMethod]
+        public void User_GenrePreferences_InitializesCorrectly()
+        {
+            // Arrange
+            string[] genrePreferences = { "Action", "Drama" };
+            User user = new User(
+                1,
+                "testuser",
+                "password",
+                "test@example.com",
+                "John",
+                "Doe",
+                "Test user",
+                genrePreferences,
+                true);
+
+            // Act
+            var userGenres = user.GenrePreferences;
+
+            // Assert
+            CollectionAssert.AreEqual(genrePreferences, userGenres);
+        }
+
+        [TestMethod]
+        public void User_PreferencesEnabled_ReturnsCorrectValue()
+        {
+            // Arrange
+            User user = new User(
+                1,
+                "testuser",
+                "password",
+                "test@example.com",
+                "John",
+                "Doe",
+                "Test user",
+                new string[] { "Action", "Drama" },
+                true);
+
+            // Assert
+            Assert.IsTrue(user.PreferencesEnabled);
         }
     }
 }

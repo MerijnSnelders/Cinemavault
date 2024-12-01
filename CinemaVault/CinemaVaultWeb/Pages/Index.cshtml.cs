@@ -35,11 +35,27 @@ namespace CinemaVaultWeb.Pages
             if (identity != null)
             {
                 // algorithm
+                IRecommendationSystem recommendationSystem = new GenreRecommendation(new UserManager(new UserDbHelper()), contentManager);
+                var i = recommendationSystem.RecommendContent(int.Parse(identity.Value));
+                recommendationSystem = new UserRecommendation(new UserManager(new UserDbHelper()), contentManager, new WatchlistManager(new WatchlistDbHelper(new ContentDbHelper(new MovieDbHelper(), new SerieDbHelper()))));
+                var j = recommendationSystem.RecommendContent(int.Parse(identity.Value));
 
+                recommendationSystem.sRecommendContent(int.Parse(identity.Value));
+
+                foreach(var item in i)
+                {
+                    foreach(var item2 in j)
+                    {
+                        if(item2.ContentId == item.ContentId)
+                        {
+
+                        }
+                    }
+                }
                 IndexDTO.Contents = recommendationSystem.RecommendContent(int.Parse(identity.Value));
                 if(IndexDTO.Contents.Count() == 0)
                 {
-                    IndexDTO.Contents = recommendationSystem.GetMostedLikedContent();
+                    //IndexDTO.Contents = recommendationSystem.GetMostedLikedContent();
                 }
                 return Page();
             }

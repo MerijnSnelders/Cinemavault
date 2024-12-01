@@ -21,12 +21,14 @@ namespace UnitTest
             fakeUserDbHelper = new FakeUserDbHelper();
             userManager = new UserManager(fakeUserDbHelper);
         }
+        // TODO:
+        // Update users to new user type
 
         [TestMethod]
         public void AddUser_ShouldAddUserToDbHelper()
         {
             // Arrange
-            User user = new User(1, "username", "password", "email@example.com", "First", "Last", "Description");
+            User user = new User(1, "username", "password", "email@example.com", "First", "Last", "Description", null, true);
 
             // Act
             userManager.AddUser(user);
@@ -40,7 +42,7 @@ namespace UnitTest
         public void UpdateUser_ShouldUpdateUserInDbHelper()
         {
             // Arrange
-            User user = new User(1, "username", "password", "email@example.com", "First", "Last", "Description");
+            User user = new User(1, "username", "password", "email@example.com", "First", "Last", "Description", null, true);
             fakeUserDbHelper.AddUser(user);
 
             string newUsername = "newUsername";
@@ -66,7 +68,7 @@ namespace UnitTest
         public void GetUser_ShouldReturnUserFromDbHelper()
         {
             // Arrange
-            User expectedUser = new User(1, "username", "password", "email@example.com", "First", "Last", "Description");
+            User expectedUser = new User(1, "username", "password", "email@example.com", "First", "Last", "Description", null, true);
             fakeUserDbHelper.AddUser(expectedUser);
 
             // Act
@@ -83,7 +85,7 @@ namespace UnitTest
             string username = "username";
             string password = "password123";
             string hashPassword = "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f";
-            User user = new User(1, username, hashPassword, "email@example.com", "First", "Last", "Description");
+            User user = new User(1, username, hashPassword, "email@example.com", "First", "Last", "Description", null, true);
 
             fakeUserDbHelper.AddUser(user);
 
@@ -138,7 +140,7 @@ namespace UnitTest
             string lastname = "Last";
             string description = "Description";
 
-            fakeUserDbHelper.AddUser(new User(id, "otherUser", "password", "email@example.com", "First", "Last", "Description"));
+            fakeUserDbHelper.AddUser(new User(id, "otherUser", "password", "email@example.com", "First", "Last", "Description", null, true));
 
             // Act
             bool result = userManager.UserCheck(id, username, email, firstname, lastname, description);
@@ -147,7 +149,7 @@ namespace UnitTest
             Assert.IsTrue(result);
         }
 
-        [TestMethod]
+        [TestMethod] 
         public void CheckIfEmailIsValid_ShouldReturnTrue_WhenEmailIsValid()
         {
             // Arrange

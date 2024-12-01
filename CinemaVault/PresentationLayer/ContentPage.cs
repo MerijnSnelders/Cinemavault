@@ -189,7 +189,10 @@ namespace PresentationLayer
         {
             if (ContentLb.SelectedItem != null)
             {
-                contentManager.RemoveContent(contents[ContentLb.SelectedIndex]);
+                if (!contentManager.RemoveContent(contents[ContentLb.SelectedIndex]))
+                {
+                    MessageBox.Show("Error deleting content");
+                }
                 homePage.OpenChildForm(new ContentPage(homePage, contentManager));
             }
         }

@@ -36,6 +36,10 @@ namespace CinemaVaultWeb.Pages
 			if (SearchDTO.Query == null) 
             {
                 allFoundContent = contentManager.GetAllContent();
+                if(allFoundContent == null)
+                {
+                    return Page();
+                }
             }
             else
             {

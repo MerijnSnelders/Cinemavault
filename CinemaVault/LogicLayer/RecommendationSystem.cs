@@ -33,12 +33,21 @@ namespace LogicLayer
             {
                 if (user.Id != currentUser.Id)
                 {
+                    // add user preferences
                     Watchlist otherUserWatchlist = watchlistDbHelper.GetWatchlistForUser(user.Id);
+                    
 
                     if (HasCommonContent(currentUserContent, otherUserWatchlist.Contents.ToList()))
                     {
                         foreach (Content content in otherUserWatchlist.Contents)
                         {
+                            if (currentUser.PreferencesEnabled)
+                            {
+                                if (!currentUser.GenrePreferences.Contains(content.Genre))
+                                {
+                                    break;
+                                }
+                            }
                             bool isAlreadyInWatchlist = false;
 
                             foreach (Content currentContent in currentUserContent)

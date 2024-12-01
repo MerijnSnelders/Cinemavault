@@ -26,7 +26,8 @@ namespace UnitTest
         public void AddReview_ShouldAddReview()
         {
             // Arrange
-            User user = new User(1, "username", "password", "email@example.com", "First", "Last", "Description");
+            string[] genrePreferences = { "Action", "Comedy" };
+            User user = new User(1, "username", "password", "email@example.com", "First", "Last", "Description", genrePreferences, true);
             Review review = new Review(1, 1, user, "Great movie!", DateTime.Now, false);
 
             // Act
@@ -42,7 +43,8 @@ namespace UnitTest
         public void RemoveReview_ShouldRemoveReview()
         {
             // Arrange
-            User user = new User(1, "username", "password", "email@example.com", "First", "Last", "Description");
+            string[] genrePreferences = { "Action", "Drama" };
+            User user = new User(1, "username", "password", "email@example.com", "First", "Last", "Description", genrePreferences, true);
             Review review = new Review(1, 1, user, "Great movie!", DateTime.Now, false);
             reviewManager.AddReview(review);
 
@@ -58,7 +60,8 @@ namespace UnitTest
         public void UpdateReview_ShouldUpdateReview()
         {
             // Arrange
-            User user = new User(1, "username", "password", "email@example.com", "First", "Last", "Description");
+            string[] genrePreferences = { "Horror", "Thriller" };
+            User user = new User(1, "username", "password", "email@example.com", "First", "Last", "Description", genrePreferences, false);
             Review review = new Review(1, 1, user, "Great movie!", DateTime.Now, false);
             reviewManager.AddReview(review);
 
@@ -74,7 +77,8 @@ namespace UnitTest
         public void GetReviewsByContentId_ShouldReturnReviews()
         {
             // Arrange
-            User user = new User(1, "username", "password", "email@example.com", "First", "Last", "Description");
+            string[] genrePreferences = { "Comedy", "Romance" };
+            User user = new User(1, "username", "password", "email@example.com", "First", "Last", "Description", genrePreferences, true);
             Review review1 = new Review(1, 1, user, "Great movie!", DateTime.Now, false);
             Review review2 = new Review(2, 1, user, "Not bad.", DateTime.Now, false);
             reviewManager.AddReview(review1);
@@ -93,7 +97,8 @@ namespace UnitTest
         public void FlagReview_ShouldFlagReview()
         {
             // Arrange
-            User user = new User(1, "username", "password", "email@example.com", "First", "Last", "Description");
+            string[] genrePreferences = { "Sci-Fi", "Fantasy" };
+            User user = new User(1, "username", "password", "email@example.com", "First", "Last", "Description", genrePreferences, true);
             Review review = new Review(1, 1, user, "Great movie!", DateTime.Now, false);
             reviewManager.AddReview(review);
 

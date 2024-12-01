@@ -1,0 +1,33 @@
+﻿@page
+@model CinemaVaultWeb.Pages.WatchlistModel
+@{
+	ViewData["Title"] = "Watchlist";
+}
+<h1>Your Watchlist</h1>
+
+@if (Model.WatchlistDTO.Watchlist.Contents != null && Model.WatchlistDTO.Watchlist.Contents.Any())
+{
+    <div class="row">
+        @foreach (var content in Model.WatchlistDTO.Watchlist.Contents)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">@content.Title</h5>
+                        <p class="card-text">
+                            @if (!string.IsNullOrEmpty(content.Description))
+                            {
+                                @content.Description
+                            }
+                        </p>
+                        <a asp-page="/Content" asp-route-id="@content.ContentId" class="btn btn-warning">View Content</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p>You have not added any content to your watchlist yet.</p>
+}

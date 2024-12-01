@@ -11,5 +11,8 @@ namespace DTOs
     {
         public ProfileDTO() { }
         public User user { get; set; }
+        public string[] allGenres { get; set; }
+        public bool IsChecked { get; set; }
+        public List<string> SelectedGenres { get; set; } = new List<string>();
     }
 }

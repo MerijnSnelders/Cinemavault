@@ -16,13 +16,30 @@ namespace LogicLayer
             this.contentDbHelper = contentDbHelper;
         }
 
-        public void AddContent(Content content)
+        public bool AddContent(Content content)
         {
-            contentDbHelper.AddContent(content);
+            try
+            {
+                contentDbHelper.AddContent(content);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+            
         }
-        public void RemoveContent(Content content)
+        public bool RemoveContent(Content content)
         {
-            contentDbHelper.RemoveContent(content);
+            try
+            { 
+                contentDbHelper.RemoveContent(content);
+                return true;
+            }
+            catch(Exception ex)
+            {
+                return false;
+            }
         }
         public void UpdateContent(int id, string title, string description, string genre, DateTime releaseDate, bool IsMovie, string director, TimeSpan duration, int episodes, int seasons)
         {
@@ -38,7 +55,14 @@ namespace LogicLayer
         }
         public Content[] GetAllContent()
         {
-            return contentDbHelper.GetAllContent();
+            try
+            {
+                return contentDbHelper.GetAllContent();
+            }
+            catch(Exception e)
+            {
+                return null;
+            }
         }
 
         public bool ContentCheck(string title, string description, string genre, DateTime releaseDate, bool IsMovie, string director, TimeSpan duration, int episodes, int seasons)
@@ -83,6 +107,10 @@ namespace LogicLayer
             }
             return true;
 
+        }
+        public string[] GetAllGenres()
+        {
+            return contentDbHelper.GetAllGenres();
         }
     }
 }

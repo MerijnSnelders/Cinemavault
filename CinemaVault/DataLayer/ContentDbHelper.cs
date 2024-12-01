@@ -230,5 +230,21 @@ namespace DataLayer
             conn.Close();
             return Allcontent.ToArray();
         }
+        public string[] GetAllGenres()
+        {
+            List<string> genres = new List<string>();
+            var conn = GetConnection();
+            string sql = @"SELECT DISTINCT Genre
+                           FROM Content;";
+            SqlCommand cmd = new SqlCommand(sql, conn);
+            conn.Open();
+            var dr = cmd.ExecuteReader();
+            while (dr.Read())
+            {
+                genres.Add(dr[0].ToString());
+            }
+            conn.Close();
+            return genres.ToArray();
+        }
     }
 }

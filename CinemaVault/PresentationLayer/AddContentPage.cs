@@ -91,9 +91,16 @@ namespace PresentationLayer
                     return;
                 }
             }
-            contentManager.AddContent(content);
+            if (contentManager.AddContent(content))
+            {
+                MessageBox.Show("Content created");
+            }
+            else
+            {
+                MessageBox.Show("Content Creation failed");
+            }
             ClearPage();
-            MessageBox.Show("Content created");
+            
         }
 
         private bool validationCheck()

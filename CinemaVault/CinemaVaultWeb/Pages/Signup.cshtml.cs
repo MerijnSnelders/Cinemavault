@@ -32,7 +32,7 @@ namespace CinemaVaultWeb.Pages
             if (!ModelState.IsValid) return Page();
             if (verifyData()!)
             {
-                userManager.AddUser(new User(0, SignupDTO.Username, HashPassword(SignupDTO.Password), SignupDTO.Email, SignupDTO.Firstname, SignupDTO.Lastname, SignupDTO.Description));
+                userManager.AddUser(new User(0, SignupDTO.Username, HashPassword(SignupDTO.Password), SignupDTO.Email, SignupDTO.Firstname, SignupDTO.Lastname, SignupDTO.Description, null, false));
 
                 var loggedInUser = this.userManager.Login(this.SignupDTO.Username, this.SignupDTO.Password);
 

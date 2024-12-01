@@ -55,8 +55,8 @@ namespace CinemaVaultWeb.Pages
 
 			if (action == "Review")
             {
-                string filler = "";
-                reviewManager.AddReview(new Review(0, id, new User(int.Parse(identity.Value), filler, filler, filler, filler, filler, filler), contentDTO.Review, DateTime.Now, false));
+                string[] filler = [""];
+                reviewManager.AddReview(new Review(0, id, new User(int.Parse(identity.Value), filler[0], filler[0], filler[0], filler[0], filler[0], filler[0], filler,false), contentDTO.Review, DateTime.Now, false));
             }
             else if (action == "Watchlist")
             {

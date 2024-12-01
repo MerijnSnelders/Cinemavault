@@ -28,4 +28,43 @@
             </div>
         </div>
     </div>
+
+    <!-- Preferences Toggle and Genre Checkboxes -->
+    <div class="card pt-2">
+        <div class="card-body">
+            <div class="ProfileBox">
+                <div class="form-check form-switch">
+                    <input  class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault"
+                            asp-for="@Model.ProfileDTO.IsChecked" onchange="toggleCheckboxes()"
+                            />
+                    <label class="form-check-label" for="flexSwitchCheckDefault">Allow preferences</label>
+                </div>
+
+                <!-- Genre Checkboxes -->
+                <div id="checkboxContainer" style="display: @(Model.ProfileDTO.IsChecked ? "block" : "none")">
+                    @for (int i = 0; i < Model.ProfileDTO.allGenres.Length; i++)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" 
+                                   name="ProfileDTO.SelectedGenres" 
+                                   value="@Model.ProfileDTO.allGenres[i]" 
+                                   @(Model.ProfileDTO.user.GenrePreferences.Contains(Model.ProfileDTO.allGenres[i]) ? "checked" : "") />
+                            <label class="form-check-label">@Model.ProfileDTO.allGenres[i]</label>
+                        </div>
+                    }
+                </div>
+
+                <button type="submit" class="btn btn-warning">Save changes</button>
+            </div>
+        </div>
+    </div>
 </form>
+
+
+<script>
+    function toggleCheckboxes() {
+        const checkboxContainer = document.getElementById('checkboxContainer');
+        const switchInput = document.getElementById('flexSwitchCheckDefault');
+        checkboxContainer.style.display = switchInput.checked ? 'block' : 'none';
+    }
+</script>

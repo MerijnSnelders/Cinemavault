@@ -16,7 +16,8 @@ namespace UnitTest
             // Arrange
             int expectedReviewId = 1;
             int expectedContentId = 101;
-            User expectedUser = new User(1, "testUser", "password123", "test@domain.com", "Test", "User", "Test description");
+            string[] genrePreferences = { "Action", "Drama" };
+            User expectedUser = new User(1, "testUser", "password123", "test@domain.com", "Test", "User", "Test description", genrePreferences, true);
             string expectedComment = "This is a test review";
             DateTime expectedReviewDate = DateTime.Now;
             bool expectedIsFlagged = false;
@@ -37,7 +38,8 @@ namespace UnitTest
         public void Review_IsFlagged_ShouldReturnTrueWhenFlagged()
         {
             // Arrange
-            User user = new User(2, "userTest", "password456", "email@domain.com", "Jane", "Doe", "User description");
+            string[] genrePreferences = { "Action", "Comedy" };
+            User user = new User(2, "userTest", "password456", "email@domain.com", "Jane", "Doe", "User description", genrePreferences, false);
             Review review = new Review(2, 202, user, "Review text", DateTime.Now, true);
 
             // Act
@@ -51,7 +53,8 @@ namespace UnitTest
         public void Review_IsFlagged_ShouldReturnFalseWhenNotFlagged()
         {
             // Arrange
-            User user = new User(3, "userTest2", "password789", "email2@domain.com", "John", "Doe", "Another user description");
+            string[] genrePreferences = { "Horror", "Thriller" };
+            User user = new User(3, "userTest2", "password789", "email2@domain.com", "John", "Doe", "Another user description", genrePreferences, true);
             Review review = new Review(3, 203, user, "Another review text", DateTime.Now, false);
 
             // Act

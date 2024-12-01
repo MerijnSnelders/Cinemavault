@@ -21,8 +21,8 @@ namespace DataLayer
         public void AddUser(User user)
         {
             var conn = GetConnection();
-            string sql = @"INSERT INTO [User] (Username, Password, Email, FirstName, LastName, Description) 
-                           VALUES (@username, @password, @email, @firstName, @lastName, @description)";
+            string sql = @"INSERT INTO [User] (Username, Password, Email, FirstName, LastName, Description, PreferencesEnabled) 
+                           VALUES (@username, @password, @email, @firstName, @lastName, @description, @preferencesEnabled)";
             SqlCommand cmd = new SqlCommand(sql, conn);
 
             cmd.Parameters.AddWithValue("@username", user.Username);
@@ -31,15 +31,16 @@ namespace DataLayer
             cmd.Parameters.AddWithValue("@firstName", user.Firstname);
             cmd.Parameters.AddWithValue("@lastName", user.Lastname);
             cmd.Parameters.AddWithValue("@description", user.Description);
+            cmd.Parameters.AddWithValue("@preferencesEnabled", user.PreferencesEnabled);
 
             conn.Open();
             cmd.ExecuteNonQuery();
             conn.Close();
         }
-        public void UpdateUser(int id, string username, string email, string firstname, string lastname, string description)
+        public void UpdateUser(int id, string username, string email, string firstname, string lastname, string description, bool preferencesEnabled)
         {
             var conn = GetConnection();
-            string sql = @"UPDATE [User] SET Username = @username, Email = @email, FirstName = @firstname, LastName = @lastname, Description = @description
+            string sql = @"UPDATE [User] SET Username = @username, Email = @email, FirstName = @firstname, LastName = @lastname, Description = @description, PreferencesEnabled = @preferencesEnabled
                            WHERE Id = @id";
             SqlCommand cmd = new SqlCommand(sql, conn);
 
@@ -49,6 +50,7 @@ namespace DataLayer
             cmd.Parameters.AddWithValue("@firstname", firstname);
             cmd.Parameters.AddWithValue("@lastname", lastname);
             cmd.Parameters.AddWithValue("@description", description);
+            cmd.Parameters.AddWithValue("@preferencesEnabled", preferencesEnabled);
             conn.Open();
             cmd.ExecuteNonQuery();
             conn.Close();
@@ -58,7 +60,7 @@ namespace DataLayer
             var conn = GetConnection();
             User user = null;
 
-            string sql = @"SELECT Id, Username, Password, Email, FirstName, LastName, Description
+            string sql = @"SELECT Id, Username, Password, Email, FirstName, LastName, Description, PreferencesEnabled
                             FROM [User] WHERE Id = @id";
 
             SqlCommand cmd = new SqlCommand(sql, conn);
@@ -76,7 +78,9 @@ namespace DataLayer
                     dr[3].ToString(),
                     dr[4].ToString(),
                     dr[5].ToString(),
-                    dr[6].ToString());
+                    dr[6].ToString(),
+                    GetUserPreferences(id),
+                    (bool)dr[7]);
                 user = foundUser;
             }
             conn.Close();
@@ -88,7 +92,7 @@ namespace DataLayer
             List<User> foundUsers = new List<User>();
             var conn = GetConnection();
 
-            string sql = @"SELECT Id, Username, Password, Email, FirstName, LastName, Description 
+            string sql = @"SELECT Id, Username, Password, Email, FirstName, LastName, Description, PreferencesEnabled
                            FROM [User]";
 
             SqlCommand cmd = new SqlCommand(sql, conn);
@@ -104,7 +108,9 @@ namespace DataLayer
                     dr[3].ToString(),
                     dr[4].ToString(),
                     dr[5].ToString(),
-                    dr[6].ToString()));
+                    dr[6].ToString(),
+                    GetUserPreferences((int)dr[0]),
+                    (bool)dr[7]));
             }
             conn.Close();
 
@@ -166,6 +172,64 @@ namespace DataLayer
             conn.Open();
             cmd.ExecuteNonQuery();
             conn.Close();
+        }
+        public string[] GetUserPreferences(int userId)
+        {
+            List<string> genrePreferences = new List<string>();
+            var conn = GetConnection();
+            string sql = @"SELECT Genre FROM Preferences
+                           WHERE UserId = @userId";
+            SqlCommand cmd = new SqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@userId", userId);
+            conn.Open();
+            var dr = cmd.ExecuteReader();
+            while (dr.Read())
+            {
+                genrePreferences.Add(dr[0].ToString());
+            }
+            conn.Close();
+            return genrePreferences.ToArray();
+        }
+        public void updatePreferences(int userId, bool PreferencesEnabled, List<string> genres)
+        {
+            var conn = GetConnection();
+            string sql;
+            SqlCommand cmd;
+
+            if (PreferencesEnabled)
+            {
+                if(genres.Count != 0)
+                {
+                    sql = @"DELETE FROM Preferences 
+                            WHERE UserId = @userId";
+                    cmd = new SqlCommand(sql, conn);
+                    cmd.Parameters.AddWithValue("@userId", userId);
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                    conn.Close();
+                }
+                foreach (string genre in genres)
+                {
+                    sql = @"INSERT INTO Preferences (UserId, Genre)
+                        VALUES (@userId, @genre)";
+                    cmd = new SqlCommand(sql, conn);
+                    cmd.Parameters.AddWithValue("@userId", userId);
+                    cmd.Parameters.AddWithValue("@genre", genre);
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                    conn.Close();
+                }
+            }
+            sql = @"UPDATE [User] SET PreferencesEnabled = @preferencesEnabled
+                    WHERE Id = @userId";
+            cmd = new SqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@preferencesEnabled", PreferencesEnabled);
+            cmd.Parameters.AddWithValue("@userId", userId);
+            conn.Open();
+            cmd.ExecuteNonQuery();
+            conn.Close();
+                
         }
     }
 }

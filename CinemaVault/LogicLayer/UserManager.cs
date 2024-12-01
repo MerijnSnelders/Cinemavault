@@ -18,19 +18,11 @@ namespace LogicLayer
         }
         public void UpdateUser(int id, string username, string email, string firstname, string lastname, string description)
         {
-            userDbHelper.UpdateUser(id, username, email, firstname, lastname, description);
+            userDbHelper.UpdateUser(id, username, email, firstname, lastname, description, false);//preferencesEnabled);
         }
         public User GetUser(int id)
         {
             return userDbHelper.GetUser(id);
-        }
-        public User GetSessionUser()
-        {
-            return this.sessionUser;
-        }
-        public bool IsLoggedIn()
-        {
-            return this.sessionUser != null;
         }
         public User? Login(string username, string password)
         {
@@ -68,6 +60,11 @@ namespace LogicLayer
         public void RemoveUser(User user)
         {
             userDbHelper.RemoveUser(user);
+        }
+
+        public void UpdatePreferences(int userId, bool preferencesEnebeld, List<string> checkGenres)
+        {
+            userDbHelper.updatePreferences(userId, preferencesEnebeld, checkGenres);
         }
         public bool UserCheck(int id, string username, string email, string firstname, string lastname, string description)
         {
