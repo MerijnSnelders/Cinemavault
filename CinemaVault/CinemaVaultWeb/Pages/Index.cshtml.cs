@@ -4,6 +4,7 @@ using DTOs;
 using LogicLayer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Diagnostics;
 using System.Security.Claims;
 
 namespace CinemaVaultWeb.Pages
@@ -12,54 +13,79 @@ namespace CinemaVaultWeb.Pages
     {
         private readonly ILogger<IndexModel> _logger;
         private ContentManager contentManager;
-        private RecommendationSystem recommendationSystem;
+        private IRecommendationSystem recommendationSystem;
+        private UserManager userManager;
+        private WatchlistManager watchlistManager;
 
-        public IndexModel(ILogger<IndexModel> logger, ContentManager contentManager, RecommendationSystem recommendationSystem)
+        public IndexModel(ILogger<IndexModel> logger, ContentManager contentManager, WatchlistManager watchlistManager, UserManager userManager)
         {
             _logger = logger;
             this.contentManager = contentManager;
+            this.userManager = userManager;
+            this.watchlistManager = watchlistManager;
             IndexDTO = new IndexDTO();
-            this.recommendationSystem = recommendationSystem;
         }
+        // Switch states
+        [BindProperty]
+        public bool UserSwitch { get; set; }
 
+        [BindProperty]
+        public bool GenreSwitch { get; set; }
         public IndexDTO IndexDTO { get; set; }
 
-        public async Task<IActionResult> OnPost()
-        {
-            return null;
-        }
-
-        public async Task<IActionResult> OnGet()
+        public IActionResult OnGet()
         {
             var identity = User.FindFirst(ClaimTypes.Sid);
             if (identity != null)
             {
+                Content[] contents = new Content[0];
+                IndexDTO.Contents = contents;
                 // algorithm
-                IRecommendationSystem recommendationSystem = new GenreRecommendation(new UserManager(new UserDbHelper()), contentManager);
-                var i = recommendationSystem.RecommendContent(int.Parse(identity.Value));
-                recommendationSystem = new UserRecommendation(new UserManager(new UserDbHelper()), contentManager, new WatchlistManager(new WatchlistDbHelper(new ContentDbHelper(new MovieDbHelper(), new SerieDbHelper()))));
-                var j = recommendationSystem.RecommendContent(int.Parse(identity.Value));
-
-                recommendationSystem.sRecommendContent(int.Parse(identity.Value));
-
-                foreach(var item in i)
+                if (UserSwitch && GenreSwitch)
                 {
-                    foreach(var item2 in j)
-                    {
-                        if(item2.ContentId == item.ContentId)
-                        {
-
-                        }
-                    }
+                    IRecommendationSystem[] recommendationSystems =
+                    [
+                        new UserRecommendation(userManager, contentManager, watchlistManager),
+                        new GenreRecommendation(userManager, contentManager),
+                    ];
+                    IRecommendationSystem recommendationSystem = new MixerRecommendation(recommendationSystems);
+                    IndexDTO.Contents = recommendationSystem.RecommendContent(int.Parse(identity.Value));
                 }
-                IndexDTO.Contents = recommendationSystem.RecommendContent(int.Parse(identity.Value));
+                else if (UserSwitch && GenreSwitch == false)
+                {
+                    IRecommendationSystem[] recommendationSystems =
+                    [
+                        new UserRecommendation(userManager, contentManager, watchlistManager),
+                    ];
+                    IRecommendationSystem recommendationSystem = new MixerRecommendation(recommendationSystems);
+                    IndexDTO.Contents = recommendationSystem.RecommendContent(int.Parse(identity.Value));
+                    // recommendationSystem = new UserRecommendation(userManager, contentManager, watchlistManager);
+                    // IndexDTO.Contents = recommendationSystem.RecommendContent(int.Parse(identity.Value));
+                }
+                else if(UserSwitch == false && GenreSwitch)
+                {
+                    IRecommendationSystem[] recommendationSystems =
+                            [
+                                new GenreRecommendation(userManager, contentManager),
+                    ];
+                    IRecommendationSystem recommendationSystem = new MixerRecommendation(recommendationSystems);
+                    IndexDTO.Contents = recommendationSystem.RecommendContent(int.Parse(identity.Value));
+                }
                 if(IndexDTO.Contents.Count() == 0)
                 {
-                    //IndexDTO.Contents = recommendationSystem.GetMostedLikedContent();
+                    UserSwitch = true;
+                    GenreSwitch = false;
+                    return OnGet();
                 }
                 return Page();
             }
             return Redirect("/Login");
+        }
+        public async Task<IActionResult> OnPost()
+        {
+
+            // Redirect to GET for further processing
+            return OnGet();
         }
     }
 } 

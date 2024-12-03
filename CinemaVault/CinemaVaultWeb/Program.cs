@@ -27,7 +27,6 @@ builder.Services.AddScoped<ISerieDbHelper, SerieDbHelper>();
 builder.Services.AddScoped<WatchlistManager>();
 builder.Services.AddScoped<IWatchlistDbHelper, WatchlistDbHelper>();
 
-builder.Services.AddScoped<RecommendationSystem>();
 
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)

@@ -22,54 +22,6 @@ namespace LogicLayer
         }
         public Content[] RecommendContent(int userId)
         {
-            List<Content> recommendedContent = new List<Content>();    
-            currentUser = userManager.GetUser(userId);
-            Watchlist currentUserWatchlist = watchlistManager.GetWatchlistForUser(currentUser.Id);
-            foreach(User otherUser in userManager.GetAllUsers())
-            {
-                if(otherUser.Id != userId)
-                {
-                    Watchlist otherUserWatchList = watchlistManager.GetWatchlistForUser(otherUser.Id);
-
-                    if(hasCommenContent(currentUserWatchlist, otherUserWatchList))
-                    {
-                        foreach(Content otherUserContent in otherUserWatchList.Contents)
-                        {
-                            bool alreadyInWatchList = false;
-                            foreach(Content currentUserContent in currentUserWatchlist.Contents)
-                            {
-                                if(currentUserContent.ContentId == otherUserContent.ContentId)
-                                {
-                                    alreadyInWatchList = true;
-                                }
-                            }
-                            if (!alreadyInWatchList)
-                            {
-                                recommendedContent.Add(otherUserContent);
-                            }
-                        }
-                    }
-                }
-            }
-            return recommendedContent.Distinct().ToArray();
-        }
-        private bool hasCommenContent(Watchlist currentUserWatchList, Watchlist otherUserWatchlist)
-        {
-            foreach(Content content in currentUserWatchList.Contents)
-            {
-                foreach(Content otherContent in otherUserWatchlist.Contents)
-                {
-                    if(content.ContentId == otherContent.ContentId)
-                    {
-                        return true;
-                    }
-                }
-            }
-            return false;
-        }
-
-        public Content[] sRecommendContent(int userId)
-        {
             List<Content> recommendedContent = new List<Content>();
             currentUser = userManager.GetUser(userId);
             Watchlist currentUserWatchlist = watchlistManager.GetWatchlistForUser(currentUser.Id);
@@ -98,7 +50,6 @@ namespace LogicLayer
 
             }
             List<KeyValuePair<int, int>> sortedDictionary = new List<KeyValuePair<int, int>>(selectedContent);
-
             // Sort the list by values in descending order
             sortedDictionary.Sort((pair1, pair2) => pair2.Value.CompareTo(pair1.Value));
             List<Content> list = new();

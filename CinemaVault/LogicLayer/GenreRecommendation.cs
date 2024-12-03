@@ -30,9 +30,5 @@ namespace LogicLayer
             }
             return recommendations.Distinct().ToArray();
         }
-        public Content[] sRecommendContent(int userId)
-        {
-            return null;
-        }
     }
 }

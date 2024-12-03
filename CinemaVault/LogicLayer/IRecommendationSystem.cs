@@ -10,7 +10,6 @@ namespace LogicLayer
     public interface IRecommendationSystem
     {
         public Content[] RecommendContent(int userId);
-        public Content[] sRecommendContent(int userId);
     }
 
 }

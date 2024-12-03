@@ -71,7 +71,7 @@ namespace UnitTest
         public void RecommendContent_ShouldReturnExpectedRecommendations()
         {
             // Act
-            var recommendations = recommendationSystem.sRecommendContent(1);
+            var recommendations = recommendationSystem.RecommendContent(1);
 
             // Assert
             Assert.AreEqual(1, recommendations.Length);
