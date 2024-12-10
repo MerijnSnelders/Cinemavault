@@ -16,97 +16,145 @@ namespace LogicLayer
             this.contentDbHelper = contentDbHelper;
         }
 
-        public bool AddContent(Content content)
+        public void AddContent(Content content)
         {
+            if(content == null)
+            {
+                throw new ArgumentNullException("content can't be null");
+            }
             try
             {
-                contentDbHelper.AddContent(content);
-                return true;
+                Movie movie = (Movie)content;
+                ContentCheck(content.Title, content.Description, content.Genre, content.ReleaseDate, true, movie.Director, movie.Duration, 1, 1);
             }
-            catch (Exception ex)
+            catch (InvalidCastException) 
             {
-                return false;
+                Serie serie = (Serie)content;
+                ContentCheck(content.Title, content.Description, content.Genre, content.ReleaseDate, false, string.Empty, TimeSpan.MaxValue, serie.Episodes, serie.Seasons);
             }
             
+            contentDbHelper.AddContent(content);
         }
-        public bool RemoveContent(Content content)
+        public void RemoveContent(Content content)
         {
-            try
-            { 
-                contentDbHelper.RemoveContent(content);
-                return true;
-            }
-            catch(Exception ex)
+            if (content == null)
             {
-                return false;
+                throw new ArgumentNullException("content can't be null");
             }
+            try
+            {
+                Movie movie = (Movie)content;
+                ContentCheck(content.Title, content.Description, content.Genre, content.ReleaseDate, true, movie.Director, movie.Duration, 1, 1);
+            }
+            catch (InvalidCastException)
+            {
+                Serie serie = (Serie)content;
+                ContentCheck(content.Title, content.Description, content.Genre, content.ReleaseDate, false, string.Empty, TimeSpan.MaxValue, serie.Episodes, serie.Seasons);
+            }
+            contentDbHelper.RemoveContent(content);
         }
         public void UpdateContent(int id, string title, string description, string genre, DateTime releaseDate, bool IsMovie, string director, TimeSpan duration, int episodes, int seasons)
         {
+            ContentCheck(title, description, genre, releaseDate, IsMovie, director, duration, episodes, seasons);
             contentDbHelper.UpdateContent(id, title, description, genre, releaseDate, IsMovie, director, duration, episodes, seasons);
         }
         public Content GetContent(int id)
         {
+            if(id == 0)
+            {
+                throw new Exception("Id can't be zero");
+            }
+            if(id < 0)
+            {
+                throw new Exception("Id can't be negetive");
+            }
             return contentDbHelper.GetContent(id);
         }
         public Content[] SearchContent(string query)
         {
+            if(query == null)
+            {
+                throw new ArgumentNullException("query cant be null");
+            }
             return contentDbHelper.SearchContent(query);
         }
         public Content[] GetAllContent()
         {
-            try
-            {
-                return contentDbHelper.GetAllContent();
-            }
-            catch(Exception e)
-            {
-                return null;
-            }
+            return contentDbHelper.GetAllContent();
         }
 
-        public bool ContentCheck(string title, string description, string genre, DateTime releaseDate, bool IsMovie, string director, TimeSpan duration, int episodes, int seasons)
+        public void ContentCheck(string title, string description, string genre, DateTime releaseDate, bool IsMovie, string director, TimeSpan duration, int episodes, int seasons)
         {
-            if (title == string.Empty || title.Length > 50)
+            if(title == string.Empty)
             {
-                return false;
+                throw new ArgumentNullException("Title can't be null");
             }
-            else if (description == string.Empty || description.Length > 2000)
+            if(title.Length > 50)
             {
-                return false;
+                throw new Exception("Title lenght cant be longer than 50 characters");
             }
-            else if (genre == string.Empty || genre.Length > 50)
+            if (description == string.Empty)
             {
-                return false;
+                throw new ArgumentNullException("Description can't be null");
             }
-            else if (releaseDate < DateTime.MinValue ||  releaseDate > DateTime.MaxValue)
+            if (description.Length > 2000)
             {
-                return false;
+                throw new Exception("Description lenght cant be longer than 2000 characters");
+            }
+            if (genre == string.Empty)
+            {
+                throw new ArgumentNullException("Genre can't be null");
+            }
+            if (genre.Length > 50)
+            {
+                throw new Exception("Genre lenght cant be longer than 50 characters");
+            }
+            if(releaseDate < DateTime.MinValue)
+            {
+                throw new Exception("release date need to be higher");
+            }
+            if (releaseDate > DateTime.MaxValue)
+            {
+                throw new Exception("release date need to be lower");
             }
             if(IsMovie)
             {
-                if(director == string.Empty || director.Length > 100)
+                if (director == string.Empty)
                 {
-                    return false;
+                    throw new ArgumentNullException("Director can't be null");
                 }
-                else if (duration < TimeSpan.Zero || duration > TimeSpan.MaxValue)
+                if (director.Length > 100)
                 {
-                    return false;
+                    throw new Exception("Director lenght cant be longer than 100 characters");
+                }
+                if(duration < TimeSpan.Zero)
+                {
+                    throw new Exception("Duration can't be lower than zero");
+                }
+                if (duration > TimeSpan.MaxValue)
+                {
+                    throw new Exception("Duration needs to be lower");
                 }
             }
             else
             {
-                if(episodes < 0)
+                if (episodes == 0)
                 {
-                    return false;
+                    throw new Exception("Episodes can't be zero");
                 }
-                else if(seasons < 0)
+                if (episodes < 0)
                 {
-                    return false;
+                    throw new Exception("Episodes can't be lower than zero");
+                }
+                if(seasons == 0)
+                {
+                    throw new Exception("Seasons can't be zero");
+                }
+                if (seasons < 0)
+                {
+                    throw new Exception("Seasons can't be lower than zero");
                 }
             }
-            return true;
-
         }
         public string[] GetAllGenres()
         {

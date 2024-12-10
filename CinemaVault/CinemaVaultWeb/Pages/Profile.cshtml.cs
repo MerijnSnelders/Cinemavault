@@ -26,7 +26,15 @@ namespace CinemaVaultWeb.Pages
             var identity = User.FindFirst(ClaimTypes.Sid);
             if (identity != null)
             {
-                ProfileDTO.user = userManager.GetUser(int.Parse(identity.Value));
+                try
+                {
+                    ProfileDTO.user = userManager.GetUser(int.Parse(identity.Value));
+                }
+                catch(Exception ex) 
+                {
+                    return Redirect("/Login");
+                }
+                
                 ProfileDTO.IsChecked = ProfileDTO.user.PreferencesEnabled;
                 ProfileDTO.allGenres = contentManager.GetAllGenres(); //new[] { "Action", "Comedy", "Drama", "Sci-Fi" }; //should be db
                 return Page();
@@ -35,12 +43,17 @@ namespace CinemaVaultWeb.Pages
         }
         public async Task<IActionResult> OnPost()
         {
-            var identity = User.FindFirst(ClaimTypes.Sid);
-            
+            var identity = User.FindFirst(ClaimTypes.Sid);           
+            try
+            {
+                userManager.UpdatePreferences(int.Parse(identity.Value), ProfileDTO.IsChecked, ProfileDTO.SelectedGenres);
+                ProfileDTO.user = userManager.GetUser(int.Parse(identity.Value));
+            }
+            catch (Exception ex)
+            {
+                return Redirect("/Login");
+            }
 
-            userManager.UpdatePreferences(int.Parse(identity.Value), ProfileDTO.IsChecked, ProfileDTO.SelectedGenres);
-
-            ProfileDTO.user = userManager.GetUser(int.Parse(identity.Value));
             ProfileDTO.allGenres = contentManager.GetAllGenres();
 
             return Page();

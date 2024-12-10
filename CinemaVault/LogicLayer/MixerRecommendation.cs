@@ -16,23 +16,26 @@ namespace LogicLayer
         }
         public Content[] RecommendContent(int userId)
         {
-            List<HashSet<Content>> listOfHashSets = new List<HashSet<Content>>();
-            foreach (IRecommendationSystem recommendationSystem in recommendationSystems)
+            try
             {
-                HashSet<Content> content = new HashSet<Content>(recommendationSystem.RecommendContent(userId));
-                listOfHashSets.Add(content);
+                List<HashSet<Content>> listOfHashSets = new List<HashSet<Content>>();
+                foreach (IRecommendationSystem recommendationSystem in recommendationSystems)
+                {
+                    HashSet<Content> content = new HashSet<Content>(recommendationSystem.RecommendContent(userId));
+                    listOfHashSets.Add(content);
+                }
+                HashSet<Content> result = new HashSet<Content>(listOfHashSets[0]);
+
+                foreach (var hashSet in listOfHashSets.Skip(1))
+                {
+                    result.IntersectWith(hashSet);
+                }
+                return result.ToArray();
             }
-
-            // Start with the first HashSet
-            HashSet<Content> result = new HashSet<Content>(listOfHashSets[0]);
-
-            // Find the intersection (common items) of all HashSets
-            foreach (var hashSet in listOfHashSets.Skip(1))
+            catch(Exception ex)
             {
-                result.IntersectWith(hashSet); // Use UnionWith if you want all unique items instead of common
-            }
-
-            return result.ToArray();
+                throw new Exception(ex.Message);
+            }           
         }
     }
 }

@@ -86,19 +86,29 @@ namespace PresentationLayer
 		{
 			if (UserLb.SelectedItem != null)
 			{
-				userManager.RemoveUser(users[UserLb.SelectedIndex]);
+				try
+				{
+                    userManager.RemoveUser(users[UserLb.SelectedIndex]);
+                }
+				catch (Exception ex)
+				{
+					MessageBox.Show(ex.Message);
+				}
 				homePage.OpenChildForm(new ManageUsersPage(homePage, userManager));
 			}
 		}
 
 		private void ConfirmUpdateBtn_Click(object sender, EventArgs e)
 		{
-			if (!userManager.UserCheck(users[UserLb.SelectedIndex].Id, UserNameTb.Text, EmailTb.Text, FirstNameTb.Text, LastNameTb.Text, DescriptionTb.Text))
+			try
 			{
-				MessageBox.Show("invalid fields");
-				return;
+				userManager.UserCheck(users[UserLb.SelectedIndex].Id, UserNameTb.Text, EmailTb.Text, FirstNameTb.Text, LastNameTb.Text, DescriptionTb.Text);
 			}
-			userManager.UpdateUser(users[UserLb.SelectedIndex].Id, UserNameTb.Text, EmailTb.Text, FirstNameTb.Text, LastNameTb.Text, DescriptionTb.Text);
+			catch(Exception ex)
+			{
+                MessageBox.Show(ex.Message);
+            }
+			userManager.UpdateUser(users[UserLb.SelectedIndex].Id, UserNameTb.Text, EmailTb.Text, FirstNameTb.Text, LastNameTb.Text, DescriptionTb.Text, false);
 			homePage.OpenChildForm(new ManageUsersPage(homePage, userManager));
 		}
 

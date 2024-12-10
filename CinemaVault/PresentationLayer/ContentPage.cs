@@ -112,31 +112,28 @@ namespace PresentationLayer
         {
             // add movie/serie update
             if (ValidationCheck())
-            {
+            {                   
                 if (DirectorTb.Visible)
                 {
-                    if (contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), true, DirectorTb.Text, TimeSpan.Parse(DurationTb.Text), 0, 0))
+                    try
                     {
                         contentManager.UpdateContent(contents[ContentLb.SelectedIndex].ContentId, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), true, DirectorTb.Text, TimeSpan.Parse(DurationTb.Text), 0, 0);
                     }
-                    else
+                    catch(Exception ex)
                     {
-                        MessageBox.Show("invaled values");
-                        return;
-                    }
-
+                        MessageBox.Show(ex.Message);
+                    }  
                 }
                 else
                 {
-                    if (contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), false, string.Empty, TimeSpan.Zero, (int)EpisodesNUD.Value, (int)SeasonsNUD.Value))
-                    {
+                    try 
+                    { 
                         contentManager.UpdateContent(contents[ContentLb.SelectedIndex].ContentId, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), false, string.Empty, TimeSpan.Zero, (int)EpisodesNUD.Value, (int)SeasonsNUD.Value);
                     }
-                    else
+                    catch(Exception ex)
                     {
-                        MessageBox.Show("invaled values");
-                        return;
-                    }
+                        MessageBox.Show(ex.Message);
+                    }  
                 }
 
                 homePage.OpenChildForm(new ContentPage(homePage, contentManager));
@@ -189,9 +186,13 @@ namespace PresentationLayer
         {
             if (ContentLb.SelectedItem != null)
             {
-                if (!contentManager.RemoveContent(contents[ContentLb.SelectedIndex]))
+                try
                 {
-                    MessageBox.Show("Error deleting content");
+                    contentManager.RemoveContent(contents[ContentLb.SelectedIndex]);
+                }
+                catch(Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
                 }
                 homePage.OpenChildForm(new ContentPage(homePage, contentManager));
             }

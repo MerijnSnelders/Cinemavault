@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Security.Claims;
 using DTOs;
+using DataLayer.Entitys;
 
 namespace CinemaVaultWeb.Pages
 {
@@ -26,7 +27,16 @@ namespace CinemaVaultWeb.Pages
             ModelState.Remove(LoginDTO.Message);
             if (!ModelState.IsValid) return Page();
 
-            var loggedInUser = this.userManager.Login(this.LoginDTO.Username, this.LoginDTO.Password);
+            User loggedInUser = null;
+            try
+            {
+                loggedInUser = this.userManager.Login(this.LoginDTO.Username, this.LoginDTO.Password);
+            }
+            catch (Exception ex)
+            {
+                Redirect("/Login");
+            }
+
 
             if (loggedInUser != null)
             {

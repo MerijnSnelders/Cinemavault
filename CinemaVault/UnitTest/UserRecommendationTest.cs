@@ -11,7 +11,7 @@ using UnitTest.FakeDbHelpers;
 namespace UnitTest
 {
     [TestClass]
-    public class ReccomendationTest
+    public class UserRecommendationTest
     {
         
         private IRecommendationSystem recommendationSystem;
@@ -61,6 +61,7 @@ namespace UnitTest
             // Add content to watchlists
             watchlistManager.AddContentToWatchlist(content1.ContentId, user1.Id); // content 1 user 1
             watchlistManager.AddContentToWatchlist(content2.ContentId, user1.Id); // content 2 user 1
+            watchlistManager.AddContentToWatchlist(content1.ContentId, user2.Id); // content 1 user 2
             watchlistManager.AddContentToWatchlist(content2.ContentId, user2.Id); // content 2 user 2
             watchlistManager.AddContentToWatchlist(content3.ContentId, user2.Id); // content 3 user 2
             watchlistManager.AddContentToWatchlist(content3.ContentId, user3.Id); // content 3 user 3
@@ -77,6 +78,15 @@ namespace UnitTest
             Assert.AreEqual(1, recommendations.Length);
             Assert.AreEqual(3, recommendations[0].ContentId); // should reccomend content 3 cause user 1 likes content 1 and 2 and user 2 likes 2 and 3
         }
+        [TestMethod]
+        public void RecommendContent_ReturnNothing()
+        {
+            // Act
+            var recommendations = recommendationSystem.RecommendContent(2);
 
+            // Assert
+            Assert.AreEqual(0, recommendations.Length);
+        }
     }
 }
+ 

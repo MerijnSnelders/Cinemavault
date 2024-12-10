@@ -68,36 +68,39 @@ namespace PresentationLayer
             Content content;
             if (MovieRb.Checked)
             {
-                if(contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), true, DirectorTb.Text, TimeSpan.Parse(DurationTb.Text), 0, 0))
+                try
                 {
+                    contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), true, DirectorTb.Text, TimeSpan.Parse(DurationTb.Text), 0, 0);
                     content = new Movie(0, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), DirectorTb.Text, TimeSpan.Parse(DurationTb.Text));
                 }
-                else
+                catch(Exception ex)
                 {
-                    MessageBox.Show("Invaled values");
+                    MessageBox.Show(ex.Message);
                     return;
                 }
                 
             }
             else
             {
-                if(contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), false, DirectorTb.Text, TimeSpan.Zero, (int)SeasonsNUD.Value, (int)EpisodesNUD.Value))
+                try
                 {
+                    contentManager.ContentCheck(TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), false, DirectorTb.Text, TimeSpan.Zero, (int)SeasonsNUD.Value, (int)EpisodesNUD.Value);
                     content = new Serie(0, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), (int)SeasonsNUD.Value, (int)EpisodesNUD.Value);
                 }
-                else
+                catch(Exception ex)                   
                 {
-                    MessageBox.Show("Invaled values");
+                    MessageBox.Show(ex.Message);
                     return;
                 }
             }
-            if (contentManager.AddContent(content))
+            try
             {
+                contentManager.AddContent(content);
                 MessageBox.Show("Content created");
             }
-            else
+            catch(Exception ex)
             {
-                MessageBox.Show("Content Creation failed");
+                MessageBox.Show(ex.Message);
             }
             ClearPage();
             

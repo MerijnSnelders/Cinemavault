@@ -22,8 +22,15 @@ namespace CinemaVaultWeb.Pages
         {
             var identity = User.FindFirst(ClaimTypes.Sid);
             if (identity != null)
-            {
-                SearchDTO.contents = contentManager.SearchContent(string.Empty);
+            { 
+                try
+                {
+                    SearchDTO.contents = contentManager.SearchContent(string.Empty);
+                }
+                catch (Exception ex)
+                {
+                    return Redirect("/Login");
+                }
                 return Page();
             }
             return Redirect("/Login");
@@ -43,7 +50,15 @@ namespace CinemaVaultWeb.Pages
             }
             else
             {
-				allFoundContent = contentManager.SearchContent(SearchDTO.Query);
+                try
+                {
+                    allFoundContent = contentManager.SearchContent(SearchDTO.Query);
+                }
+                catch(Exception ex)
+                {
+                    return Page();
+                }
+				
 			}	
             foreach(Content content in allFoundContent)
             {

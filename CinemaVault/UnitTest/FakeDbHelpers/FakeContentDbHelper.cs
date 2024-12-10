@@ -10,10 +10,15 @@ namespace DataLayer
     public class FakeContentDbHelper : IContentDbHelper
     {
         private List<Content> contents;
-
+        private List<string> genres;
         public FakeContentDbHelper()
         {
             contents = new List<Content>();
+            genres = new List<string>
+            {
+                "Drama",
+                "Action"
+            };
         }
 
         public void AddContent(Content content)
@@ -78,7 +83,7 @@ namespace DataLayer
         }
         public string[] GetAllGenres()
         {
-            return null;
+            return genres.ToArray();
         }
     }
 }

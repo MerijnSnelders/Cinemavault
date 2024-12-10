@@ -32,7 +32,15 @@ namespace CinemaVaultWeb.Pages
             if (identity != null)
             {
                 contentDTO.currrentUserId = int.Parse(identity.Value);
-                Content content = contentManager.GetContent(id);
+                Content content = null;
+                try
+                {
+                    content = contentManager.GetContent(id);
+                }
+                catch (Exception ex)
+                {
+                    return Redirect("/Login");
+                }
                 if (content == null)
                 {
                     return Redirect("/Index");
@@ -66,8 +74,15 @@ namespace CinemaVaultWeb.Pages
             {
                 watchlistManager.RemoveContentFromWatchlist(int.Parse(identity.Value), id);
             }
-
-			Content content = contentManager.GetContent(id);
+            Content content = null;
+            try
+            {
+                content = contentManager.GetContent(id);
+            }
+			catch (Exception ex)
+            {
+                return Redirect("/Login");
+            }
 			contentDTO.content = content;
 			contentDTO.reviews = reviewManager.GetReviewsByContentId(id);
 			contentDTO.HasReviews = true;

@@ -93,7 +93,25 @@ namespace DataLayer
         }
         public void updatePreferences(int userId, bool PreferencesEnabled, List<string> genres)
         {
+            for (int i = 0; i < users.Count; i++)
+            {
+                if (users[i].Id == userId)
+                {
+                    User updatedUser = new User(
+                        users[i].Id,
+                        users[i].Username,
+                        users[i].Password,
+                        users[i].Email,
+                        users[i].Firstname,
+                        users[i].Lastname,
+                        users[i].Description,
+                        genres.ToArray(),
+                        PreferencesEnabled);
 
+                    users[i] = updatedUser;
+                    break;
+                }
+            }
         }
     }
 }
