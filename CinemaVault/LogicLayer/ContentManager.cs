@@ -62,11 +62,11 @@ namespace LogicLayer
         {
             if(id == 0)
             {
-                throw new Exception("Id can't be zero");
+                throw new ArgumentOutOfRangeException("Id can't be zero");
             }
             if(id < 0)
             {
-                throw new Exception("Id can't be negetive");
+                throw new ArgumentOutOfRangeException("Id can't be negetive");
             }
             return contentDbHelper.GetContent(id);
         }
@@ -91,7 +91,7 @@ namespace LogicLayer
             }
             if(title.Length > 50)
             {
-                throw new Exception("Title lenght cant be longer than 50 characters");
+                throw new ArgumentOutOfRangeException("Title lenght cant be longer than 50 characters");
             }
             if (description == string.Empty)
             {
@@ -99,7 +99,7 @@ namespace LogicLayer
             }
             if (description.Length > 2000)
             {
-                throw new Exception("Description lenght cant be longer than 2000 characters");
+                throw new ArgumentOutOfRangeException("Description lenght cant be longer than 2000 characters");
             }
             if (genre == string.Empty)
             {
@@ -107,15 +107,15 @@ namespace LogicLayer
             }
             if (genre.Length > 50)
             {
-                throw new Exception("Genre lenght cant be longer than 50 characters");
+                throw new ArgumentOutOfRangeException("Genre lenght cant be longer than 50 characters");
             }
             if(releaseDate < DateTime.MinValue)
             {
-                throw new Exception("release date need to be higher");
+                throw new ArgumentOutOfRangeException("release date need to be higher");
             }
             if (releaseDate > DateTime.MaxValue)
             {
-                throw new Exception("release date need to be lower");
+                throw new ArgumentOutOfRangeException("release date need to be lower");
             }
             if(IsMovie)
             {
@@ -125,34 +125,34 @@ namespace LogicLayer
                 }
                 if (director.Length > 100)
                 {
-                    throw new Exception("Director lenght cant be longer than 100 characters");
+                    throw new ArgumentOutOfRangeException("Director lenght cant be longer than 100 characters");
                 }
                 if(duration < TimeSpan.Zero)
                 {
-                    throw new Exception("Duration can't be lower than zero");
+                    throw new ArgumentOutOfRangeException("Duration can't be lower than zero");
                 }
                 if (duration > TimeSpan.MaxValue)
                 {
-                    throw new Exception("Duration needs to be lower");
+                    throw new ArgumentOutOfRangeException("Duration needs to be lower");
                 }
             }
             else
             {
                 if (episodes == 0)
                 {
-                    throw new Exception("Episodes can't be zero");
+                    throw new ArgumentOutOfRangeException("Episodes can't be zero");
                 }
                 if (episodes < 0)
                 {
-                    throw new Exception("Episodes can't be lower than zero");
+                    throw new ArgumentOutOfRangeException("Episodes can't be lower than zero");
                 }
                 if(seasons == 0)
                 {
-                    throw new Exception("Seasons can't be zero");
+                    throw new ArgumentOutOfRangeException("Seasons can't be zero");
                 }
                 if (seasons < 0)
                 {
-                    throw new Exception("Seasons can't be lower than zero");
+                    throw new ArgumentOutOfRangeException("Seasons can't be lower than zero");
                 }
             }
         }

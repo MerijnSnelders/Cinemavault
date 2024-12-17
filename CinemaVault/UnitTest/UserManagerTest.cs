@@ -209,7 +209,7 @@ namespace UnitTest
             userManager.AddUser(duplicateUser);
 
             // Assert                                           Act
-            Assert.ThrowsException<Exception>(() => userManager.UserCheck(id, username, email, firstname, lastname, description));
+            Assert.ThrowsException<ArgumentOutOfRangeException>(() => userManager.UserCheck(id, username, email, firstname, lastname, description));
         }
 
         [TestMethod]
@@ -331,7 +331,7 @@ namespace UnitTest
             int Id = int.Parse(id);
 
             // Assert                               Act
-            Assert.ThrowsException<Exception>(() => userManager.GetAllUserNamesExceptUser(Id));
+            Assert.ThrowsException<ArgumentOutOfRangeException>(() => userManager.GetAllUserNamesExceptUser(Id));
         }
         [TestMethod]
         public void RemoveUserTest_ShouldRemoveUserFromDbHelper()
@@ -401,7 +401,7 @@ namespace UnitTest
             };
 
             // Assert                               Act
-            Assert.ThrowsException<Exception>(() => userManager.UpdatePreferences(Id, True, preferences));
+            Assert.ThrowsException<ArgumentOutOfRangeException>(() => userManager.UpdatePreferences(Id, True, preferences));
         }
         [TestMethod]
         public void UpdatePreferences_ShouldThrowExeceptionWithWrongPreferencesValues()

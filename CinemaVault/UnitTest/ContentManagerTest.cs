@@ -82,7 +82,7 @@ namespace UnitTest
             }
 
             // Assert                                           Act
-            Assert.ThrowsException<Exception>(() => contentManager.AddContent(content));
+            Assert.ThrowsException<ArgumentOutOfRangeException>(() => contentManager.AddContent(content));
         }
         [TestMethod]
         public void RemoveContent_ShouldRemoveMovie()
@@ -144,7 +144,7 @@ namespace UnitTest
             }
 
             // Assert                                           Act
-            Assert.ThrowsException<Exception>(() => contentManager.RemoveContent(content));
+            Assert.ThrowsException<ArgumentOutOfRangeException>(() => contentManager.RemoveContent(content));
         }
         [TestMethod]
         public void UpdateContent_ShouldUpdateMovie()
@@ -213,7 +213,7 @@ namespace UnitTest
             int Id = int.Parse(id);
 
             // Assert                               Act
-            Assert.ThrowsException<Exception>(() => contentManager.GetContent(Id));
+            Assert.ThrowsException<ArgumentOutOfRangeException>(() => contentManager.GetContent(Id));
         }
         [TestMethod]
         public void SearchContent_ShouldReturnMatchingContent()
@@ -311,7 +311,7 @@ namespace UnitTest
             TimeSpan timeSpan = TimeSpan.Parse(timeSpanString);
 
             // Assert                               Act
-            Assert.ThrowsException<Exception>(() => contentManager.ContentCheck(title, description, genre, dateTime, isMovie, director, timeSpan, episodes, seasons));
+            Assert.ThrowsException<ArgumentOutOfRangeException>(() => contentManager.ContentCheck(title, description, genre, dateTime, isMovie, director, timeSpan, episodes, seasons));
         }
         [TestMethod]
         public void GetAllGenres_ShouldReturnAllGenresFromDbHelper()

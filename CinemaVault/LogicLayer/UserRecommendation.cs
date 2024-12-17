@@ -1,10 +1,4 @@
 ﻿using DataLayer.Entitys;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace LogicLayer
 {
@@ -27,15 +21,15 @@ namespace LogicLayer
             Watchlist currentUserWatchlist = watchlistManager.GetWatchlistForUser(currentUser.Id);
             HashSet<Content> userContentSet = new HashSet<Content>(currentUserWatchlist.Contents);
             Dictionary<int, int> selectedContent = new Dictionary<int, int>();
-            foreach(User otherUser in userManager.GetAllUsers())
+            foreach (User otherUser in userManager.GetAllUsers())
             {
                 Watchlist otherUserWatchlist = watchlistManager.GetWatchlistForUser(otherUser.Id);
                 HashSet<Content> otherContentSet = new HashSet<Content>(otherUserWatchlist.Contents);
                 var i = userContentSet.Intersect(otherContentSet).Count();
-                if(i != 0)
+                if (i != 0)
                 {
                     otherContentSet.ExceptWith(userContentSet);
-                    foreach(Content content in otherContentSet)
+                    foreach (Content content in otherContentSet)
                     {
                         if (selectedContent.ContainsKey(content.ContentId))
                         {
@@ -56,7 +50,7 @@ namespace LogicLayer
             foreach (var item in sortedDictionary)
             {
                 list.Add(contentManager.GetContent(item.Key));
-                if(list.Count > 3)
+                if (list.Count >= 3)
                 {
                     break;
                 }

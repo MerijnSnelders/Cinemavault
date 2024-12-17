@@ -82,11 +82,11 @@ namespace LogicLayer
         {
             if(userId == 0)
             {
-                throw new Exception("userId can't be zero");
+                throw new ArgumentOutOfRangeException("userId can't be zero");
             }
             if(userId < 0)
             {
-                throw new Exception("Id can't be negetive");
+                throw new ArgumentOutOfRangeException("Id can't be negetive");
             }
             return userDbHelper.GetAllUserNamesExceptUser(userId);
         }
@@ -105,11 +105,11 @@ namespace LogicLayer
         {
             if (userId == 0)
             {
-                throw new Exception("userId can't be zero");
+                throw new ArgumentOutOfRangeException("userId can't be zero");
             }
             if (userId < 0)
             {
-                throw new Exception("Id can't be negetive");
+                throw new ArgumentOutOfRangeException("Id can't be negetive");
             }
             if(checkGenres == null)
             {
@@ -125,11 +125,11 @@ namespace LogicLayer
             }
             if(username.Length > 100)
             {
-                throw new Exception("Username lenght is to long");
+                throw new ArgumentOutOfRangeException("Username lenght is to long");
             }
             if(this.userNameCheck(id, username))
             {
-                throw new Exception("Username already exists");
+                throw new ArgumentOutOfRangeException("Username already exists");
             }
             if(email == string.Empty)
             {
@@ -137,11 +137,11 @@ namespace LogicLayer
             }
             if (email.Length > 100)
             {
-                throw new Exception("email lenght is to long");
+                throw new ArgumentOutOfRangeException("email lenght is to long");
             }
             if (this.isValidEmail(email))
             {
-                throw new Exception("email is inavlid");
+                throw new ArgumentOutOfRangeException("email is inavlid");
             }
             if (firstname == string.Empty)
             {
@@ -149,7 +149,7 @@ namespace LogicLayer
             }
             if (firstname.Length > 50)
             {
-                throw new Exception("firstname lenght is to long");
+                throw new ArgumentOutOfRangeException("firstname lenght is to long");
             }
             if (lastname == string.Empty)
             {
@@ -157,7 +157,7 @@ namespace LogicLayer
             }
             if (lastname.Length > 50)
             {
-                throw new Exception("lastname lenght is to long");
+                throw new ArgumentOutOfRangeException("lastname lenght is to long");
             }
             if (description == string.Empty)
             {
@@ -165,7 +165,7 @@ namespace LogicLayer
             }
             if (description.Length > 2000)
             {
-                throw new Exception("description lenght is to long");
+                throw new ArgumentOutOfRangeException("description lenght is to long");
             }
 
         }
