@@ -3,32 +3,32 @@
   "WorkspaceRootPath": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{DAFC276A-B8D5-4D46-BB83-81B0C65C7730}|UnitTest\\UnitTest.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\unittest\\usermanagertest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\cinemavaultweb\\pages\\search.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A8AE95D9-6FB8-4D02-8280-74FDB5C6BD62}|CinemaVaultWeb\\CinemaVaultWeb.csproj|solutionrelative:cinemavaultweb\\pages\\search.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAFC276A-B8D5-4D46-BB83-81B0C65C7730}|UnitTest\\UnitTest.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\unittest\\reviewmanagertest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DAFC276A-B8D5-4D46-BB83-81B0C65C7730}|UnitTest\\UnitTest.csproj|solutionrelative:unittest\\reviewmanagertest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5230FCA0-FB05-4F7B-B26F-C79652583B28}|LogicLayer\\LogicLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\logiclayer\\reviewmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5230FCA0-FB05-4F7B-B26F-C79652583B28}|LogicLayer\\LogicLayer.csproj|solutionrelative:logiclayer\\reviewmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAFC276A-B8D5-4D46-BB83-81B0C65C7730}|UnitTest\\UnitTest.csproj|C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\unittest\\usermanagertest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DAFC276A-B8D5-4D46-BB83-81B0C65C7730}|UnitTest\\UnitTest.csproj|solutionrelative:unittest\\usermanagertest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DAFC276A-B8D5-4D46-BB83-81B0C65C7730}|UnitTest\\UnitTest.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\unittest\\contentmanagertest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DAFC276A-B8D5-4D46-BB83-81B0C65C7730}|UnitTest\\UnitTest.csproj|solutionrelative:unittest\\contentmanagertest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DAFC276A-B8D5-4D46-BB83-81B0C65C7730}|UnitTest\\UnitTest.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\unittest\\fakedbhelpers\\fakereviewdbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DAFC276A-B8D5-4D46-BB83-81B0C65C7730}|UnitTest\\UnitTest.csproj|solutionrelative:unittest\\fakedbhelpers\\fakereviewdbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DAFC276A-B8D5-4D46-BB83-81B0C65C7730}|UnitTest\\UnitTest.csproj|C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\unittest\\mixerreccomendationtest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DAFC276A-B8D5-4D46-BB83-81B0C65C7730}|UnitTest\\UnitTest.csproj|solutionrelative:unittest\\mixerreccomendationtest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5230FCA0-FB05-4F7B-B26F-C79652583B28}|LogicLayer\\LogicLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\logiclayer\\watchlistmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5230FCA0-FB05-4F7B-B26F-C79652583B28}|LogicLayer\\LogicLayer.csproj|solutionrelative:logiclayer\\watchlistmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5230FCA0-FB05-4F7B-B26F-C79652583B28}|LogicLayer\\LogicLayer.csproj|c:\\users\\merij\\documents\\github\\cinemavault\\cinemavault\\logiclayer\\usermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{5230FCA0-FB05-4F7B-B26F-C79652583B28}|LogicLayer\\LogicLayer.csproj|C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\logiclayer\\usermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5230FCA0-FB05-4F7B-B26F-C79652583B28}|LogicLayer\\LogicLayer.csproj|solutionrelative:logiclayer\\usermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5230FCA0-FB05-4F7B-B26F-C79652583B28}|LogicLayer\\LogicLayer.csproj|C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\logiclayer\\mixerrecommendation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5230FCA0-FB05-4F7B-B26F-C79652583B28}|LogicLayer\\LogicLayer.csproj|solutionrelative:logiclayer\\mixerrecommendation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DAFC276A-B8D5-4D46-BB83-81B0C65C7730}|UnitTest\\UnitTest.csproj|C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\unittest\\userrecommendationtest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DAFC276A-B8D5-4D46-BB83-81B0C65C7730}|UnitTest\\UnitTest.csproj|solutionrelative:unittest\\userrecommendationtest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5230FCA0-FB05-4F7B-B26F-C79652583B28}|LogicLayer\\LogicLayer.csproj|C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\logiclayer\\userrecommendation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5230FCA0-FB05-4F7B-B26F-C79652583B28}|LogicLayer\\LogicLayer.csproj|solutionrelative:logiclayer\\userrecommendation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,102 +38,107 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ContentManagerTest.cs",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\UnitTest\\ContentManagerTest.cs",
-              "RelativeDocumentMoniker": "UnitTest\\ContentManagerTest.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\UnitTest\\ContentManagerTest.cs",
-              "RelativeToolTip": "UnitTest\\ContentManagerTest.cs",
-              "ViewState": "AQIAAAMAAAAAAAAAAAAWwJIAAAA+AAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-12-17T13:34:29.804Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "UserManagerTest.cs",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\UnitTest\\UserManagerTest.cs",
-              "RelativeDocumentMoniker": "UnitTest\\UserManagerTest.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\UnitTest\\UserManagerTest.cs",
-              "RelativeToolTip": "UnitTest\\UserManagerTest.cs",
-              "ViewState": "AQIAALAAAAAAAAAAAADwv9MAAABdAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-12-17T09:55:07.428Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 6,
               "Title": "UserManager.cs",
               "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\UserManager.cs",
               "RelativeDocumentMoniker": "LogicLayer\\UserManager.cs",
               "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\UserManager.cs",
               "RelativeToolTip": "LogicLayer\\UserManager.cs",
-              "ViewState": "AQIAAEcAAAAAAAAAAAA9wFMAAAANAAAA",
+              "ViewState": "AQIAAAsAAAAAAAAAAAAAwJ0AAAAlAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-12-17T09:41:06.456Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "MixerReccomendationTest.cs",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\UnitTest\\MixerReccomendationTest.cs",
-              "RelativeDocumentMoniker": "UnitTest\\MixerReccomendationTest.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\UnitTest\\MixerReccomendationTest.cs",
-              "RelativeToolTip": "UnitTest\\MixerReccomendationTest.cs",
-              "ViewState": "AQIAAGcAAAAAAAAAAAAkwGIAAAAUAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-12-16T13:04:11.515Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "MixerRecommendation.cs",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\MixerRecommendation.cs",
-              "RelativeDocumentMoniker": "LogicLayer\\MixerRecommendation.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\MixerRecommendation.cs",
-              "RelativeToolTip": "LogicLayer\\MixerRecommendation.cs",
-              "ViewState": "AQIAAAsAAAAAAAAAAAAAwCYAAAAJAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-12-16T12:57:50.193Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "UserRecommendation.cs",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\UserRecommendation.cs",
-              "RelativeDocumentMoniker": "LogicLayer\\UserRecommendation.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\UserRecommendation.cs",
-              "RelativeToolTip": "LogicLayer\\UserRecommendation.cs",
-              "ViewState": "AQIAABQAAAAAAAAAAAAAwAsAAAAJAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-12-12T09:03:25.87Z",
+              "IsPinned": true,
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "UserRecommendationTest.cs",
-              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\UnitTest\\UserRecommendationTest.cs",
-              "RelativeDocumentMoniker": "UnitTest\\UserRecommendationTest.cs",
-              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\UnitTest\\UserRecommendationTest.cs",
-              "RelativeToolTip": "UnitTest\\UserRecommendationTest.cs",
-              "ViewState": "AQIAAE4AAAAAAAAAAAAYwGYAAAAJAAAA",
+              "Title": "WatchlistManager.cs",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\WatchlistManager.cs",
+              "RelativeDocumentMoniker": "LogicLayer\\WatchlistManager.cs",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\WatchlistManager.cs",
+              "RelativeToolTip": "LogicLayer\\WatchlistManager.cs",
+              "ViewState": "AQIAACkAAAAAAAAAAAAswDoAAAAiAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-12-16T12:20:10.436Z",
+              "WhenOpened": "2025-01-07T08:07:08.913Z",
+              "IsPinned": true,
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UserManagerTest.cs",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\UnitTest\\UserManagerTest.cs",
+              "RelativeDocumentMoniker": "UnitTest\\UserManagerTest.cs",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\UnitTest\\UserManagerTest.cs",
+              "RelativeToolTip": "UnitTest\\UserManagerTest.cs",
+              "ViewState": "AQIAAHkAAAAAAAAAAADwv4cAAAAzAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-12-17T09:55:07.428Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FakeReviewDbHelper.cs",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\UnitTest\\FakeDbHelpers\\FakeReviewDbHelper.cs",
+              "RelativeDocumentMoniker": "UnitTest\\FakeDbHelpers\\FakeReviewDbHelper.cs",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\UnitTest\\FakeDbHelpers\\FakeReviewDbHelper.cs",
+              "RelativeToolTip": "UnitTest\\FakeDbHelpers\\FakeReviewDbHelper.cs",
+              "ViewState": "AQIAABcAAAAAAAAAAAA3wAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-07T10:41:18.769Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ReviewManagerTest.cs",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\UnitTest\\ReviewManagerTest.cs",
+              "RelativeDocumentMoniker": "UnitTest\\ReviewManagerTest.cs",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\UnitTest\\ReviewManagerTest.cs",
+              "RelativeToolTip": "UnitTest\\ReviewManagerTest.cs",
+              "ViewState": "AQIAAJUAAAAAAAAAAAAqwJ8AAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-07T10:41:12.757Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Search.cshtml",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Search.cshtml",
+              "RelativeDocumentMoniker": "CinemaVaultWeb\\Pages\\Search.cshtml",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\CinemaVaultWeb\\Pages\\Search.cshtml",
+              "RelativeToolTip": "CinemaVaultWeb\\Pages\\Search.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-01-08T11:58:28.011Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ReviewManager.cs",
+              "DocumentMoniker": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\ReviewManager.cs",
+              "RelativeDocumentMoniker": "LogicLayer\\ReviewManager.cs",
+              "ToolTip": "C:\\Users\\merij\\Documents\\GitHub\\cinemavault\\CinemaVault\\LogicLayer\\ReviewManager.cs",
+              "RelativeToolTip": "LogicLayer\\ReviewManager.cs",
+              "ViewState": "AQIAAEkAAAAAAAAAAAAuwFcAAAAlAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-07T10:55:21.71Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
             }
           ]
         }

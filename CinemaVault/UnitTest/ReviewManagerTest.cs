@@ -38,6 +38,15 @@ namespace UnitTest
             Assert.AreEqual(1, reviews.Length);
             Assert.AreEqual(review, reviews[0]);
         }
+        [TestMethod]
+        public void AddReviewWithNullValue_ShouldThrowAnException()
+        {
+            // Arrange
+            Review review = null;
+
+            // Assert                                           // Act
+            Assert.ThrowsException<ArgumentNullException>(() => reviewManager.AddReview(review));
+        }
 
         [TestMethod]
         public void RemoveReview_ShouldRemoveReview()
@@ -55,6 +64,15 @@ namespace UnitTest
             Review[] reviews = fakeReviewDbHelper.GetReviewsByContentId(1);
             Assert.AreEqual(0, reviews.Length);
         }
+        [TestMethod]
+        public void RemoveReviewWithNullValue_ShouldThrowAnException()
+        {
+            // Arrange
+            Review review = null;
+
+            // Assert                                           // Act
+            Assert.ThrowsException<ArgumentNullException>(() => reviewManager.RemoveReview(review));
+        }
 
         [TestMethod]
         public void UpdateReview_ShouldUpdateReview()
@@ -71,6 +89,35 @@ namespace UnitTest
             // Assert
             Review[] reviews = fakeReviewDbHelper.GetReviewsByContentId(1);
             Assert.AreEqual("Amazing movie!", reviews[0].Comment);
+        }
+        [TestMethod]
+        public void UpdateReviewWithStringEmptyValue_ShouldThrowAnException()
+        {
+            // Arrange
+            string comment = string.Empty;
+
+            // Assert                                           // Act
+            Assert.ThrowsException<ArgumentNullException>(() => reviewManager.UpdateReview(1, comment));
+        }
+        [TestMethod]
+        public void UpdateReviewWithNullValue_ShouldThrowAnException()
+        {
+            // Arrange
+            string comment = null;
+
+            // Assert                                           // Act
+            Assert.ThrowsException<ArgumentNullException>(() => reviewManager.UpdateReview(1, comment));
+        }
+        [TestMethod]
+        [DataRow("-2", "siuuu")] //this siu below is longer than 500 charachters
+        [DataRow("1", "SIUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU")]
+        public void UpdateReviewWithOutOfRangeValueEmptyValue_ShouldThrowAnException(string reviewId, string comment)
+        {
+            // Arrange
+            int ReviewId = int.Parse(reviewId);
+
+            // Assert                                                 // Act
+            Assert.ThrowsException<ArgumentOutOfRangeException>(() => reviewManager.UpdateReview(ReviewId, comment));
         }
 
         [TestMethod]
@@ -92,6 +139,15 @@ namespace UnitTest
             Assert.AreEqual(review1, reviews[0]);
             Assert.AreEqual(review2, reviews[1]);
         }
+        [TestMethod]
+        public void GetReviewsByContentIdTest_ShouldThrowAnException()
+        {
+            // Arrange
+            int contentId = -3;
+
+            // Assert                                                 // Act
+            Assert.ThrowsException<ArgumentOutOfRangeException>(() => reviewManager.GetReviewsByContentId(contentId));
+        }
 
         [TestMethod]
         public void FlagReview_ShouldFlagReview()
@@ -108,6 +164,15 @@ namespace UnitTest
             // Assert
             Review[] reviews = fakeReviewDbHelper.GetReviewsByContentId(1);
             Assert.IsTrue(reviews[0].IsFlagged);
+        }
+        [TestMethod]
+        public void FlagReviewNull_ShouldGiveAnException()
+        {
+            // Arrange
+            Review review = null;
+
+            // Assert                                                 // Act
+            Assert.ThrowsException<ArgumentNullException>(() => reviewManager.FlagReview(review));
         }
     }
 }
