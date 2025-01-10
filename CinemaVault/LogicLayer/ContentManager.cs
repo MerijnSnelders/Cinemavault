@@ -70,13 +70,13 @@ namespace LogicLayer
             }
             return contentDbHelper.GetContent(id);
         }
-        public Content[] SearchContent(string query)
+        public Content[] SearchContent(string query, int pageNumber, int pageSize)
         {
             if(query == null)
             {
                 throw new ArgumentNullException("query cant be null");
             }
-            return contentDbHelper.SearchContent(query);
+            return contentDbHelper.SearchContent(query, pageNumber, pageSize);
         }
         public Content[] GetAllContent()
         {

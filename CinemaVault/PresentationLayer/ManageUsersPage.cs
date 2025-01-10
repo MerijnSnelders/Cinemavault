@@ -102,7 +102,7 @@ namespace PresentationLayer
 		{
 			try
 			{
-				userManager.UserCheck(users[UserLb.SelectedIndex].Id, UserNameTb.Text, EmailTb.Text, FirstNameTb.Text, LastNameTb.Text, DescriptionTb.Text);
+				userManager.UserCheck(users[UserLb.SelectedIndex].Id, UserNameTb.Text, EmailTb.Text, FirstNameTb.Text, LastNameTb.Text, DescriptionTb.Text, false);
 			}
 			catch(Exception ex)
 			{

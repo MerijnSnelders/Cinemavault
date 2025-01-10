@@ -25,20 +25,28 @@
     <hr class="my-4" />
 
     <div class="row align-items-center">
-    @{
-        foreach(var content in Model.IndexDTO.Contents)
-        {        
-            <div class="col-sm-4 mb-3 mb-sm-0">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">@content.Title</h5>
-                        <p class="card-text">@content.Description</p>
-                        <a class="btn btn-warning" asp-page="/Content" asp-route-id="@(content.ContentId)">See content</a>
+        @{
+            if(Model.IndexDTO.Contents.Length <= 0)
+            {
+                <h5>No reccomended content found</h5>
+            }
+            else
+            {
+                for (int i = 0; i<3 && i<Model.IndexDTO.Contents.Length; i++)
+                {
+                    <div class="col-sm-4 mb-3 mb-sm-0">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">@Model.IndexDTO.Contents[i].Title</h5>
+                                <p class="card-text">@Model.IndexDTO.Contents[i].Description</p>
+                                <a class="btn btn-warning" asp-page="/Content" asp-route-id="@(Model.IndexDTO.Contents[i].ContentId)">See content</a>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>   
+                }
+            }
+      
         }
-    }
     </div>
     <hr class="my-4" />
 </form>

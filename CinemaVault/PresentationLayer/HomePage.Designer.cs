@@ -30,7 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(HomePage));
             PanelMenu = new Panel();
-            iconButton4 = new FontAwesome.Sharp.IconButton();
             MangeUsersbtn = new FontAwesome.Sharp.IconButton();
             AddContentBtn = new FontAwesome.Sharp.IconButton();
             ContentBtn = new FontAwesome.Sharp.IconButton();
@@ -56,7 +55,6 @@
             // PanelMenu
             // 
             PanelMenu.BackColor = Color.FromArgb(244, 255, 82);
-            PanelMenu.Controls.Add(iconButton4);
             PanelMenu.Controls.Add(MangeUsersbtn);
             PanelMenu.Controls.Add(AddContentBtn);
             PanelMenu.Controls.Add(ContentBtn);
@@ -66,27 +64,6 @@
             PanelMenu.Name = "PanelMenu";
             PanelMenu.Size = new Size(220, 496);
             PanelMenu.TabIndex = 0;
-            // 
-            // iconButton4
-            // 
-            iconButton4.BackColor = Color.FromArgb(244, 255, 82);
-            iconButton4.Dock = DockStyle.Top;
-            iconButton4.FlatAppearance.BorderSize = 0;
-            iconButton4.FlatStyle = FlatStyle.Flat;
-            iconButton4.ForeColor = Color.FromArgb(119, 45, 139);
-            iconButton4.IconChar = FontAwesome.Sharp.IconChar.FileVideo;
-            iconButton4.IconColor = Color.FromArgb(119, 45, 139);
-            iconButton4.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            iconButton4.ImageAlign = ContentAlignment.MiddleLeft;
-            iconButton4.Location = new Point(0, 320);
-            iconButton4.Name = "iconButton4";
-            iconButton4.Padding = new Padding(5, 0, 20, 0);
-            iconButton4.Size = new Size(220, 60);
-            iconButton4.TabIndex = 4;
-            iconButton4.Text = "iconButton4";
-            iconButton4.TextAlign = ContentAlignment.MiddleLeft;
-            iconButton4.TextImageRelation = TextImageRelation.ImageBeforeText;
-            iconButton4.UseVisualStyleBackColor = false;
             // 
             // MangeUsersbtn
             // 
@@ -294,7 +271,6 @@
 		private FontAwesome.Sharp.IconButton ContentBtn;
 		private Panel panel1;
 		private PictureBox pictureBox1;
-		private FontAwesome.Sharp.IconButton iconButton4;
 		private FontAwesome.Sharp.IconButton MangeUsersbtn;
 		private FontAwesome.Sharp.IconButton AddContentBtn;
 		private Panel TitleBar;

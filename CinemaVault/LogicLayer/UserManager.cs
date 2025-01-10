@@ -19,15 +19,13 @@ namespace LogicLayer
             {
                 throw new ArgumentNullException("user is null");
             }
-            UserCheck(user.Id, user.Username, user.Email, user.Firstname, user.Lastname, user.Description);
+            UserCheck(user.Id, user.Username, user.Email, user.Firstname, user.Lastname, user.Description, true);
             userDbHelper.AddUser(user);
         }
         public void UpdateUser(int id, string username, string email, string firstname, string lastname, string description, bool preferencesEnabled)
         {
-            UserCheck(id, username, email, firstname, lastname, description);
-            userDbHelper.UpdateUser(id, username, email, firstname, lastname, description, preferencesEnabled);
-            
-            
+            UserCheck(id, username, email, firstname, lastname, description, false);
+            userDbHelper.UpdateUser(id, username, email, firstname, lastname, description, preferencesEnabled);       
         }
         public User GetUser(int id)
         {
@@ -97,8 +95,8 @@ namespace LogicLayer
             {
                 throw new ArgumentNullException("user is null");
             }
-            UserCheck(user.Id, user.Username, user.Email, user.Firstname, user.Lastname, user.Description);
-            userDbHelper.RemoveUser(user);
+            UserCheck(user.Id, user.Username, user.Email, user.Firstname, user.Lastname, user.Description, false);
+            //userDbHelper.RemoveUser(user);
         }
 
         public void UpdatePreferences(int userId, bool preferencesEnebeld, List<string> checkGenres)
@@ -117,7 +115,7 @@ namespace LogicLayer
             }
             userDbHelper.updatePreferences(userId, preferencesEnebeld, checkGenres);
         }
-        public void UserCheck(int id, string username, string email, string firstname, string lastname, string description)
+        public void UserCheck(int id, string username, string email, string firstname, string lastname, string description, bool userBeingAdded)
         {
             if(username == string.Empty)
             {
@@ -127,9 +125,12 @@ namespace LogicLayer
             {
                 throw new ArgumentOutOfRangeException("Username lenght is to long");
             }
-            if(this.userNameCheck(id, username))
+            if (!userBeingAdded)
             {
-                throw new ArgumentOutOfRangeException("Username already exists");
+                if (this.userNameCheck(id, username))
+                {
+                    throw new ArgumentOutOfRangeException("Username already exists");
+                }
             }
             if(email == string.Empty)
             {

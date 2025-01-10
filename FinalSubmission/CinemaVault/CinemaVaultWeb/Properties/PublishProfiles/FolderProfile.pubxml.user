@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121.
+-->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>C:\Users\merij\Documents\GitHub\cinemavault\CinemaVault\CinemaVaultWeb\bin\Release\net8.0\publish\</_PublishTargetUrl>
+    <History>True|2025-01-09T10:04:00.2128770Z;True|2025-01-09T10:32:39.9650757+01:00;True|2024-10-16T14:17:49.6897313+02:00;True|2024-10-11T21:01:56.2267940+02:00;True|2024-10-11T11:31:48.7757017+02:00;True|2024-10-11T10:47:39.4123517+02:00;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

@@ -36,6 +36,16 @@
         }
     }
 </div>
+<div class="d-flex justify-content-center mt-3">
+    <form method="post" class="me-2">
+        <input type="hidden" name="SearchDTO.PageNumber" value="@(Model.SearchDTO.PageNumber - 1)" />
+        <button class="btn btn-warning" type="submit" @(Model.SearchDTO.PageNumber <= 1 ? "disabled" : "")>Previous</button>
+    </form>
+    <form method="post">
+        <input type="hidden" name="SearchDTO.PageNumber" value="@(Model.SearchDTO.PageNumber + 1 )" />
+        <button class="btn btn-warning" type="submit" @(Model.SearchDTO.contents.Length <=2 ? "disabled" : "")>Next</button>
+    </form>
+</div>
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }

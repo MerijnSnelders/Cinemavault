@@ -160,19 +160,19 @@ namespace DataLayer
             return foundUserNames.ToArray();
         }
 
-        public void RemoveUser(User user)
-        {
-            var conn = GetConnection();
-            string sql = @"DELETE FROM [User]
-                           WHERE Id = @id";
-            SqlCommand cmd = new SqlCommand(sql, conn);
+        //public void RemoveUser(User user)
+        //{
+        //    var conn = GetConnection();
+        //    string sql = @"DELETE FROM [User]
+        //                   WHERE Id = @id";
+        //    SqlCommand cmd = new SqlCommand(sql, conn);
 
-            cmd.Parameters.AddWithValue("@id", user.Id);
+        //    cmd.Parameters.AddWithValue("@id", user.Id);
 
-            conn.Open();
-            cmd.ExecuteNonQuery();
-            conn.Close();
-        }
+        //    conn.Open();
+        //    cmd.ExecuteNonQuery();
+        //    conn.Close();
+        //}
         public string[] GetUserPreferences(int userId)
         {
             List<string> genrePreferences = new List<string>();

@@ -73,6 +73,16 @@ namespace CinemaVaultWeb.Pages
                 }
                 if(IndexDTO.Contents.Count() == 0)
                 {
+                    if (UserSwitch && !GenreSwitch)
+                    {
+                        UserSwitch = false;
+                        GenreSwitch = true;
+                        return OnGet();
+                    }
+                    else if(GenreSwitch && !UserSwitch) 
+                    {
+                        return Page();
+                    }
                     UserSwitch = true;
                     GenreSwitch = false;
                     return OnGet();

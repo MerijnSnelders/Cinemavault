@@ -223,7 +223,7 @@ namespace UnitTest
             contentManager.AddContent(movie);
 
             // Act
-            Content[] searchResults = contentManager.SearchContent("Matrix");
+            Content[] searchResults = contentManager.SearchContent("Matrix", 1, 3);
 
             // Assert
             Assert.AreEqual(1, searchResults.Length);
@@ -236,7 +236,7 @@ namespace UnitTest
             string query = null;
 
             // Assert                                           Act
-            Assert.ThrowsException<ArgumentNullException>(() => contentManager.SearchContent(query));
+            Assert.ThrowsException<ArgumentNullException>(() => contentManager.SearchContent(query, 3, 3));
         }
         [TestMethod]
         public void GetAllContent_ShouldReturnAllContent()

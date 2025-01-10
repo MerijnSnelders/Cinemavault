@@ -1,0 +1,51 @@
+﻿@page
+@model CinemaVaultWeb.Pages.SearchModel
+@{
+	ViewData["Title"] = "Search page";
+}
+<form method="post">
+    <div class="d-flex mb-2">
+        <input class="form-control me-2" type="text" placeholder="Search" aria-label="Search" asp-for="SearchDTO.Query">
+        <button class="btn btn-outline-warning" type="submit">Search</button>
+    </div>
+    <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" asp-for="SearchDTO.IsShortForm">
+        <label class="form-check-label" for="flexSwitchCheckChecked">Short form content</label>
+    </div>
+    <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" asp-for="SearchDTO.IsLongForm">
+        <label class="form-check-label" for="flexSwitchCheckChecked">Long form content</label>
+    </div>
+</form>
+<div class="row align-items-center" style="padding-top: 10px;">
+    @{
+        if (Model.SearchDTO.contents != null)
+        {
+            foreach (var content in Model.SearchDTO.contents)
+            {
+                <div class="col-sm-4 mb-3 mb-sm-0">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">@content.Title</h5>
+                            <p class="card-text">@content.Description</p>
+                            <a class="btn btn-warning" asp-page="/Content" asp-route-id="@(content.ContentId)">See content</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    }
+</div>
+<div class="d-flex justify-content-center mt-3">
+    <form method="post" class="me-2">
+        <input type="hidden" name="SearchDTO.PageNumber" value="@(Model.SearchDTO.PageNumber - 1)" />
+        <button class="btn btn-warning" type="submit" @(Model.SearchDTO.PageNumber <= 1 ? "disabled" : "")>Previous</button>
+    </form>
+    <form method="post">
+        <input type="hidden" name="SearchDTO.PageNumber" value="@(Model.SearchDTO.PageNumber + 1 )" />
+        <button class="btn btn-warning" type="submit" @(Model.SearchDTO.contents.Length <=2 ? "disabled" : "")>Next</button>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

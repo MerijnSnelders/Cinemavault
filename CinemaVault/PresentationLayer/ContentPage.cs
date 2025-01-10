@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Printing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,17 +18,15 @@ namespace PresentationLayer
         private HomePage homePage;
         private ContentManager contentManager;
         private List<Content> contents;
+        private int currentPage = 1;
+        private const int pageSize = 5;
         public ContentPage(HomePage home, ContentManager contentManager)
         {
             InitializeComponent();
             homePage = home;
             this.contentManager = contentManager;
             contents = new List<Content>();
-            foreach (Content content in contentManager.GetAllContent())
-            {
-                contents.Add(content);
-                ContentLb.Items.Add(content.Title);
-            }
+            LoadContent();
         }
 
         private void AddContentBtn_Click(object sender, EventArgs e)
@@ -112,28 +111,28 @@ namespace PresentationLayer
         {
             // add movie/serie update
             if (ValidationCheck())
-            {                   
+            {
                 if (DirectorTb.Visible)
                 {
                     try
                     {
                         contentManager.UpdateContent(contents[ContentLb.SelectedIndex].ContentId, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), true, DirectorTb.Text, TimeSpan.Parse(DurationTb.Text), 0, 0);
                     }
-                    catch(Exception ex)
+                    catch (Exception ex)
                     {
                         MessageBox.Show(ex.Message);
-                    }  
+                    }
                 }
                 else
                 {
-                    try 
-                    { 
+                    try
+                    {
                         contentManager.UpdateContent(contents[ContentLb.SelectedIndex].ContentId, TitleTb.Text, DescriptionTb.Text, GenreTb.Text, DateTime.Parse(DateTimeTb.Text), false, string.Empty, TimeSpan.Zero, (int)EpisodesNUD.Value, (int)SeasonsNUD.Value);
                     }
-                    catch(Exception ex)
+                    catch (Exception ex)
                     {
                         MessageBox.Show(ex.Message);
-                    }  
+                    }
                 }
 
                 homePage.OpenChildForm(new ContentPage(homePage, contentManager));
@@ -164,7 +163,7 @@ namespace PresentationLayer
                     MessageBox.Show("Please make sure the duration is hours:minutes:seconds");
                     return false;
                 }
-                catch(OverflowException)
+                catch (OverflowException)
                 {
                     MessageBox.Show("To big duration");
                     return false;
@@ -190,11 +189,47 @@ namespace PresentationLayer
                 {
                     contentManager.RemoveContent(contents[ContentLb.SelectedIndex]);
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     MessageBox.Show(ex.Message);
                 }
                 homePage.OpenChildForm(new ContentPage(homePage, contentManager));
+            }
+        }
+
+        private void SearchBtn_Click(object sender, EventArgs e)
+        {
+            LoadContent();
+        }
+        private void LoadContent()
+        {
+            string query = SearchTb.Text;
+            Content[] contentArray = contentManager.SearchContent(query, currentPage, pageSize);
+
+            ContentLb.Items.Clear();
+            foreach (var content in contentArray)
+            {
+                ContentLb.Items.Add(content.Title);
+            }
+
+            PageNumberLbl.Text = $"Page: {currentPage}";
+
+            PreviousPageBtn.Enabled = currentPage > 1;
+            NextPageBtn.Enabled = contentArray.Length == pageSize;
+        }
+
+        private void NextPageBtn_Click(object sender, EventArgs e)
+        {
+            currentPage++;
+            LoadContent();
+        }
+
+        private void PreviousPageBtn_Click(object sender, EventArgs e)
+        {
+            if (currentPage > 1)
+            {
+                currentPage--;
+                LoadContent();
             }
         }
     }

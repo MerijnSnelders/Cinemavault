@@ -15,7 +15,6 @@ namespace DataLayer
         public User[] GetAllUsers();
         public string[] GetAllUserNames();
         public string[] GetAllUserNamesExceptUser(int userId);
-        public void RemoveUser(User user);
         public string[] GetUserPreferences(int userId);
         public void updatePreferences(int userId, bool PreferencesEnabled, List<string> genres);
     }

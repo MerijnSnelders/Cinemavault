@@ -15,5 +15,7 @@ namespace DTOs
         public bool IsLongForm { get; set; } = true;
         public bool IsShortForm { get; set; } = true;
         public Content[] contents { get; set; }
+        public int PageSize { get; set; } = 3; // Aantal resultaten per pagina
+        public int PageNumber { get; set; } = 1; // Huidige pagina
     }
 }

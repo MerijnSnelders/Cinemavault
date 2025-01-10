@@ -1,0 +1,52 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+<form method="post">
+    <div class="text-center">
+        <h1 class="display-4">Welcome to CinemaVault</h1>
+    </div>
+
+
+    <!-- Switch 1 -->
+    <div class="form-check form-switch">
+        <input asp-for="UserSwitch" class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault" onchange="this.form.submit()">
+        <label class="form-check-label" for="flexSwitchCheckDefault">User based recommendation</label>
+    </div>
+
+    <!-- Switch 2 -->
+    <div class="form-check form-switch">
+        <input asp-for="GenreSwitch" class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckChecked" onchange="this.form.submit()">
+        <label class="form-check-label" for="flexSwitchCheckChecked">Genre based reccomendation </label>
+    </div>
+
+    <h2 class="text-center mt-5">Recommended Content</h2>
+    <hr class="my-4" />
+
+    <div class="row align-items-center">
+        @{
+            if(Model.IndexDTO.Contents.Length <= 0)
+            {
+                <h5>No reccomended content found</h5>
+            }
+            else
+            {
+                for (int i = 0; i<3 && i<Model.IndexDTO.Contents.Length; i++)
+                {
+                    <div class="col-sm-4 mb-3 mb-sm-0">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">@Model.IndexDTO.Contents[i].Title</h5>
+                                <p class="card-text">@Model.IndexDTO.Contents[i].Description</p>
+                                <a class="btn btn-warning" asp-page="/Content" asp-route-id="@(Model.IndexDTO.Contents[i].ContentId)">See content</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+      
+        }
+    </div>
+    <hr class="my-4" />
+</form>

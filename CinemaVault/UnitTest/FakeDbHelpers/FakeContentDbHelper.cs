@@ -64,7 +64,7 @@ namespace DataLayer
             return null;
         }
 
-        public Content[] SearchContent(string query)
+        public Content[] SearchContent(string query, int pageNumber, int pageSize)
         {
             List<Content> result = new List<Content>();
             foreach (var content in contents)

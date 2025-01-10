@@ -22,10 +22,10 @@ namespace CinemaVaultWeb.Pages
         {
             var identity = User.FindFirst(ClaimTypes.Sid);
             if (identity != null)
-            { 
+            {
                 try
                 {
-                    SearchDTO.contents = contentManager.SearchContent(string.Empty);
+                    SearchDTO.contents = contentManager.SearchContent(string.Empty, SearchDTO.PageNumber, SearchDTO.PageSize);
                 }
                 catch (Exception ex)
                 {
@@ -40,41 +40,31 @@ namespace CinemaVaultWeb.Pages
             List<Content> remainingContent = new List<Content>();
             Content[] allFoundContent;
 
-			if (SearchDTO.Query == null) 
+            if (SearchDTO.Query == null)
             {
-                allFoundContent = contentManager.GetAllContent();
-                if(allFoundContent == null)
-                {
-                    return Page();
-                }
+                SearchDTO.Query = string.Empty;
             }
-            else
+            try
             {
-                try
-                {
-                    allFoundContent = contentManager.SearchContent(SearchDTO.Query);
-                }
-                catch(Exception ex)
-                {
-                    return Page();
-                }
-				
-			}	
-            foreach(Content content in allFoundContent)
+                allFoundContent = contentManager.SearchContent(
+                    SearchDTO.Query,
+                    SearchDTO.PageNumber,
+                    SearchDTO.PageSize);
+            }
+            catch (Exception ex)
             {
-                if (SearchDTO.IsLongForm)
+                return Page();
+            }
+
+            foreach (Content content in allFoundContent)
+            {
+                if (SearchDTO.IsLongForm && content.IsLongForm())
                 {
-                    if (content.IsLongForm())
-                    {
-                        remainingContent.Add(content);
-                    }    
+                    remainingContent.Add(content);
                 }
-                else if(SearchDTO.IsShortForm)
+                else if (SearchDTO.IsShortForm && content.IsShortForm())
                 {
-                    if (content.IsShortForm())
-                    {
-                        remainingContent.Add(content);
-                    }
+                    remainingContent.Add(content);
                 }
             }
             SearchDTO.contents = remainingContent.ToArray();

@@ -144,7 +144,56 @@ namespace DataLayer
 
             return content;
         }
-        public Content[] SearchContent(string query)
+        public Content[] SearchContent(string query, int pageNumber, int pageSize)
+        {
+            List<Content> foundContent = new List<Content>();
+            List<string> movieList = new List<string>();
+
+            var conn = GetConnection();
+            string sql = @"SELECT * 
+                           FROM (SELECT ROW_NUMBER() OVER (ORDER BY Title) AS RowNum, * 
+                           FROM Content WHERE Title LIKE @query) AS Result
+                           WHERE RowNum BETWEEN @startRow AND @endRow";
+
+            SqlCommand cmd = new SqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@query", "%" + query + "%");
+            cmd.Parameters.AddWithValue("@startRow", (pageNumber - 1) * pageSize + 1);
+            cmd.Parameters.AddWithValue("@endRow", pageNumber * pageSize);
+
+            conn.Open();
+            var dr = cmd.ExecuteReader();
+            while (dr.Read())
+            {
+                movieList = movieDbHelper.GetMovie((int)dr["Id"]);
+                if (movieList.Count != 0)
+                {
+                    foundContent.Add(new Movie(
+                        (int)dr["Id"],
+                        dr["Title"].ToString(),
+                        dr["Description"].ToString(),
+                        dr["Genre"].ToString(),
+                        DateTime.Parse(dr["ReleaseDate"].ToString()),
+                        movieList[0],
+                        TimeSpan.Parse(movieList[1])));
+                }
+                else
+                {
+                    movieList = serieDbHelper.GetSerie((int)dr["Id"]);
+                    foundContent.Add(new Serie(
+                        (int)dr["Id"],
+                        dr["Title"].ToString(),
+                        dr["Description"].ToString(),
+                        dr["Genre"].ToString(),
+                        DateTime.Parse(dr["ReleaseDate"].ToString()),
+                        int.Parse(movieList[0]),
+                        int.Parse(movieList[1])));
+                }
+            }
+            conn.Close();
+
+            return foundContent.ToArray();
+        }
+        public Content[] SearchCsontent(string query)
         {
             List<Content> foundContent = new List<Content>();
             List<string> movieList = new List<string>();
